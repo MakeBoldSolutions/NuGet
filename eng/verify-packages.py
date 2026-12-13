@@ -7,6 +7,7 @@ import json
 import re
 import struct
 import zipfile
+from package_branding import BLOCK, branding_block
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/MakeBoldSolutions/NuGet"
@@ -56,6 +57,7 @@ def verify(directory: Path) -> dict:
             authors = {value.strip() for value in re.split(r"[,;]", metadata.findtext("{*}authors", ""))}
             assert authors == {"Mark Hazleton", "Make Bold Solutions"}, f"Incorrect author credits in {path.name}."
             assert metadata.findtext("{*}copyright") == BRAND_COPYRIGHT, path.name
+            assert metadata.findtext("{*}releaseNotes", "").startswith(f"{version}: Coordinated Make Bold Solutions package suite."), path.name
             assert metadata.findtext("{*}description", "").endswith("Developed by Mark Hazleton and Make Bold Solutions."), path.name
             source_url = f"{REPOSITORY}/tree/main/src/{package['id']}"
             assert metadata.findtext("{*}projectUrl") == source_url, path.name
@@ -72,13 +74,16 @@ def verify(directory: Path) -> dict:
             assert readme_body.startswith(f"# {package['id']}\n"), path.name
             assert readme_body.count("<!-- package-branding:start -->") == 1, path.name
             assert readme_body.count("<!-- package-branding:end -->") == 1, path.name
+            assert BLOCK.search(readme_body).group() == branding_block(package, version), f"README branding or catalog destinations differ in {path.name}."
+            source_readme = ROOT / Path(package["project"]).parent / readme
+            assert readme_body == license_text(source_readme.read_bytes()), f"Packed README is stale: {path.name}."
             assert BRAND_CREDIT in readme_body and BRAND_IMAGE_URL in readme_body, path.name
             assert f"Release: **{version}**." in readme_body, path.name
             assert source_url in readme_body, path.name
             assert "[DemoSite by MakeBoldSpark](https://demo.makeboldspark.com" in readme_body, path.name
             assert f"{REPOSITORY}/blob/main/src/{package['id']}/LICENSE.txt" in readme_body, path.name
             assert sum(line.startswith("```") for line in readme_body.splitlines()) % 2 == 0, f"Unclosed code fence in {path.name}."
-            assert not re.search(r"https://(?:bootswatch|apitest|async|httpclientdecorator)\.makeboldspark\.com", readme_body), path.name
+            assert not re.search(r"https://(?:bootswatch|apitest|async|httpclientdecorator|httpclientutility|slurper|tasklistprocessor)\.makeboldspark\.com", readme_body), path.name
             assert not re.search(r"https://(?:github\.com|img\.shields\.io/github/(?:license|stars))/markhazleton/", readme_body, re.I), path.name
             for image_url in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme_body):
                 assert image_url.startswith(("https://raw.githubusercontent.com/", "https://img.shields.io/", f"{REPOSITORY}/actions/workflows/")), f"Unsupported NuGet README image: {image_url}"
@@ -101,6 +106,12 @@ def verify(directory: Path) -> dict:
             if package["id"] == "WebSpark.Bootswatch":
                 assert any(name.startswith("staticwebassets/") and name.endswith(".js") for name in names), "Theme scripts were not packaged."
                 assert archive.read("staticwebassets/favicon.ico") == (ROOT / "docs/branding/make-bold-solutions.ico").read_bytes(), "Wrong Bootswatch favicon."
+                assert archive.read("staticwebassets/images/make-bold-solutions.png") == brand_icon, "Wrong Bootswatch layout logo."
+                for name in ["contentFiles/any/any/BootswatchLayout.cshtml"]:
+                    layout = license_text(archive.read(name))
+                    assert "Mark Hazleton" in layout and "Make Bold Solutions" in layout, f"Missing layout credits: {name}"
+                    assert "https://nuget.makeboldspark.com/packages/bootswatch/" in layout, name
+                    assert "WebSpark.Bootswatch.Demo" not in layout and "v1.20.0" not in layout, name
                 notices = archive.read("NOTICE.txt").decode("utf-8-sig")
                 assert "Mark Hazleton and Make Bold Solutions" in notices and "Thomas Park" in notices and "The Bootstrap Authors" in notices, "Missing original or current attribution."
             if package["id"] == "WebSpark.HttpClientUtility":

@@ -9,12 +9,12 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility/LICENSE.txt)
 [![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+[Documentation](https://nuget.makeboldspark.com/packages/http-client/) | [API reference](https://nuget.makeboldspark.com/api/http-client/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+
+Release: **5.1.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
-
-[Documentation](https://nuget.makeboldspark.com/packages/http-client/) · [API reference](https://nuget.makeboldspark.com/api/http-client/)
 
 **HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
 

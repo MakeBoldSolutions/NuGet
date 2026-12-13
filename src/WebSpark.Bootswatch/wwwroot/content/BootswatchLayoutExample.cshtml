@@ -1,4 +1,4 @@
-@* WebSpark.Bootswatch v1.20.0 Sample Layout *@
+@* WebSpark.Bootswatch suite layout example *@
 @using WebSpark.Bootswatch.Services
 @using WebSpark.Bootswatch.Helpers
 @inject StyleCache StyleCache
@@ -8,7 +8,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
+    <title>@ViewData["Title"] | WebSpark.Bootswatch</title>
+    <meta name="author" content="Mark Hazleton and Make Bold Solutions" />
+    <link rel="icon" href="/_content/WebSpark.Bootswatch/favicon.ico" />
     @{
         var themeName = BootswatchThemeHelper.GetCurrentThemeName(Context);
         var themeUrl = BootswatchThemeHelper.GetThemeUrl(StyleCache, themeName);
@@ -23,6 +25,11 @@
     <!-- Or, for manual usage: -->
     <!-- @Html.Raw(BootswatchThemeHelper.GetThemeSwitcherHtml(StyleCache, Context)) -->
     @RenderBody()
+    <footer class="border-top py-3 mt-4"><div class="container"><img src="/_content/WebSpark.Bootswatch/images/make-bold-solutions.png" alt="Make Bold Solutions" width="32" height="32" class="me-2" />
+            WebSpark.Bootswatch by <a href="https://markhazleton.com">Mark Hazleton</a>
+            and <a href="https://makeboldsolutions.com">Make Bold Solutions</a> ·
+            <a href="https://nuget.makeboldspark.com/packages/bootswatch/">Documentation</a> ·
+            <a href="https://demo.makeboldspark.com/themes/">DemoSite by MakeBoldSpark</a></div></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)

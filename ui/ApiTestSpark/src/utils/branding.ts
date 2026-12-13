@@ -10,10 +10,10 @@ export const BRANDING = {
   productName: "API Test Spark",
 
   /** Short tagline */
-  tagline: "A Make Bold Spark API testing workbench",
+  tagline: "A MakeBoldSpark API testing workbench",
 
   /** Product family under Make Bold Solutions */
-  productFamily: "Make Bold Spark",
+  productFamily: "MakeBoldSpark",
 
   /** Parent company */
   companyName: "Make Bold Solutions",

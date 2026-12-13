@@ -5,6 +5,8 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Push-Location $repoRoot
 try {
+    & python (Join-Path $PSScriptRoot 'package_branding.py') --check
+    if ($LASTEXITCODE -ne 0) { throw 'Package README branding differs from the catalog.' }
     & npm ci --prefix ui/ApiTestSpark
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' }
     & npm audit --prefix ui/ApiTestSpark --audit-level=high

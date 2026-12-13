@@ -16,7 +16,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
+    <title>@ViewData["Title"] | WebSpark.Bootswatch</title>
+    <meta name="author" content="Mark Hazleton and Make Bold Solutions" />
+    <link rel="icon" href="/_content/WebSpark.Bootswatch/favicon.ico" />
 
     <link id="bootswatch-theme-stylesheet" rel="stylesheet" href="@themeUrl" />
 
@@ -29,7 +31,7 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-body border-bottom box-shadow mb-3">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">WebSpark.Bootswatch</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
@@ -39,18 +41,18 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link text-body" asp-area="" asp-page="/Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area=""
+                            <a class="nav-link text-body" asp-area=""
                                 asp-page="/WebSparkBootswatch">WebSpark.Bootswatch</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/ThemeSwitcherExample">Theme
+                            <a class="nav-link text-body" asp-area="" asp-page="/ThemeSwitcherExample">Theme
                                 Switcher</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button"
+                            <a class="nav-link dropdown-toggle text-body" href="#" id="navbarDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 Docs
                             </a>
@@ -86,9 +88,11 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
+            <img src="/_content/WebSpark.Bootswatch/images/make-bold-solutions.png" alt="Make Bold Solutions" width="32" height="32" class="me-2" />
             WebSpark.Bootswatch by <a href="https://markhazleton.com">Mark Hazleton</a>
-            and <a href="https://makeboldsolutions.com">Make Bold Solutions</a> -
-            <a asp-area="" asp-page="/Privacy">Privacy</a>
+            and <a href="https://makeboldsolutions.com">Make Bold Solutions</a> ·
+            <a href="https://nuget.makeboldspark.com/packages/bootswatch/">Documentation</a> ·
+            <a href="https://demo.makeboldspark.com/themes/">DemoSite by MakeBoldSpark</a>
         </div>
     </footer>
 

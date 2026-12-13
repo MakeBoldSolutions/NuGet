@@ -4,7 +4,7 @@
     <PackageProjectUrl>https://github.com/MakeBoldSolutions/NuGet/tree/main/src/$(PackageId)</PackageProjectUrl>
     <Description>$(Description) Developed by Mark Hazleton and Make Bold Solutions.</Description>
     <PackageTags>$(PackageTags);make-bold-solutions;mark-hazleton</PackageTags>
-    <PackageReleaseNotes>$(SuiteVersion): Coordinated MakeBoldSolutions package suite. Compatibility and release notes: https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/RELEASE-NOTES.md</PackageReleaseNotes>
+    <PackageReleaseNotes>$(SuiteVersion): Coordinated Make Bold Solutions package suite. Compatibility and release notes: https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/RELEASE-NOTES.md</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />

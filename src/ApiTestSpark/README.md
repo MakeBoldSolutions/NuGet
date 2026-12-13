@@ -9,12 +9,12 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/ApiTestSpark/LICENSE.txt)
 [![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/api-test-spark/host-api) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+[Documentation](https://nuget.makeboldspark.com/packages/api-test-spark/) | [API reference](https://nuget.makeboldspark.com/api/api-test-spark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/api-test-spark/host-api)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+
+Release: **5.1.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
-
-[Documentation](https://nuget.makeboldspark.com/packages/api-test-spark/) · [API reference](https://nuget.makeboldspark.com/api/api-test-spark/)
 
 **ApiTestSpark** is an API testing workbench for ASP.NET Core.
 
@@ -205,7 +205,7 @@ shown in the browser.
 
 ## Features
 
-- **Make Bold Spark branded UI** — Make Bold Solutions colors, package icon, favicon, logo assets, and Inter Tight typography are embedded with the harness.
+- **MakeBoldSpark branded UI** — Make Bold Solutions colors, package icon, favicon, logo assets, and Inter Tight typography are embedded with the harness.
 - **OpenAPI autodiscovery** — endpoints grouped by tag in a collapsible accordion; real-time search filter
 - **Remote API Explorer** — browse and test one or more named remote REST APIs from their OpenAPI documents; server-configured credentials stay server-side, browser-created profiles stay local, and duplicate visible names are blocked before save
 - **Server-side remote call proxy** — enable `EnableRemoteCallProxy` to route endpoint calls for server-configured profiles through the host app instead of requiring the remote API to allow browser CORS

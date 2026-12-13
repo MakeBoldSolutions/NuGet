@@ -1,5 +1,9 @@
 # Package consolidation verification
 
+## Current 5.1.0 branding verification (local)
+
+All eight package READMEs and artifacts pass the catalog-driven branding audit. Package tests: **1,607 passed**, six inherited skips; DemoSite: **455 passed**. Chrome verified **32 desktop/mobile screens**, mobile navigation, theme persistence and zero horizontal overflow or script/local asset errors. The API workbench passes TypeScript, ESLint and production build. Packaged consumers pass on .NET 10 and .NET 11. The approved logo bytes match all package icons, the Bootswatch layout asset and DemoSite. See [branding standards](docs/BRANDING.md). Evidence is under `artifacts/brand-*`; the local DemoSite ZIP is `C:/NUGET/DemoSite/artifacts/brand-release/DemoSite.zip`. Publication and deployment remain pending.
+
 ## 5.1.0 Slurper integration — local, unpublished
 
 Verified December 13, 2026 on Windows. The suite now contains eight packages; Slurper builds and tests for `net10.0;net11.0`. Its original ID, namespaces, APIs and MIT license are retained. Its .NET 8/.NET 9 targets are removed; consumers on those runtimes can retain standalone 3.5.2.

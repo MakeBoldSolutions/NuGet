@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 import argparse
 import json
 import re
+from package_branding import sync
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -32,4 +33,5 @@ for package in json.loads((root / "eng/packages.json").read_text())["packages"]:
                               (f'Version="{previous_version}"', f'Version="{args.version}"')]:
             text = text.replace(before, after)
         path.write_text(text, encoding="utf-8")
+sync()
 print(f"Suite, package README examples and embedded SPA versions are now {args.version}.")

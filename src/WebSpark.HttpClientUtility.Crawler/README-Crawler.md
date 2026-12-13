@@ -9,12 +9,12 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.Crawler/LICENSE.txt)
 [![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Crawler) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+[Documentation](https://nuget.makeboldspark.com/packages/crawler/) | [API reference](https://nuget.makeboldspark.com/api/crawler/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/Crawler)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Crawler) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+
+Release: **5.1.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
-
-[Documentation](https://nuget.makeboldspark.com/packages/crawler/) · [API reference](https://nuget.makeboldspark.com/api/crawler/)
 
 A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
 
@@ -105,12 +105,12 @@ SiteCrawlerHelpers.WriteToCsv(site.CrawlResults.Select(page => new { page.Reques
 
 ## If users choose the address
 
-The crawler follows links and redirects from your server, inside your network. If visitors can enter the URL, limit it to public addresses, or it can be pointed at internal services. The check has to happen when the connection opens, because a public page can redirect to a private address. [See how](https://httpclientutility.makeboldspark.com/examples/crawler-harvested-scenarios/).
+The crawler follows links and redirects from your server, inside your network. If visitors can enter the URL, limit it to public addresses, or it can be pointed at internal services. The check has to happen when the connection opens, because a public page can redirect to a private address. [See how](https://nuget.makeboldspark.com/packages/http-client/examples/crawler-harvested-scenarios/).
 
 ## Links
 
-- [Documentation](https://httpclientutility.makeboldspark.com/examples/crawler-harvested-scenarios/)
-- [Upgrade to 4.0](https://httpclientutility.makeboldspark.com/whats-new/)
+- [Documentation](https://nuget.makeboldspark.com/packages/http-client/examples/crawler-harvested-scenarios/)
+- [Upgrade to 4.0](https://nuget.makeboldspark.com/packages/http-client/whats-new/)
 - [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
 ## License

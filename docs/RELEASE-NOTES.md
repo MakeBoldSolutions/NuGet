@@ -5,6 +5,7 @@
 - Add `WebSpark.Slurper` as the eighth independently installable package with XML, JSON, CSV and structured HTML extraction, serializers, dependency injection and legacy static APIs.
 - Target .NET 10 and .NET 11; remove the standalone package's .NET 8 and .NET 9 targets. Consumers on those older runtimes can retain 3.5.2.
 - Migrate the original library tests and fixtures, running them on both frameworks. Preserve the original MIT license and file-level source provenance.
+- Standardize all eight NuGet README headers and catalog destinations, enforce exact packed README branding, and align shipped UI examples with the Make Bold Solutions identity.
 - Add Slurper API reference, a compiled example and package consumer verification. DemoSite hosts the migrated pages and product APIs under `/slurper` and `/api/slurper`.
 
 ## 5.0.1 — Consistent branding and attribution

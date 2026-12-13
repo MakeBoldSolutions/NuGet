@@ -68,7 +68,7 @@ function AppRoutes() {
 }
 
 function App() {
-  const [isDebugCollapsed, setIsDebugCollapsed] = useState(false);
+  const [isDebugCollapsed, setIsDebugCollapsed] = useState(() => window.matchMedia('(max-width: 767px)').matches);
   const [debugPanelWidth, setDebugPanelWidth] = useState(60);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -107,7 +107,7 @@ function App() {
                 <div
                   className="flex-shrink-0"
                   style={{
-                    width: isDebugCollapsed ? 'calc(100% - 48px)' : `${100 - debugPanelWidth}%`,
+                    width: isDebugCollapsed ? 'calc(100% - 48px)' : `calc(${100 - debugPanelWidth}% - 4px)`,
                     minWidth: 0,
                     transition: isDragging ? 'none' : 'width 0.2s ease',
                   }}
