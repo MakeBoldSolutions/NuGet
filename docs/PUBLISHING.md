@@ -2,9 +2,13 @@
 
 The public source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. The owner selected **public GitHub source under MakeBoldSolutions** and **retained NuGet.org ownership/publishing with markhazleton**. No NuGet.org organization transfer is planned for this release.
 
-## Next release: 5.1.0
+## Published release: 5.1.0
 
-The catalog now contains eight IDs, including the existing `WebSpark.Slurper` package. Ensure the markhazleton trusted-publishing scope permits its new version from `MakeBoldSolutions/NuGet`; the old Slurper repository policy does not grant this repository access. This release is currently local and unpublished. Rebuild from the reviewed source commit, verify all eight package/symbol pairs and consumers, then use the matching `v5.1.0` release tag through the existing workflow. DemoSite currently uses a temporary repository-local feed until publication is verified.
+All eight packages and their symbols, including `WebSpark.Slurper`, were published successfully on December 13, 2026 by [trusted-publishing run 49131542575](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49131542575). Tag **v5.1.0** identifies commit **f54644158a2fb82bca08ada131577a4c12fed374**. Every NuGet.org download matches the original release payload, allowing NuGet repository signing. The [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.1.0) preserves all sixteen package/symbol files and `release-manifest.json`.
+
+The existing markhazleton policy accepted all eight IDs from the consolidated repository. DemoSite retires its preview feed and restores the seven runtime dependencies from NuGet.org; the testing helper is the eighth catalog package. An isolated cache prevents old preview binaries with the same version from masking the release. IIS deployment remains owner-controlled; the current handoff is `C:/NUGET/DemoSite/artifacts/suite-5.1.0-release/DemoSite.zip`.
+
+Documentation deployment [49132942784](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49132942784) succeeded after publication. The Slurper guide and API pages return HTTP 200 with suite 5.1.0 and Make Bold branding. Earlier first-release notes below are historical context.
 
 ## NuGet.org ownership
 

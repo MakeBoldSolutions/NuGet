@@ -1,5 +1,13 @@
 # Package consolidation verification
 
+## Published suite 5.1.0 - December 13, 2026
+
+[Release run 49131542575](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49131542575) passed verification and published all eight package/symbol pairs using trusted publishing. The immutable tag **v5.1.0** identifies **f54644158a2fb82bca08ada131577a4c12fed374**. The downloaded release artifact passes `eng/verify-packages.py --verify-manifest`; all eight NuGet.org package payloads match it using `eng/check-publication.py --require-all`, allowing only repository signing. All sixteen artifacts and the manifest are preserved in the GitHub release.
+
+The tagged commit also passed Windows/Linux CI [49131538048](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49131538048). The documentation build and deployment [49132942784](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49132942784) succeeded; `/packages/slurper/` and `/api/slurper/` return 200 with version 5.1.0 and Make Bold branding. Local release evidence is under `artifacts/release-5.1.0`.
+
+DemoSite removes the checked-in preview feed, restores its seven runtime packages into an empty cache from NuGet.org, and compares every restored payload with this release. Its full build and **455 tests** pass; frontend audit reports zero vulnerabilities. The final owner deployment handoff is `C:/NUGET/DemoSite/artifacts/suite-5.1.0-release/DemoSite.zip`. Production IIS deployment remains pending. Sections below preserve the earlier preview and migration verification history.
+
 ## Current 5.1.0 branding verification (local)
 
 All eight package READMEs and artifacts pass the catalog-driven branding audit. Package tests: **1,607 passed**, six inherited skips; DemoSite: **455 passed**. Chrome verified **32 desktop/mobile screens**, mobile navigation, theme persistence and zero horizontal overflow or script/local asset errors. The API workbench passes TypeScript, ESLint and production build. Packaged consumers pass on .NET 10 and .NET 11. The approved logo bytes match all package icons, the Bootswatch layout asset and DemoSite. See [branding standards](docs/BRANDING.md). Evidence is under `artifacts/brand-*`; the local DemoSite ZIP is `C:/NUGET/DemoSite/artifacts/brand-release/DemoSite.zip`. Publication and deployment remain pending.
