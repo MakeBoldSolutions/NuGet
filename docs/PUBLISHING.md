@@ -1,19 +1,18 @@
 # Publish from MakeBoldSolutions
 
-The source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. Changing package author/company metadata does not transfer ownership of existing NuGet.org packages.
+The public source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. The owner selected **public GitHub source under MakeBoldSolutions** and **retained NuGet.org ownership/publishing with markhazleton**. No NuGet.org organization transfer is planned for this release.
 
 ## NuGet.org ownership
 
-1. Sign in to NuGet.org using the package-maintaining account. Existing workflows use the profile `markhazleton`.
-2. If the packages should be owned by the NuGet.org organization **MakeBoldSolutions**, create that organization if necessary and add the maintaining account. Its existence has not been confirmed during consolidation.
-3. Add MakeBoldSolutions as an owner of the existing ApiTestSpark, WebSpark.HttpClientUtility, WebSpark.HttpClientUtility.Crawler, WebSpark.HttpClientUtility.Testing and WebSpark.Bootswatch packages and complete the ownership acceptance. Retain the current owner through the first successful release.
-4. WebSpark.HttpClientUtility.OpenTelemetry and WebSpark.TaskListProcessor were absent from the NuGet.org flat-container index during review. The first release may create these package IDs; ensure the selected publishing policy permits creating them.
+1. Sign in to NuGet.org as **markhazleton**. Keep that account's existing package ownership.
+2. Existing IDs are ApiTestSpark, WebSpark.HttpClientUtility, WebSpark.HttpClientUtility.Crawler, WebSpark.HttpClientUtility.Testing and WebSpark.Bootswatch.
+3. WebSpark.HttpClientUtility.OpenTelemetry and WebSpark.TaskListProcessor were absent from the NuGet.org flat-container index during review. The first release may create these IDs under the same account; the publishing policy must permit creating them.
 
-These operations are performed in the package owner's NuGet.org account. No NuGet.org account session or policy-management connector is available to the assistant in this workspace. Original repositories remain available until this cutover is complete.
+The GitHub Actions variable **NUGET_USER=markhazleton** is configured. The remaining account step is a NuGet.org trusted-publishing policy for this new GitHub repository. No NuGet.org account session or policy-management connector is available to the assistant in this workspace. Original package repositories remain available until this cutover is complete.
 
 ## Trusted publishing policy
 
-Create the policy under the intended NuGet.org package owner with these exact GitHub coordinates:
+Under the NuGet.org account **markhazleton**, create the policy with these exact GitHub coordinates:
 
 | Policy field | Value |
 |---|---|
@@ -24,9 +23,9 @@ Create the policy under the intended NuGet.org package owner with these exact Gi
 | Package scope | All seven catalog IDs; separate ApiTestSpark and WebSpark scopes if the UI requires one glob per policy |
 | Permissions | New versions for the existing IDs; new packages for the two unpublished IDs |
 
-Set GitHub repository Actions variable **NUGET_USER** to the NuGet profile used for the matching policy login. It is the profile name, not an email address or the GitHub repository owner. No long-lived NuGet API key is needed. The login step receives a short-lived token only in the publishing job after full verification.
+The configured NUGET_USER is the NuGet profile name, not an email address or the GitHub organization. No long-lived NuGet API key is needed. The login step receives a short-lived token only in the publishing job after full verification.
 
-NuGet documents the [policy fields and GitHub setup](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) and [organization account management](https://learn.microsoft.com/en-us/nuget/nuget-org/organizations-on-nuget-org). With a private repository, a new policy can initially have a seven-day activation window; complete the first publication while it is active, or reactivate it before publishing.
+NuGet documents the [policy fields and GitHub setup](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing). This policy identifies the new organization repository; policies tied to the old source repositories do not establish permission for this one.
 
 ## First release
 

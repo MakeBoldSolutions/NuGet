@@ -12,7 +12,7 @@ Seven separate NuGet packages are maintained and released together from [MakeBol
 | WebSpark.Bootswatch | .NET 10 | Theme components and static assets; usable by .NET 11 hosts |
 | WebSpark.TaskListProcessor | .NET 10, .NET 11 | Task orchestration with matching framework dependency groups |
 
-Package IDs, namespaces and existing signing identities are preserved. Repository and company metadata now point to MakeBoldSolutions. Actual NuGet.org ownership is configured separately from the GitHub organization; follow the [publishing handoff](docs/PUBLISHING.md).
+Package IDs, namespaces and existing signing identities are preserved. The GitHub repository is public under MakeBoldSolutions; repository/company metadata use that organization. NuGet.org package ownership and the publishing account remain **markhazleton**, as selected by the owner. Follow the [publishing handoff](docs/PUBLISHING.md) for the new repository's trusted-publishing policy.
 
 All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
 
