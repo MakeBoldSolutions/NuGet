@@ -1,6 +1,6 @@
 # MakeBoldSolutions NuGet packages
 
-Seven separate NuGet packages are maintained and released together from [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet). The shared release version comes from `eng/Version.props`; the first consolidated candidate is **5.0.0**. This source migration does not publish a release by itself.
+Seven separate NuGet packages are maintained and released together from [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet). The shared release version comes from `eng/Version.props`. The first coordinated release, **5.0.0**, is published on NuGet.org; its packages, symbols and checksum manifest are attached to the [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.0.0).
 
 | Package | Supported targets | Purpose |
 |---|---|---|
