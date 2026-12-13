@@ -30,9 +30,10 @@ var assemblies = new[] {
     typeof(FakeHttpResponseHandler).Assembly,
     typeof(BootswatchStyleProvider).Assembly,
     typeof(WebSpark.Slurper.SlurperFactory).Assembly,
-    typeof(TaskListProcessorEnhanced).Assembly
+    typeof(TaskListProcessorEnhanced).Assembly,
+    typeof(WebSpark.PrismSpark.Prism).Assembly
 };
-Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 8, "Eight separate package assemblies load");
+Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 9, "Nine separate package assemblies load");
 Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
 Check(assemblies.All(a => a.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.EndsWith("+" + expectedCommit) == true), "Packed assemblies match the source commit in the release manifest");
 
@@ -68,6 +69,11 @@ Check(extracted.name.ToString() == "Slurper", "The packed Slurper extracts dynam
 await using var processor = new TaskListProcessorEnhanced("package-consumer");
 var result = await processor.ExecuteTaskAsync("synthetic-task", Task.FromResult(7));
 Check(result.IsSuccessful, "The packed task processor executes a synthetic task successfully");
+
+
+
+var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("public class Sample { }", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
+Check(highlighted.Contains("token") && highlighted.Contains("Sample"), "The packed PrismSpark highlights C# code");
 Console.WriteLine($"Package consumer passed on {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}.");
 
 public sealed record Payload(int Value);

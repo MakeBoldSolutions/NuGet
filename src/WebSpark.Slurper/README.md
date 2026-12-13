@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Slurper) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.1.0**. Install only the packages your application needs.
+Release: **5.2.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Extract XML, JSON, CSV and structured HTML into dynamic objects. Serialize results to JSON or response envelopes, register extractors through dependency injection, or use the existing static APIs.
@@ -21,7 +21,7 @@ Extract XML, JSON, CSV and structured HTML into dynamic objects. Serialize resul
 ## Install
 
 ```sh
-dotnet add package WebSpark.Slurper --version 5.1.0
+dotnet add package WebSpark.Slurper --version 5.2.0
 ```
 
 Targets **.NET 10 and .NET 11**. Suite 5.1.0 replaces the standalone 3.5.2 package's .NET 8/.NET 9/.NET 10 targets with .NET 10/.NET 11. Existing package ID, namespaces and public APIs are retained. Applications on .NET 8 or .NET 9 should remain on 3.5.2 until they upgrade.

@@ -54,8 +54,8 @@ for (const item of catalog) {
 for (const query of ["HttpRequestResult", "FakeHttpResponseHandler", "TaskListProcessorEnhanced", "RemoteApiProfile", "StyleCache", "cancellation"]) {
   assert.ok(rank(entries, query).length > 0, "Search must find " + query);
 }
-assert.equal(catalog.length, 8);
+assert.equal(catalog.length, 9);
 assert.deepEqual(failures, [], "Broken internal links");
 const report = { pages: documents.size, internalLinksChecked: checked, packages: catalog.length, searchEntries: entries.length, brokenLinks: failures };
 fs.writeFileSync(path.join(output, "verification.json"), JSON.stringify(report, null, 2) + "\n");
-console.log("Verified " + documents.size + " pages, " + checked + " internal links/anchors, all eight packages and API search.");
+console.log("Verified " + documents.size + " pages, " + checked + " internal links/anchors, all nine packages and API search.");

@@ -2,6 +2,14 @@
 
 The public source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. The owner selected **public GitHub source under MakeBoldSolutions** and **retained NuGet.org ownership/publishing with markhazleton**. No NuGet.org organization transfer is planned for this release.
 
+## Candidate release: 5.2.0
+
+PrismSpark is the ninth catalog package. The existing `markhazleton` trusted-publishing policy must
+permit the `WebSpark.PrismSpark` ID and new-package creation. The release workflow verifies and
+publishes all nine packages/symbols together from the reviewed version tag. No publication is
+claimed until the workflow and public package checks succeed. Existing release records below
+describe earlier published suites.
+
 ## Published release: 5.1.0
 
 All eight packages and their symbols, including `WebSpark.Slurper`, were published successfully on December 13, 2026 by [trusted-publishing run 49131542575](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49131542575). Tag **v5.1.0** identifies commit **f54644158a2fb82bca08ada131577a4c12fed374**. Every NuGet.org download matches the original release payload, allowing NuGet repository signing. The [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.1.0) preserves all sixteen package/symbol files and `release-manifest.json`.
@@ -28,7 +36,7 @@ Under the NuGet.org account **markhazleton**, create the policy with these exact
 | Repository | `NuGet` |
 | Workflow file | `publish-nuget.yml` — filename only |
 | Environment | Leave empty; the workflow does not use a named environment |
-| Package scope | All eight catalog IDs, including WebSpark.Slurper; separate ApiTestSpark and WebSpark scopes if the UI requires one glob per policy |
+| Package scope | All nine catalog IDs, including WebSpark.PrismSpark; separate ApiTestSpark and WebSpark scopes if the UI requires one glob per policy |
 | Permissions | New versions for the existing IDs; new packages for the two unpublished IDs |
 
 The configured NUGET_USER is the NuGet profile name, not an email address or the GitHub organization. No long-lived NuGet API key is needed. The login step receives a short-lived token only in the publishing job after full verification.
@@ -47,4 +55,4 @@ NuGet documents the [policy fields and GitHub setup](https://learn.microsoft.com
 
 NuGet.org versions are immutable, and the service can index packages at different times. Preserve the original release artifacts and manifest. Retry the failed publishing job from the same workflow run so it reuses those verified files; do not rebuild different binaries under an already published version. The publishing script checks the catalog, tag and original manifest before pushing and uses skip-duplicate for packages already uploaded. It compares the contents of any existing version (allowing NuGet's repository signature) and waits up to twenty minutes for all catalog packages to be indexed before creating the GitHub release. `-IndexWaitSeconds` can adjust that wait. This accommodates NuGet's [documented validation/indexing period](https://learn.microsoft.com/en-us/nuget/nuget-org/publish-a-package#package-validation-and-indexing), which usually takes less than fifteen minutes. The original v5.0.0 tag retains its five-minute check; rerun its failed publishing job with the same artifacts after indexing completes.
 
-For a corrected package after an immutable version has been published, update the shared suite version and publish all eight packages again. Keep the previous owners/policies available until the new route has been verified, then retire old publisher workflows explicitly.
+For a corrected package after an immutable version has been published, update the shared suite version and publish all nine packages again. Keep the previous owners/policies available until the new route has been verified, then retire old publisher workflows explicitly.

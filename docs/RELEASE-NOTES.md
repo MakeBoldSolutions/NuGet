@@ -1,5 +1,15 @@
 # Make Bold Solutions package releases
 
+## 5.2.0 — PrismSpark joins the suite
+
+- Add `WebSpark.PrismSpark` as the ninth coordinated package, targeting .NET 10 and .NET 11.
+- Preserve syntax-highlighting/tokenization APIs, language grammars, plugin hooks and built-in themes.
+- Retain all 52 original tests on both runtimes and 256 pinned upstream grammar fixtures, with source hashes and original MIT notices.
+- Include PrismSpark in packed-consumer checks, compiled documentation examples and generated API/search pages.
+- DemoSite owns the gallery, editor, Markdown/Pug lessons and theme controls at `/prism/`.
+- NuGet.org ownership/publishing remains `markhazleton`. Existing package IDs, signing identities and public APIs are unchanged.
+
+
 ## 5.1.0 — Slurper joins the suite
 
 - Add `WebSpark.Slurper` as the eighth independently installable package with XML, JSON, CSV and structured HTML extraction, serializers, dependency injection and legacy static APIs.

@@ -15,5 +15,6 @@
     <PackageReference Include="WebSpark.Bootswatch" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.Slurper" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.TaskListProcessor" Version="[$(SuiteVersion)]" />
+    <PackageReference Include="WebSpark.PrismSpark" Version="[$(SuiteVersion)]" />
   </ItemGroup>
 </Project>

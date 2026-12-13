@@ -16,5 +16,6 @@
     <ProjectReference Include="../../src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj" />
     <ProjectReference Include="../../src/WebSpark.Slurper/WebSpark.Slurper.csproj" />
     <ProjectReference Include="../../src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
+    <ProjectReference Include="../../src/WebSpark.PrismSpark/WebSpark.PrismSpark.csproj" />
   </ItemGroup>
 </Project>
