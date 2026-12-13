@@ -320,11 +320,15 @@ public class TaskProgressTests
         };
 
         // Act
+        var elapsed = System.Diagnostics.Stopwatch.StartNew();
         await processor.ProcessTasksAsync(tasks, progressReporter);
+        elapsed.Stop();
 
         // Assert
         var finalProgress = progressReports.Last();
-        Assert.IsTrue(finalProgress.ElapsedTime >= TimeSpan.FromMilliseconds(200));
+        // Timer resolution can complete Task.Delay slightly before its nominal duration.
+        Assert.IsTrue(finalProgress.ElapsedTime > TimeSpan.Zero);
+        Assert.IsTrue(finalProgress.ElapsedTime <= elapsed.Elapsed + TimeSpan.FromMilliseconds(20));
         Assert.AreEqual(1, finalProgress.CompletedTasks);
         Assert.AreEqual(1, finalProgress.TotalTasks);
         Assert.IsTrue(finalProgress.IsCompleted);

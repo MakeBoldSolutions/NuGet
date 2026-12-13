@@ -9,12 +9,10 @@
     <Description>OpenTelemetry tracing for WebSpark.HttpClientUtility: registers the library's activity sources and HttpClient instrumentation, with optional console and OTLP exporters. URLs are redacted before they reach a span. Part of the base package before 4.0. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package at suite version $(SuiteVersion).</Description>
     <PackageTags>httpclient;opentelemetry;tracing;observability;otlp;distributed-tracing;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageReadmeFile>README-OpenTelemetry.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README-OpenTelemetry.md" Pack="true" PackagePath="\" />
-    <None Include="..\WebSpark.HttpClientUtility\images\icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />

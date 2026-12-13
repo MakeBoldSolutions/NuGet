@@ -19,7 +19,6 @@
     <PackageTags>
 			web-crawler;crawler;web-scraping;site-crawler;sitemap;sitemap-generator;robots-txt;html-parser;htmlagilitypack;signalr;csv-export;link-extraction;seo;seo-audit;content-migration;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageReadmeFile>README-Crawler.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
@@ -27,13 +26,11 @@
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Copyright>Copyright © 2025 Mark Hazleton</Copyright>
     <NeutralLanguage>en-US</NeutralLanguage>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README-Crawler.md" Pack="true" PackagePath="\" />
-    <None Include="..\WebSpark.HttpClientUtility\images\icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />

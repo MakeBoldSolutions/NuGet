@@ -59,8 +59,8 @@ export function Footer() {
           How to Use
         </Link>
         <span className="text-stone-300">|</span>
-        <a href="https://apitest.makeboldspark.com" className="text-[#982407] hover:text-[#741b05] hover:underline">
-          API Test Spark
+        <a href="https://demo.makeboldspark.com/api-test-spark/host-api" className="text-[#982407] hover:text-[#741b05] hover:underline">
+          DemoSite by MakeBoldSpark
         </a>
         <span className="text-stone-300">|</span>
         <span>

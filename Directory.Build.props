@@ -14,11 +14,12 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/MakeBoldSolutions/NuGet</RepositoryUrl>
-    <Company>MakeBoldSolutions</Company>
-    <Authors>MakeBoldSolutions; Mark Hazleton</Authors>
-    <Product>MakeBoldSolutions NuGet packages</Product>
+    <Company>Make Bold Solutions</Company>
+    <Authors>Mark Hazleton;Make Bold Solutions</Authors>
+    <Product>Make Bold Solutions NuGet packages</Product>
+    <Copyright>Copyright © 2026 Mark Hazleton and Make Bold Solutions</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://demo.makeboldspark.com/Home/Packages</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/MakeBoldSolutions/NuGet</PackageProjectUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

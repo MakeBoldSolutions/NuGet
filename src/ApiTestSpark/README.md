@@ -1,29 +1,28 @@
-<!-- suite-location -->
-Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
-
 # ApiTestSpark
 
-[![NuGet](https://img.shields.io/nuget/v/ApiTestSpark)](https://www.nuget.org/packages/ApiTestSpark)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/ApiTestSpark)](https://www.nuget.org/packages/ApiTestSpark)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/LICENSE)
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-**API Test Spark** is a **Make Bold Spark** API testing workbench, fully owned and managed by
-**[Make Bold Solutions](https://makeboldsolutions.com)**.
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/ApiTestSpark.svg)](https://www.nuget.org/packages/ApiTestSpark/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/ApiTestSpark/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/api-test-spark/host-api) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
+
+**ApiTestSpark** is an API testing workbench for ASP.NET Core.
 
 Embed the branded React SPA into any **.NET 10 or .NET 11 Minimal API** with a single method call.
 Autodiscovers your OpenAPI v3 endpoints and renders a full-featured interactive test harness at `/api-test-spark/`.
 
-**[Live Demo](https://demo.makeboldspark.com/api-test-spark/host-api)** &nbsp;·&nbsp;
-**[Make Bold Spark](https://makeboldspark.com)** &nbsp;·&nbsp;
-**[GitHub](https://github.com/MakeBoldSolutions/NuGet)** &nbsp;·&nbsp;
-**[NuGet](https://www.nuget.org/packages/ApiTestSpark)**
-
----
-
 ## Install
 
 ```bash
-dotnet add package ApiTestSpark
+dotnet add package ApiTestSpark --version 5.0.1
 ```
 
 ## Quickstart
@@ -45,7 +44,7 @@ Navigate to `https://localhost:{port}/api-test-spark/` — the harness autodisco
 
 ---
 
-## Latest Updates (v4.0.0)
+## Workbench capabilities inherited from 4.0
 
 - **Breaking: new `OpenApiUrl` default** — now `/openapi/v1.json`, the URL `app.MapOpenApi()` serves. If your document is at `/openapi.json` and you relied on the default, set it explicitly.
 - **Breaking: `RemoteBaseUrl` paths are kept and enforced** — with `https://host/tenant-a`, a call to `/pets` goes to `https://host/tenant-a/pets`. If the paths in the remote OpenAPI document already include the base path, remove it from `RemoteBaseUrl`.
@@ -312,7 +311,7 @@ public record Product(
 
 **Add a workflow walkthrough to `info.description`** — renders as markdown in the API info header; ideal for linking resource groups and describing end-to-end flows.
 
-See the [live demo](https://demo.makeboldspark.com/api-test-spark/host-api) and [full best-practices guide](https://github.com/MakeBoldSolutions/NuGet#maximising-your-api-test-spark-experience) for annotated source examples.
+See the [live demo](https://demo.makeboldspark.com/api-test-spark/host-api) and [full best-practices guide](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/ApiTestSpark/README.md#getting-the-most-out-of-api-test-spark) for annotated source examples.
 
 ---
 
@@ -352,4 +351,4 @@ app.MapApiTestSpark(options =>
 
 ## License
 
-MIT — [github.com/MarkHazleton/ApiTestSpark](https://github.com/MakeBoldSolutions/NuGet)
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/ApiTestSpark/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

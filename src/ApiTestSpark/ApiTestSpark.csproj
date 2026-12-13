@@ -6,10 +6,9 @@
     <RootNamespace>ApiTestSpark</RootNamespace>
     <AssemblyName>ApiTestSpark</AssemblyName>
     <PackageId>ApiTestSpark</PackageId>
-    <Copyright>Copyright © Make Bold Solutions 2026</Copyright>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <Title>API Test Spark — Make Bold Spark API Testing Workbench for .NET 10 and .NET 11</Title>
-    <Description>API Test Spark is a Make Bold Spark developer workbench from Make Bold Solutions.
+    <Title>ApiTestSpark - API Testing Workbench</Title>
+    <Description>ApiTestSpark is an API testing workbench for ASP.NET Core.
       Embed its branded React SPA into any .NET 10 or .NET 11 Minimal API project with a single MapApiTestSpark()
       call. It autodiscovers OpenAPI v3 endpoints and renders an interactive test harness at
       /api-test-spark/. Features include collapsible accordion endpoint groups, Remote API Explorer
@@ -25,7 +24,6 @@
       api;test;spark;make-bold;make-bold-spark;make-bold-solutions;openapi;openapi-v3;minimal-api;aspnetcore;dotnet;net10;net11;react;spa;developer-tools;debugging;api-testing;embedded-ui;nuget-middleware;rest-api;http;interactive;developer-experience;local-development;api-documentation;markdown;curl;swagger-ui-alternative</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageIcon>icon.png</PackageIcon>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -53,7 +51,6 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
-    <None Include="icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
   <PropertyGroup>
     <_SpaSentinel>$(MSBuildProjectDirectory)/obj/$(Configuration)/spa-built.sentinel</_SpaSentinel>

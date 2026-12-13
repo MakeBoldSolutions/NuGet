@@ -9,7 +9,6 @@
     <PackageId>WebSpark.HttpClientUtility</PackageId>
     <Deterministic>true</Deterministic>
     <Title>WebSpark.HttpClientUtility - HttpClient with Safe Retries and Caching</Title>
-    <Copyright>Copyright © 2026 Mark Hazleton</Copyright>
     <Summary>HttpClient for .NET 10 and .NET 11 with safe retries, circuit breakers, HybridCache response caching and clear failures, set up in one line.</Summary>
     <Description>HttpClient for .NET 10 and .NET 11 with safe retries, response caching and clear failures,
 			set up in one line. Retries and circuit breakers run inside HttpClient
@@ -23,7 +22,6 @@
 			httpclient;resilience;retry;circuit-breaker;caching;hybridcache;observability;correlation-id;distributed-tracing;structured-logging;httpclientfactory;web-scraping;microservices;api-client;rest-api;bearer-token;authentication;api-key;batch-execution;orchestration;progress-reporting;load-testing;production-ready;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
@@ -40,7 +38,6 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include="images\icon.png" Pack="true" PackagePath="\" />
     <None Include="Documentation\*.md" Pack="true" PackagePath="documentation\" />
   </ItemGroup>
   <ItemGroup>

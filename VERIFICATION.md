@@ -1,5 +1,17 @@
 # Package consolidation verification
 
+## 5.0.1 branding verification
+
+All seven packed packages use the identical approved 128 × 128 Make Bold Solutions PNG. Authors, descriptions, copyright metadata and README headers credit **Mark Hazleton and Make Bold Solutions**. Source links, README badges and DemoSite destinations are aligned. Bootswatch static assets use DemoSite's approved Make Bold favicon. Original source licenses and Bootstrap/Bootswatch third-party notices are preserved.
+
+Local verification passed frontend strict TypeScript, lint, production build and npm audit (zero vulnerabilities), all **1,139 package tests**, the seven-package content audit and isolated package consumers on **.NET 10.0.16 and .NET 11.0.1**. The version tool was also exercised through a prerelease-version round trip in an isolated copy; all seven README version labels and install commands stayed synchronized.
+
+The test run exposed one additional timer-resolution assumption in the imported long-running-task progress test. Its elapsed time is now checked against the measured enclosing operation. Production processing semantics and public APIs are unchanged. The automated package audit requires shared icon bytes, author credits, matching README versions, valid image destinations, source links and original license contents.
+
+Local evidence is under the ignored `artifacts/branding` directory. [Branding standards](docs/BRANDING.md) describe the shared metadata and assets. The coordinated patch version is **5.0.1**; 5.0.0 remains immutable.
+
+## 5.0.0 consolidation verification
+
 Reviewed December 12, 2026. The public repository is [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet), with the local checkout at `C:\NUGET\NuGet`. NuGet.org ownership remains with **markhazleton**; the GitHub Actions variable `NUGET_USER` is configured accordingly.
 
 The [successful Windows and Linux CI run](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49047971897) verified the package code and release infrastructure at commit `a98bffa52a98fd6bd057c98e59ef0fedf62510d5`. Later documentation changes clarify installation and the tested task API.

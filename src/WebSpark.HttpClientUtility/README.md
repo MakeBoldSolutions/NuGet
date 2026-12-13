@@ -1,22 +1,27 @@
-<!-- suite-location -->
-Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
-
 # WebSpark.HttpClientUtility
 
-**HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-[![NuGet Version](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Build Status](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
-[![.NET 10 and 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet)
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
+
+**HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
 
 [Documentation](https://httpclientutility.makeboldspark.com/) · [Live demo](https://demo.makeboldspark.com/http/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.HttpClientUtility-CHANGELOG.md)
 
 ## Quick start
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility
+dotnet add package WebSpark.HttpClientUtility --version 5.0.1
 ```
 
 ```csharp
@@ -141,7 +146,7 @@ More in the [examples](https://httpclientutility.makeboldspark.com/examples/) an
 
 ## Upgrade from v3
 
-1. Move to .NET 10 or .NET 11, and update every package to 4.0.0.
+1. Move to .NET 10 or .NET 11, and update your selected packages to the coordinated suite version shown above.
 2. If you use tracing, run `dotnet add package WebSpark.HttpClientUtility.OpenTelemetry`. Your code compiles as it is.
 3. Check these changes:
 
@@ -165,8 +170,8 @@ dotnet build --configuration Release
 dotnet test --configuration Release
 ```
 
-You need the .NET 11 SDK, the .NET 10 runtime and Node.js 20 or later.
+Build prerequisites and commands are documented in the [suite README](https://github.com/MakeBoldSolutions/NuGet#build-and-verify).
 
 ## License
 
-[MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/LICENSE). Built by [Mark Hazleton](https://markhazleton.com), part of the [Make Bold Spark](https://makeboldspark.com) portfolio.
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

@@ -1,5 +1,7 @@
 # Error handling and logging
 
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com). Part of [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet).
+
 How the library reports failures and what it logs. Read this before changing either.
 
 ## Failures are values

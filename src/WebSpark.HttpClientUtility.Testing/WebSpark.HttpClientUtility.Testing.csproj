@@ -13,12 +13,10 @@
     <PackageTags>httpclient;testing;mocking;fake;unit-testing;test-helpers;test-doubles;http-testing;integration-testing;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageReadmeFile>README-Testing.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageIcon>icon.png</PackageIcon>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README-Testing.md" Pack="true" PackagePath="\" Condition="Exists('README-Testing.md')" />
-    <None Include="..\WebSpark.HttpClientUtility\images\icon.png" Pack="true" PackagePath="\" Condition="Exists('..\WebSpark.HttpClientUtility\images\icon.png')" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />

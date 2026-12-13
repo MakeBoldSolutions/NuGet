@@ -1,6 +1,7 @@
 **/bin/
 **/obj/
 **/node_modules/
+**/__pycache__/
 **/TestResults/
 artifacts/
 ui/ApiTestSpark/build/

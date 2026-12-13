@@ -4,10 +4,16 @@ from xml.etree import ElementTree as ET
 import argparse
 import hashlib
 import json
+import re
+import struct
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/MakeBoldSolutions/NuGet"
+BRAND_ICON = "make-bold-solutions.png"
+BRAND_IMAGE_URL = f"https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/{BRAND_ICON}"
+BRAND_CREDIT = "Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com)."
+BRAND_COPYRIGHT = "Copyright © 2026 Mark Hazleton and Make Bold Solutions"
 
 
 def license_text(data: bytes) -> str:
@@ -20,6 +26,10 @@ def verify(directory: Path) -> dict:
     catalog = json.loads((ROOT / "eng/packages.json").read_text())
     packages = catalog["packages"]
     ids = {package["id"] for package in packages}
+    brand_icon = (ROOT / "docs/branding" / BRAND_ICON).read_bytes()
+    assert brand_icon.startswith(b"\x89PNG\r\n\x1a\n"), "The shared brand icon must be a PNG."
+    assert struct.unpack(">II", brand_icon[16:24]) == (128, 128), "Use the approved 128 x 128 brand icon."
+    assert len(brand_icon) < 1024 * 1024, "NuGet icons must be smaller than 1 MB."
     assert len(ids) == len(packages) == 7, "The catalog must contain exactly seven unique package IDs."
     for name in ["package.json", "package-lock.json"]:
         data = json.loads((ROOT / "ui/ApiTestSpark" / name).read_text())
@@ -43,7 +53,13 @@ def verify(directory: Path) -> dict:
             repository = metadata.find("{*}repository")
             assert repository is not None and repository.get("url").rstrip("/") == REPOSITORY, path.name
             assert repository.get("commit"), f"{path.name} must record its source commit."
-            assert "MakeBoldSolutions" in metadata.findtext("{*}authors", ""), path.name
+            authors = {value.strip() for value in re.split(r"[,;]", metadata.findtext("{*}authors", ""))}
+            assert authors == {"Mark Hazleton", "Make Bold Solutions"}, f"Incorrect author credits in {path.name}."
+            assert metadata.findtext("{*}copyright") == BRAND_COPYRIGHT, path.name
+            assert metadata.findtext("{*}description", "").endswith("Developed by Mark Hazleton and Make Bold Solutions."), path.name
+            source_url = f"{REPOSITORY}/tree/main/src/{package['id']}"
+            assert metadata.findtext("{*}projectUrl") == source_url, path.name
+            assert {"make-bold-solutions", "mark-hazleton"} <= set(metadata.findtext("{*}tags", "").split()), path.name
             license_entry = metadata.find("{*}license")
             assert license_entry is not None and license_entry.text == "MIT", path.name
             assert "LICENSE.txt" in names, f"The original source license is missing from {path.name}."
@@ -52,9 +68,23 @@ def verify(directory: Path) -> dict:
             assert license_body in [license_text(path.read_bytes()) for path in (ROOT / "LICENSES").glob("*-LICENSE")], path.name
             readme = metadata.findtext("{*}readme")
             assert readme and readme in names and len(archive.read(readme)) > 100, f"Missing readme in {path.name}."
+            readme_body = license_text(archive.read(readme))
+            assert readme_body.startswith(f"# {package['id']}\n"), path.name
+            assert readme_body.count("<!-- package-branding:start -->") == 1, path.name
+            assert readme_body.count("<!-- package-branding:end -->") == 1, path.name
+            assert BRAND_CREDIT in readme_body and BRAND_IMAGE_URL in readme_body, path.name
+            assert f"Release: **{version}**." in readme_body, path.name
+            assert source_url in readme_body, path.name
+            assert "[DemoSite by MakeBoldSpark](https://demo.makeboldspark.com" in readme_body, path.name
+            assert f"{REPOSITORY}/blob/main/src/{package['id']}/LICENSE.txt" in readme_body, path.name
+            assert sum(line.startswith("```") for line in readme_body.splitlines()) % 2 == 0, f"Unclosed code fence in {path.name}."
+            assert not re.search(r"https://(?:bootswatch|apitest|async|httpclientdecorator)\.makeboldspark\.com", readme_body), path.name
+            assert not re.search(r"https://(?:github\.com|img\.shields\.io/github/(?:license|stars))/markhazleton/", readme_body, re.I), path.name
+            for image_url in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme_body):
+                assert image_url.startswith(("https://raw.githubusercontent.com/", "https://img.shields.io/", f"{REPOSITORY}/actions/workflows/")), f"Unsupported NuGet README image: {image_url}"
             icon = metadata.findtext("{*}icon")
-            if icon:
-                assert icon in names and archive.read(icon), f"Missing icon in {path.name}."
+            assert icon == BRAND_ICON and icon in names, f"The shared Make Bold Solutions icon is required in {path.name}."
+            assert archive.read(icon) == brand_icon, f"Wrong brand icon in {path.name}."
             frameworks = {name.split("/")[1] for name in names if name.startswith("lib/") and name.endswith(".dll")}
             assert frameworks == set(package["frameworks"]), (path.name, frameworks)
             for framework in frameworks:
@@ -70,6 +100,11 @@ def verify(directory: Path) -> dict:
                 assert any(item["id"] == "WebSpark.HttpClientUtility" for item in dependencies), path.name
             if package["id"] == "WebSpark.Bootswatch":
                 assert any(name.startswith("staticwebassets/") and name.endswith(".js") for name in names), "Theme scripts were not packaged."
+                assert archive.read("staticwebassets/favicon.ico") == (ROOT / "docs/branding/make-bold-solutions.ico").read_bytes(), "Wrong Bootswatch favicon."
+                notices = archive.read("NOTICE.txt").decode("utf-8-sig")
+                assert "Mark Hazleton and Make Bold Solutions" in notices and "Thomas Park" in notices and "The Bootstrap Authors" in notices, "Missing original or current attribution."
+            if package["id"] == "WebSpark.HttpClientUtility":
+                assert BRAND_CREDIT in license_text(archive.read("documentation/ErrorHandlingStrategy.md")), "Packed HTTP documentation must carry author credits."
             assert not any(".archive/" in name or "appsettings" in name.lower() or "/Data/" in name for name in names), path.name
         symbols = directory / f"{package['id']}.{version}.snupkg"
         with zipfile.ZipFile(symbols) as archive:

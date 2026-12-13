@@ -1,7 +1,18 @@
-<!-- suite-location -->
-Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
-
 # WebSpark.HttpClientUtility.Crawler
+
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
+
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.Crawler.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility.Crawler/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.Crawler/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Crawler) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
 
 A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
 
@@ -10,7 +21,7 @@ Supports .NET 10 and .NET 11. Use the same version as the base package.
 ## Install
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.Crawler
+dotnet add package WebSpark.HttpClientUtility.Crawler --version 5.0.1
 ```
 
 ## Register
@@ -100,4 +111,6 @@ The crawler follows links and redirects from your server, inside your network. I
 - [Upgrade to 4.0](https://httpclientutility.makeboldspark.com/whats-new/)
 - [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-MIT license.
+## License
+
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.Crawler/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

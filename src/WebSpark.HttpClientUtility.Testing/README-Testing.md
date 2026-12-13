@@ -1,14 +1,25 @@
-<!-- suite-location -->
-Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
-
 # WebSpark.HttpClientUtility.Testing
+
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
+
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.Testing.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility.Testing/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.Testing/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Testing) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
 
 A fake network for testing code that uses [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). Retries, authentication and caching run as they do in production; only the network is replaced.
 
 Works with any test framework, on .NET 10 and .NET 11. Use the same version as the base package.
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.Testing
+dotnet add package WebSpark.HttpClientUtility.Testing --version 5.0.1
 ```
 
 ## Test through the real pipeline
@@ -79,4 +90,6 @@ network.VerifyHeader("X-API-Key", "secret-key");
 - [Documentation](https://httpclientutility.makeboldspark.com/getting-started/)
 - [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-MIT license.
+## License
+
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.Testing/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

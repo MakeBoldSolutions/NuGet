@@ -1,12 +1,23 @@
-<!-- suite-location -->
-Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
-
 # WebSpark.HttpClientUtility.OpenTelemetry
+
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
+
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.OpenTelemetry.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility.OpenTelemetry/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.OpenTelemetry/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.OpenTelemetry) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
 
 OpenTelemetry tracing for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility/). Before 4.0 these types were part of the base package; the namespace has not changed.
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.OpenTelemetry
+dotnet add package WebSpark.HttpClientUtility.OpenTelemetry --version 5.0.1
 ```
 
 ```csharp
@@ -30,3 +41,7 @@ builder.Services.AddOpenTelemetry().ConfigureResource(r => r.AddService("my-serv
 - Connection and request metrics come from .NET itself: add the `System.Net.Http` meter to your `MeterProvider`.
 
 Supports .NET 10 and .NET 11.
+
+## License
+
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.OpenTelemetry/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

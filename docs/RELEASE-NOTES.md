@@ -1,4 +1,17 @@
-# First consolidated suite release
+# Make Bold Solutions package releases
+
+## 5.0.1 — Consistent branding and attribution
+
+- All seven packages embed the approved Make Bold Solutions logo and credit Mark Hazleton and Make Bold Solutions in their authors, descriptions, copyright metadata and READMEs.
+- Package READMEs share logo, badges, source/demo/issues links, release version and license references. Retired demo URLs and old repository badges are replaced with current destinations.
+- Bootswatch includes the approved Make Bold favicon and a complete setup guide for .NET 10 and .NET 11 hosts. Existing MIT licenses and Bootstrap/Bootswatch notices are retained.
+- The API workbench footer and generated API documentation link to DemoSite and retain author/company credit.
+- Package verification now rejects missing or inconsistent branding. The version tool keeps package README release labels and install examples synchronized with the suite.
+- A progress-reporting test compares elapsed time with the measured operation rather than assuming the operating system's timer cannot complete slightly early.
+
+This patch changes branding, documentation and package metadata; package IDs, namespaces, public APIs, target frameworks and signing identities are preserved.
+
+## 5.0.0 — First consolidated suite release
 
 Version: **5.0.0**. See `VERIFICATION.md` for the build evidence and current publishing status.
 

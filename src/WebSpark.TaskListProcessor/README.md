@@ -1,11 +1,23 @@
 # WebSpark.TaskListProcessor
 
-Task orchestration for .NET 10 and .NET 11, maintained by MakeBoldSolutions. It provides bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers and scheduling.
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-This package is released with the other packages in [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet). The first shared release version is **5.0.0**; NuGet.org ownership remains with **markhazleton**.
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.TaskListProcessor.svg)](https://www.nuget.org/packages/WebSpark.TaskListProcessor/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.TaskListProcessor/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TaskListProcessor) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/tasks/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
+
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+<!-- package-branding:end -->
+
+Task orchestration for .NET 10 and .NET 11. It provides bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers and scheduling.
 
 ```powershell
-dotnet add package WebSpark.TaskListProcessor --version 5.0.0
+dotnet add package WebSpark.TaskListProcessor --version 5.0.1
 ```
 
 ## Execute a task
@@ -24,4 +36,6 @@ The suite provides separate .NET 10 and .NET 11 dependency groups so logging, op
 
 Build and test from the suite repository root with `./eng/verify.ps1`. The [pre-consolidation guide](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/TaskListProcessor-README.md) is retained as historical reference; current build and publishing procedures are in the root README and `docs/PUBLISHING.md`.
 
-MIT license; the original license is included as `LICENSE.txt` in the package.
+## License
+
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.TaskListProcessor/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

@@ -1,5 +1,6 @@
 WebSpark.Bootswatch
-Copyright © 2025 Mark Hazleton
+Maintained by Mark Hazleton and Make Bold Solutions.
+Copyright © 2026 Mark Hazleton and Make Bold Solutions
 
 This package includes software and themes developed by multiple authors:
 
@@ -12,7 +13,7 @@ This package includes software and themes developed by multiple authors:
    Copyright (c) 2013-2025 Thomas Park
 
 3. WebSpark.HttpClientUtility - Licensed under MIT
-   Website: https://github.com/MarkHazleton/WebSpark.HttpClientUtility
+   Website: https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility
    Copyright (c) 2025 Mark Hazleton
 
 The full license texts for these components are included with their respective packages.

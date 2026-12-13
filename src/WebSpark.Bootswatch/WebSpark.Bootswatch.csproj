@@ -10,27 +10,10 @@
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>WebSpark.Bootswatch</PackageId>
-    <Title>WebSpark.Bootswatch</Title>
-    <Description>WebSpark.Bootswatch provides Bootswatch themes for ASP.NET Core applications. It
-      includes the full Bootswatch catalog and a theme switcher that can be easily integrated with ASP.NET Core MVC or Razor
-      Pages applications. Requires .NET 10.0.
-
-      ⚠️ BREAKING CHANGE: Version 2.0+ targets .NET 10 exclusively for access to latest NuGet
-      packages and features.
-
-      ⚠️ IMPORTANT: This package requires WebSpark.HttpClientUtility to be installed and registered
-      separately.
-
-      SETUP:
-      1. Install: dotnet add package WebSpark.HttpClientUtility
-      2. Register: builder.Services.AddHttpClientUtility(); (BEFORE AddBootswatchThemeSwitcher)
-      3. Configure appsettings.json with HttpRequestResultPollyOptions section
-
-      See package README for complete setup guide.</Description>
-    <Copyright>Copyright © 2025 Mark Hazleton</Copyright>
+    <Title>WebSpark.Bootswatch - Bootstrap Themes for ASP.NET Core</Title>
+    <Description>Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher, light/dark modes, caching and a Yeti fallback. Targets .NET 10 and supports .NET 11 hosts. Register AddHttpClientUtility() before AddBootswatchThemeSwitcher().</Description>
     <PackageTags>
       bootswatch;bootstrap;bootstrap5;themes;razor;aspnetcore;css;styling;theme-switcher;net10;dark-mode;light-mode</PackageTags>
-    <PackageIcon>WebSpark.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>$(SuiteRoot)eng/keys/WebSpark.snk</AssemblyOriginatorKeyFile>
@@ -68,7 +51,6 @@
     <EmbeddedResource Include="Components\**\*.cshtml" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="package-icon.png" Pack="true" PackagePath="WebSpark.png" />
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="NOTICE.txt" Pack="true" PackagePath="\" />
     <None Include="Samples/BootswatchLayout.cshtml" Pack="true" PackagePath="contentFiles\any\any\" />

@@ -6,8 +6,8 @@
     <AssemblyName>WebSpark.TaskListProcessor</AssemblyName>
     <RootNamespace>WebSpark.TaskListProcessor</RootNamespace>
     <PackageId>WebSpark.TaskListProcessor</PackageId>
-    <Description>A modern, enterprise-grade .NET 10 and .NET 11 library for orchestrating asynchronous operations with comprehensive telemetry, circuit breakers, dependency injection, and advanced scheduling capabilities. Provides fault isolation, OpenTelemetry integration, priority-based scheduling, and type-safe results for building resilient, observable, high-performance systems.</Description>
-    <Copyright>Copyright © 2024-2026 Mark Hazleton</Copyright>
+    <Title>WebSpark.TaskListProcessor - Async Task Orchestration</Title>
+    <Description>Task orchestration for .NET 10 and .NET 11 with bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers, dependency injection and scheduling.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>webspark;task-processing;async;orchestration;circuit-breaker;telemetry;dependency-injection;resilience;opentelemetry;concurrent;batch-processing;task-scheduler;dotnet10</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
