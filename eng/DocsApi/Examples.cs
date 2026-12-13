@@ -1,4 +1,5 @@
 using System.Net;
+using MakeBoldSolutions.Documentation.Samples;
 using ApiTestSpark;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
@@ -20,6 +21,10 @@ static class DocumentationExamples
 {
     public static async Task VerifyAsync()
     {
+        foreach (var address in new[] { "127.0.0.1", "10.0.0.1", "169.254.169.254", "::1", "::ffff:127.0.0.1" })
+            if (PublicNetworkOnly.IsPublic(IPAddress.Parse(address))) throw new InvalidOperationException("Private sample destination was allowed.");
+        foreach (var address in new[] { "8.8.8.8", "2606:4700:4700::1111" })
+            if (!PublicNetworkOnly.IsPublic(IPAddress.Parse(address))) throw new InvalidOperationException("Public sample destination was blocked.");
         await WorkbenchAsync();
         await HttpPipelineAsync();
         await ThemesAsync();

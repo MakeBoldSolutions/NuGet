@@ -77,7 +77,7 @@ foreach (var name in new[] { "SiteCrawler", "SimpleSiteCrawler", "RobotsTxtParse
 }
 ```
 
-`PublicNetworkOnly` is [a short class in our demo app](https://github.com/MakeBoldSolutions/NuGet/blob/main/WebSpark.HttpClientUtility.Web/Services/PublicNetworkOnly.cs) that you can copy.
+`PublicNetworkOnly` is a [compiled documentation sample](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/site/samples/PublicNetworkOnly.cs) you can copy into your application. Import its `MakeBoldSolutions.Documentation.Samples` namespace or adapt the namespace to your project; it is application policy rather than a packaged crawler API.
 
 ## Good manners
 

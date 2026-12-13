@@ -1,10 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const root = path.resolve(here, "../../..");
 const siteRoot = path.join(root, "docs/site");
+const provenance = JSON.parse(fs.readFileSync(path.join(root, "docs/documentation-sources.json"), "utf8"));
+for (const record of provenance.imports) {
+  const digest = createHash("sha256").update(fs.readFileSync(path.join(root, record.preserved))).digest("hex");
+  if (digest !== record.sha256) throw new Error("Imported documentation snapshot changed: " + record.preserved);
+}
 const artifacts = path.join(root, "artifacts");
 const input = path.join(artifacts, "docs-input");
 const output = path.join(artifacts, "docs-site");
@@ -122,6 +128,7 @@ for (const file of walk(apiRoot).filter(file => file.endsWith(".md"))) {
   copy(file, path.join(input, relative));
 }
 const operations = [
+  ["src/WebSpark.HttpClientUtility/Documentation/ErrorHandlingStrategy.md", "packages/http-client/error-handling.md", "Error handling and logging"],
   ["docs/MIGRATION-5.0.md", "guides/migration.md", "Migration to the coordinated suite"],
   ["docs/RELEASE-NOTES.md", "releases/index.md", "Release notes"],
   ["README.md", "contributing/index.md", "Build and contribute"],
@@ -130,7 +137,7 @@ const operations = [
 ];
 for (const [source, relative, title] of operations) {
   const body = fs.readFileSync(path.join(root, source), "utf8").replace(/^# [^\n]+\n+/, "");
-  markdown(relative, title, body, { source });
+  markdown(relative, title, body, { source, ...(relative.startsWith("packages/http-client/") ? { package: "http-client", order: 30 } : {}) });
 }
 let licenses = "\n## Original package licenses\n\n";
 for (const item of catalog) {

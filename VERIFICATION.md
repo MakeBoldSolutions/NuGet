@@ -1,5 +1,15 @@
 # Package consolidation verification
 
+## Unified documentation
+
+The canonical site is [nuget.makeboldspark.com](https://nuget.makeboldspark.com), built and deployed from this repository through the [documentation workflow](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/documentation.yml).
+
+The documentation build covers all seven package guides and **197 exported types / 1,284 declared public members**. The final content includes **244 canonical pages** plus compatibility routes, API-aware search, compiled examples, installation/migration guidance and original licenses. More than 20,000 internal links, anchors and repository source links pass verification; all 25 imported guide snapshots pass their original SHA-256 checks.
+
+Desktop/mobile Chrome checks passed for 18 public pages, searches across all seven packages, API anchors, code copying, theme persistence and legacy guide navigation. Documentation examples execute against synthetic HTTP handlers without contacting provider services. Original HTTP/task sources and their provenance are preserved separately from current guides. See [documentation maintenance](docs/DOCUMENTATION.md).
+
+The package suite still passes all 1,139 tests and isolated .NET 10/11 consumers on Windows and Linux after the documentation migration. Published 5.0.1 packages and tags remain immutable; new README documentation links will be included in a future package release.
+
 ## 5.0.1 branding verification
 
 All seven packed packages use the identical approved 128 × 128 Make Bold Solutions PNG. Authors, descriptions, copyright metadata and README headers credit **Mark Hazleton and Make Bold Solutions**. Source links, README badges and DemoSite destinations are aligned. Bootswatch static assets use DemoSite's approved Make Bold favicon. Original source licenses and Bootstrap/Bootswatch third-party notices are preserved.

@@ -27,6 +27,12 @@ for (const [file, { html }] of documents) {
   assert.ok(!html.includes("{{") && !html.includes("{%"), "Unresolved template expression: " + file);
   for (const match of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
     const target = match[1].replaceAll("&amp;", "&");
+    const sourceUrl = target.match(/^https:\/\/github\.com\/MakeBoldSolutions\/NuGet\/(?:blob|tree)\/main\/([^?#]+)/);
+    if (sourceUrl) {
+      if (!fs.existsSync(path.join(root, decodeURIComponent(sourceUrl[1])))) failures.push("Missing repository source: " + target);
+      checked++;
+      continue;
+    }
     if (!target || /^(?:https?:|mailto:|tel:|data:)/.test(target)) continue;
     const base = "https://nuget.makeboldspark.com/" + path.relative(output, file).replaceAll("\\", "/");
     const url = new URL(target, base);

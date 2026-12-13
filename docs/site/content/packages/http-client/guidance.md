@@ -103,7 +103,7 @@ await Parallel.ForEachAsync(
 
 If a user can choose the URL, they can point your server at addresses only it can reach, such as a cloud metadata service. Checking the URL first isn't enough: a public page can redirect to a private address, and a name can resolve differently the second time. ([OWASP on SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html))
 
-Check the address when the connection opens, in `SocketsHttpHandler.ConnectCallback`. Our live demo crawls sites that visitors enter, and [its handler](https://github.com/MakeBoldSolutions/NuGet/blob/main/WebSpark.HttpClientUtility.Web/Services/PublicNetworkOnly.cs) is a working example.
+Check the address when the connection opens, in `SocketsHttpHandler.ConnectCallback`. The [compiled public-network handler sample](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/site/samples/PublicNetworkOnly.cs) demonstrates destination checks for user-entered crawler URLs.
 
 **The library** does not block private addresses, because many apps call internal services on purpose. Add the check if you crawl addresses that users supply.
 
