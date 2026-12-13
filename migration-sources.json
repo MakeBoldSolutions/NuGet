@@ -2779,6 +2779,13 @@
       "source": "LICENSE",
       "destination": "src/ApiTestSpark/LICENSE.txt",
       "source_sha256": "1ee9ab69eb716d176af96a44302ace99c1e9dd7616ecd302ed3dc86e461af0a0"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "README.md",
+      "destination": "docs/history/TaskListProcessor-README.md",
+      "source_sha256": "6f5521560523a2dbeb99bd752656ccefd28ed1ca74c1369792dabe5b1cf5e929"
     }
   ],
   "excluded": [

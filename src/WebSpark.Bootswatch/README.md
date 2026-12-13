@@ -39,7 +39,7 @@ We prioritized **latest packages over legacy support** for these reasons:
 - ⏰ **.NET 8 Approaching EOL**: Standard support ends November 2025
 - ⏰ **.NET 9 Short Lifecycle**: STS (Standard Term Support) has shorter timeline
 
-### Migration from 1.x to 2.0
+### Upgrading to the shared 5.0 suite
 
 ```xml
 <!-- Update your .csproj -->
@@ -49,10 +49,10 @@ We prioritized **latest packages over legacy support** for these reasons:
 
 <!-- Update package versions -->
 <PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
-<PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
+<PackageReference Include="WebSpark.HttpClientUtility" Version="5.0.0" />
 ```
 
-**No code changes required** - All APIs remain backward compatible.
+Bootswatch public APIs are retained. Review the [suite migration notes](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md) for HTTP-client behavior changes and upgrade all selected suite packages together.
 
 ### Need .NET 8 or 9 Support?
 
@@ -82,7 +82,7 @@ dotnet add package WebSpark.HttpClientUtility --version 2.1.1
 ```xml
 <!-- Version 2.x (NET 10 only) -->
 <PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
-<PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
+<PackageReference Include="WebSpark.HttpClientUtility" Version="5.0.0" />
 
 <!-- Version 1.x (NET 8/9/10) -->
 <PackageReference Include="WebSpark.Bootswatch" Version="1.34.0" />
@@ -94,7 +94,7 @@ dotnet add package WebSpark.HttpClientUtility --version 2.1.1
 ```xml
 <!-- For .NET 10 projects -->
 <PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
-<PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
+<PackageReference Include="WebSpark.HttpClientUtility" Version="5.0.0" />
 ```
 
 **Note**: Version 2.0+ targets .NET 10.0 exclusively. The package will automatically use the correct assembly for your .NET 10 project.
@@ -116,4 +116,4 @@ Your `.csproj` should now include BOTH packages:
 
 ```xml
 <PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
-<PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
+<PackageReference Include="WebSpark.HttpClientUtility" Version="5.0.0" />
