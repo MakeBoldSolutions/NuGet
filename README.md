@@ -39,4 +39,4 @@ Commit the version change and release notes, then tag that reviewed commit `v5.0
 
 Owned project references become NuGet dependencies on at least the shared release version. Synchronized release numbers do not force consumers to upgrade every installed package together; use the versions in the suite manifest for the tested combination.
 
-See [migration and compatibility](docs/MIGRATION-5.0.md), [release notes](docs/RELEASE-NOTES.md), [publishing setup](docs/PUBLISHING.md) and [source provenance](migration-sources.json). Original licenses remain in `LICENSES`, and prior changelogs remain in `docs/history`. The original repositories are retained until the publishing cutover succeeds.
+See [verification results](VERIFICATION.md), [migration and compatibility](docs/MIGRATION-5.0.md), [release notes](docs/RELEASE-NOTES.md), [publishing setup](docs/PUBLISHING.md) and [source provenance](migration-sources.json). Original licenses remain in `LICENSES`, and prior changelogs remain in `docs/history`. The original repositories are retained until the publishing cutover succeeds.

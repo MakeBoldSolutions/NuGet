@@ -1,6 +1,6 @@
 # First consolidated suite release
 
-Candidate version: **5.0.0**. Publication is pending.
+Version: **5.0.0**. See `VERIFICATION.md` for the build evidence and current publishing status.
 
 - Seven existing package IDs now build from one MakeBoldSolutions repository and share one release version.
 - All packages record the organization repository, company identity, source commit and source links, with individual readmes, documentation and symbols.
