@@ -60,7 +60,7 @@ var themes = await ActivatorUtilities.CreateInstance<BootswatchStyleProvider>(sc
 Check(themes.Any(theme => theme.name == "Yeti"), "Bootswatch works with the suite HTTP client and retains its offline fallback");
 await using var processor = new TaskListProcessorEnhanced("package-consumer");
 var result = await processor.ExecuteTaskAsync("synthetic-task", Task.FromResult(7));
-Check(result is not null, "The packed task processor executes a synthetic task");
+Check(result.IsSuccessful, "The packed task processor executes a synthetic task successfully");
 Console.WriteLine($"Package consumer passed on {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}.");
 
 public sealed record Payload(int Value);

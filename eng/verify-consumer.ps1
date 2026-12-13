@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $feed = [IO.Path]::GetFullPath($PackageDirectory, $repoRoot)
 $consumer = Join-Path $PSScriptRoot 'consumer/PackageConsumer.csproj'
-$cache = Join-Path $repoRoot 'artifacts/consumer-packages'
+$manifestHash = (Get-FileHash -LiteralPath (Join-Path $feed 'release-manifest.json') -Algorithm SHA256).Hash.Substring(0, 12)
+$cache = Join-Path $repoRoot "artifacts/consumer-packages/$manifestHash"
 Push-Location $repoRoot
 try {
     # An isolated package cache ensures the consumer cannot reuse sibling source or stale local packages.

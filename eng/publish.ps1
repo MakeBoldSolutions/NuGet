@@ -11,6 +11,8 @@ if (-not $env:NUGET_API_KEY) { throw 'NuGet trusted-publishing login must supply
 & python (Join-Path $PSScriptRoot 'verify-packages.py') $feed --verify-manifest
 if ($LASTEXITCODE -ne 0) { throw 'Refusing to publish an invalid package set.' }
 $manifest = Get-Content -LiteralPath (Join-Path $feed 'release-manifest.json') -Raw | ConvertFrom-Json
+& python (Join-Path $PSScriptRoot 'check-publication.py') $feed
+if ($LASTEXITCODE -ne 0) { throw 'Existing immutable NuGet.org content differs from this release.' }
 foreach ($package in $manifest.packages) {
     # The catalog orders dependencies first. Retries resume a partially completed immutable release.
     & dotnet nuget push (Join-Path $feed $package.file) --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate --no-symbols
@@ -18,4 +20,6 @@ foreach ($package in $manifest.packages) {
     & dotnet nuget push (Join-Path $feed $package.symbols) --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
     if ($LASTEXITCODE -ne 0) { throw "Publishing symbols for $($package.id) failed." }
 }
-Write-Host "All seven package pushes completed for $version. Confirm NuGet.org indexing before switching consumers."
+& python (Join-Path $PSScriptRoot 'check-publication.py') $feed --require-all --wait-seconds 300
+if ($LASTEXITCODE -ne 0) { throw 'Package indexing is incomplete; retain these artifacts and rerun the failed publishing job after indexing completes.' }
+Write-Host "All seven packages are indexed and match the verified release for $version."
