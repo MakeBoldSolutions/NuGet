@@ -15,7 +15,7 @@ The API workbench library and its React SPA stay together here; `ui/ApiTestSpark
 
 ## Compatibility carried from the selected sources
 
-- HTTP client packages and ApiTestSpark retain .NET 10 and .NET 11 builds. Bootswatch and TaskListProcessor retain .NET 10 targets and are also checked in a .NET 11 consumer.
+- HTTP client packages and ApiTestSpark retain .NET 10 and .NET 11 builds. TaskListProcessor retains .NET 10 and adds an explicit .NET 11 build so its logging/options dependencies match the consuming framework. Bootswatch retains .NET 10 and is also checked in a .NET 11 consumer.
 - HTTP client 4 source changes remain: unsafe HTTP methods are not retried by default, circuits are isolated by host, and the optional tracing implementation is in the OpenTelemetry companion package. Add that package when using those tracing types.
 - ApiTestSpark 4 source changes remain: the default OpenAPI path is `/openapi/v1.json`, remote base URL paths are preserved/enforced, and cross-origin remote calls require the configured origin policy. See its prior changelog for the full upgrade details.
 - Bootswatch no longer ships site-specific mom/texecon assets. Those names resolve to Yeti; an offline fallback remains. It now consumes the suite HTTP client through a project reference, and the packaged consumer checks their interaction.
@@ -23,5 +23,7 @@ The API workbench library and its React SPA stay together here; `ui/ApiTestSpark
 - Existing HTTP and Bootswatch strong-name keys are retained to preserve signing identities. The suite assembly version advances to the shared major release.
 
 The migration does not change MakeBoldSpark.com's application packages or deploy DemoSite. The live site remains on its tested existing package artifacts until a suite release is published and separately adopted.
+
+The optional `eng/verify-demosite.ps1 -DemoSiteSource C:\NUGET\DemoSite` command tests a fresh isolated copy against the actual package feed. Its adoption record lists the package-version updates and legacy direct framework pins that need aligning to DemoSite's .NET 11 target; it does not modify or deploy the source checkout.
 
 Before archiving the old package repositories, complete the [publishing setup](PUBLISHING.md), publish/index the suite and validate the DemoSite consumer. The separate HTTP package documentation site still has its own deployment; keep it available while its documentation hosting is reconciled.

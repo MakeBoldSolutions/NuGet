@@ -10,7 +10,7 @@ Seven separate NuGet packages are maintained and released together from [MakeBol
 | WebSpark.HttpClientUtility.OpenTelemetry | .NET 10, .NET 11 | HTTP tracing and exporters |
 | WebSpark.HttpClientUtility.Testing | .NET 10, .NET 11 | Fake network and pipeline test helpers |
 | WebSpark.Bootswatch | .NET 10 | Theme components and static assets; usable by .NET 11 hosts |
-| WebSpark.TaskListProcessor | .NET 10 | Task orchestration; usable by .NET 11 hosts |
+| WebSpark.TaskListProcessor | .NET 10, .NET 11 | Task orchestration with matching framework dependency groups |
 
 Package IDs, namespaces and existing signing identities are preserved. Repository and company metadata now point to MakeBoldSolutions. Actual NuGet.org ownership is configured separately from the GitHub organization; follow the [publishing handoff](docs/PUBLISHING.md).
 
