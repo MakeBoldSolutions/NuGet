@@ -26,6 +26,9 @@
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
   </PropertyGroup>
+  <PropertyGroup Condition="$([System.String]::Copy('$(MSBuildProjectDirectory)').StartsWith('$(SuiteRoot)src'))">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
   <PropertyGroup Condition="$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('WebSpark.HttpClientUtility'))">
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>$(SuiteRoot)eng/keys/HttpClientUtility.snk</AssemblyOriginatorKeyFile>
