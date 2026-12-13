@@ -2,13 +2,21 @@
 
 The public source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. The owner selected **public GitHub source under MakeBoldSolutions** and **retained NuGet.org ownership/publishing with markhazleton**. No NuGet.org organization transfer is planned for this release.
 
-## Candidate release: 5.2.0
+## Published release: 5.2.0
 
-PrismSpark is the ninth catalog package. The existing `markhazleton` trusted-publishing policy must
-permit the `WebSpark.PrismSpark` ID and new-package creation. The release workflow verifies and
-publishes all nine packages/symbols together from the reviewed version tag. No publication is
-claimed until the workflow and public package checks succeed. Existing release records below
-describe earlier published suites.
+All nine package/symbol pairs, including the new `WebSpark.PrismSpark` ID, were published by
+[trusted-publishing run 49161774385](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49161774385).
+The existing **markhazleton** policy accepted the new package and retains its ownership. Immutable
+tag **v5.2.0** identifies **9704be51922a077c78079069b8493f0d6da6c634**. All nine NuGet.org payloads match
+the original release artifacts, allowing repository signing. The [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.2.0)
+preserves eighteen package/symbol files and their manifest. Documentation deployment
+[49163001555](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49163001555) succeeded.
+
+DemoSite restored its eight runtime packages from NuGet.org into a fresh isolated cache, verified
+each payload against the release and passed 473 tests. It lists nine packages including the testing
+helper, with Prism, FastEndpoints and workflow chat demonstrations. The owner-controlled IIS
+handoff is `C:/NUGET/DemoSite/artifacts/suite-5.2.0-release/DemoSite.zip`; deployment and legacy host
+cutover remain separate from source publication. Earlier records below remain historical evidence.
 
 ## Published release: 5.1.0
 

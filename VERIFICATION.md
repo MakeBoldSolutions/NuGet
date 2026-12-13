@@ -1,12 +1,12 @@
 # Package consolidation verification
 
-## 5.2.0 PrismSpark candidate verification
+## Published suite 5.2.0 — PrismSpark
 
-Verified locally on December 13, 2026. The nine-package catalog adds WebSpark.PrismSpark for .NET 10 and .NET 11. Source hashes, original licenses and 256 PrismJS fixtures at pinned commit 76dde18a575831c91491895193f56081ac08b0c5 are retained.
+Published December 13, 2026 by [release run 49161774385](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49161774385), from immutable tag v5.2.0 at **9704be51922a077c78079069b8493f0d6da6c634**. The nine-package catalog adds WebSpark.PrismSpark for .NET 10 and .NET 11. Source hashes, original licenses and 256 PrismJS fixtures at pinned commit 76dde18a575831c91491895193f56081ac08b0c5 are retained.
 
-The full suite build and original tests passed (1,711 passed, six inherited skips). PrismSpark then passed 54 tests on each framework, including two additional timeout checks; default grammar regex matches are bounded and explicit caller timeouts are retained. All nine package/symbol pairs passed metadata, source, license, branding and payload checks. Isolated packed consumers passed on both frameworks, including syntax highlighting. Compiled documentation examples and API reflection passed; the generated site contains 441 pages and 31,313 checked internal links/anchors, with no broken links.
+Windows/Linux [CI 49161214234](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49161214234) and release verification passed: **1,715 tests passed, six inherited skips**, including 54 PrismSpark tests on each framework. Default grammar regex matches are bounded at five seconds and explicit caller timeouts are retained. All nine package/symbol pairs passed metadata, source, license, branding and payload checks. Isolated packed consumers passed on both frameworks, including syntax highlighting. All nine publicly downloaded NuGet packages match the immutable release payloads, allowing repository signing. Compiled documentation examples and API reflection passed; the generated site contains 441 pages and more than 31,300 checked internal links/anchors, with no broken links.
 
-These are candidate checks. Official publication and consumer adoption must use artifacts rebuilt from the reviewed release commit. DemoSite owns the interactive Prism pages; source repository retirement and IIS deployment are tracked there. Earlier sections below record previous releases and their original verification states.
+The [release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.2.0) preserves all eighteen package/symbol files and the manifest. Documentation [deployment 49163001555](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49163001555) succeeded. DemoSite's fresh NuGet.org-only restore verifies all eight runtime payloads against the release and passes 473 tests. Chrome passes 22 desktop/mobile route checks and five interactive flows, including actual SignalR updates. DemoSite owns the interactive Prism pages, FastEndpoints and workflow chat. Its IIS deployment remains owner-controlled; source retirement and the ZIP handoff are tracked there. Earlier sections below record previous releases and their original verification states.
 
 ## Published suite 5.1.0 - December 13, 2026
 
