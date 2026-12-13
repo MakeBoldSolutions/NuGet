@@ -38,7 +38,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include="Documentation\*.md" Pack="true" PackagePath="documentation\" />
+    <None Include="Documentation/*.md" Pack="true" PackagePath="documentation/" />
   </ItemGroup>
   <ItemGroup>
 		

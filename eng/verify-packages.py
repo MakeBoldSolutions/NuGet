@@ -104,6 +104,7 @@ def verify(directory: Path) -> dict:
                 notices = archive.read("NOTICE.txt").decode("utf-8-sig")
                 assert "Mark Hazleton and Make Bold Solutions" in notices and "Thomas Park" in notices and "The Bootstrap Authors" in notices, "Missing original or current attribution."
             if package["id"] == "WebSpark.HttpClientUtility":
+                assert "documentation/ErrorHandlingStrategy.md" in names, f"HTTP documentation path is incorrect: {[name for name in names if name.endswith('.md')]}"
                 assert BRAND_CREDIT in license_text(archive.read("documentation/ErrorHandlingStrategy.md")), "Packed HTTP documentation must carry author credits."
             assert not any(".archive/" in name or "appsettings" in name.lower() or "/Data/" in name for name in names), path.name
         symbols = directory / f"{package['id']}.{version}.snupkg"

@@ -53,7 +53,7 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="NOTICE.txt" Pack="true" PackagePath="\" />
-    <None Include="Samples/BootswatchLayout.cshtml" Pack="true" PackagePath="contentFiles\any\any\" />
+    <None Include="Samples/BootswatchLayout.cshtml" Pack="true" PackagePath="contentFiles/any/any/" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
