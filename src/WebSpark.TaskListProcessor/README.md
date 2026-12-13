@@ -1,9 +1,12 @@
+<!-- suite-location -->
+Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
+
 # 🚀 TaskListProcessor
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
-[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen?style=flat-square)](https://github.com/markhazleton/TaskListProcessor)
-[![NuGet](https://img.shields.io/badge/NuGet-Coming%20Soon-orange?style=flat-square)](https://www.nuget.org/packages/TaskListProcessor)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen?style=flat-square)](https://github.com/MakeBoldSolutions/NuGet)
+[![NuGet](https://img.shields.io/badge/NuGet-Coming%20Soon-orange?style=flat-square)](https://www.nuget.org/packages/WebSpark.TaskListProcessor)
 
 > **A modern, enterprise-grade .NET 10.0 library for orchestrating asynchronous operations with comprehensive telemetry, circuit breakers, dependency injection, and advanced scheduling capabilities.**
 
@@ -165,8 +168,8 @@ Advanced topics and optimization:
 
 - **Quick answers**: [FAQ](docs/troubleshooting/faq.md)
 - **Common issues**: [Troubleshooting Guide](docs/troubleshooting/common-issues.md)
-- **Ask questions**: [GitHub Discussions](https://github.com/markhazleton/TaskListProcessor/discussions)
-- **Report bugs**: [GitHub Issues](https://github.com/markhazleton/TaskListProcessor/issues)
+- **Ask questions**: [GitHub Discussions](https://github.com/MakeBoldSolutions/NuGet/discussions)
+- **Report bugs**: [GitHub Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
 ---
 
@@ -224,8 +227,8 @@ TaskListProcessor implements a modern, enterprise-ready architecture with clear 
 
 ```bash
 # Clone the repository
-git clone https://github.com/markhazleton/TaskListProcessor.git
-cd TaskListProcessor
+git clone https://github.com/MakeBoldSolutions/NuGet.git
+cd NuGet
 
 # Build the solution
 dotnet build
@@ -797,8 +800,8 @@ We welcome contributions! Here's how to get started:
 
 ```bash
 # Clone and setup
-git clone https://github.com/markhazleton/TaskListProcessor.git
-cd TaskListProcessor
+git clone https://github.com/MakeBoldSolutions/NuGet.git
+cd NuGet
 
 # Restore dependencies
 dotnet restore
@@ -865,8 +868,8 @@ copies or substantial portions of the Software.
 
 ### 👥 Community & Support
 
-- [🐛 Report Issues](https://github.com/markhazleton/TaskListProcessor/issues) - Bug reports and feature requests
-- [💬 Discussions](https://github.com/markhazleton/TaskListProcessor/discussions) - Community support and Q&A
+- [🐛 Report Issues](https://github.com/MakeBoldSolutions/NuGet/issues) - Bug reports and feature requests
+- [💬 Discussions](https://github.com/MakeBoldSolutions/NuGet/discussions) - Community support and Q&A
 - [📧 Contact Mark](mailto:mark@markhazleton.com) - Direct contact for enterprise support
 
 ### 🔗 Mark Hazleton Online
@@ -883,8 +886,8 @@ copies or substantial portions of the Software.
 Ready to supercharge your async operations? Get started with TaskListProcessor:
 
 ```bash
-git clone https://github.com/markhazleton/TaskListProcessor.git
-cd TaskListProcessor
+git clone https://github.com/MakeBoldSolutions/NuGet.git
+cd NuGet
 dotnet run --project examples/TaskListProcessor.Console
 ```
 

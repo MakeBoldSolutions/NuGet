@@ -28,7 +28,7 @@ try {
     & dotnet build $consumer --configuration Release --no-restore
     if ($LASTEXITCODE -ne 0) { throw 'Package consumer build failed.' }
     foreach ($framework in @('net10.0', 'net11.0')) {
-        & dotnet run --project $consumer --configuration Release --framework $framework --no-build --no-restore
+        & dotnet run --project $consumer --configuration Release --framework $framework --no-build --no-restore -- (Join-Path $feed 'release-manifest.json')
         if ($LASTEXITCODE -ne 0) { throw "Package consumer failed on $framework." }
     }
 }

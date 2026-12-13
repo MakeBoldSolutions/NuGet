@@ -1,8 +1,11 @@
+<!-- suite-location -->
+Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
+
 # ApiTestSpark
 
 [![NuGet](https://img.shields.io/nuget/v/ApiTestSpark)](https://www.nuget.org/packages/ApiTestSpark)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/ApiTestSpark)](https://www.nuget.org/packages/ApiTestSpark)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MarkHazleton/ApiTestSpark/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/LICENSE)
 
 **API Test Spark** is a **Make Bold Spark** API testing workbench, fully owned and managed by
 **[Make Bold Solutions](https://makeboldsolutions.com)**.
@@ -10,9 +13,9 @@
 Embed the branded React SPA into any **.NET 10 or .NET 11 Minimal API** with a single method call.
 Autodiscovers your OpenAPI v3 endpoints and renders a full-featured interactive test harness at `/api-test-spark/`.
 
-**[Live Demo](https://apitest.makeboldspark.com)** &nbsp;·&nbsp;
+**[Live Demo](https://demo.makeboldspark.com/api-test-spark/host-api)** &nbsp;·&nbsp;
 **[Make Bold Spark](https://makeboldspark.com)** &nbsp;·&nbsp;
-**[GitHub](https://github.com/MarkHazleton/ApiTestSpark)** &nbsp;·&nbsp;
+**[GitHub](https://github.com/MakeBoldSolutions/NuGet)** &nbsp;·&nbsp;
 **[NuGet](https://www.nuget.org/packages/ApiTestSpark)**
 
 ---
@@ -51,7 +54,7 @@ Navigate to `https://localhost:{port}/api-test-spark/` — the harness autodisco
 - **More request types** — header parameters, file uploads, form bodies, `allOf` and array bodies, and exact 64-bit integers.
 - **Proxy fixes** — remote cookies are no longer shared between callers, and request bodies without `Content-Length` are forwarded.
 
-See the [changelog](https://github.com/MarkHazleton/ApiTestSpark/blob/main/CHANGELOG.md) for migration steps and full details.
+See the [changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/ApiTestSpark-CHANGELOG.md) for migration steps and full details.
 
 ---
 
@@ -309,7 +312,7 @@ public record Product(
 
 **Add a workflow walkthrough to `info.description`** — renders as markdown in the API info header; ideal for linking resource groups and describing end-to-end flows.
 
-See the [live demo](https://apitest.makeboldspark.com) and [full best-practices guide](https://github.com/MarkHazleton/ApiTestSpark#maximising-your-api-test-spark-experience) for annotated source examples.
+See the [live demo](https://demo.makeboldspark.com/api-test-spark/host-api) and [full best-practices guide](https://github.com/MakeBoldSolutions/NuGet#maximising-your-api-test-spark-experience) for annotated source examples.
 
 ---
 
@@ -349,4 +352,4 @@ app.MapApiTestSpark(options =>
 
 ## License
 
-MIT — [github.com/MarkHazleton/ApiTestSpark](https://github.com/MarkHazleton/ApiTestSpark)
+MIT — [github.com/MarkHazleton/ApiTestSpark](https://github.com/MakeBoldSolutions/NuGet)

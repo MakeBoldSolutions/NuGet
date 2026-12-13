@@ -9,7 +9,7 @@
     <IsPackable>true</IsPackable>
     <Title>WebSpark.HttpClientUtility.Testing - Test Helpers &amp; Fakes</Title>
     <Summary>Test helpers for WebSpark.HttpClientUtility: a fake HTTP handler with a fluent response builder, request verification, and a one-line way to run the library's real pipeline against it.</Summary>
-    <Description>Test helpers for WebSpark.HttpClientUtility. FakeHttpResponseHandler answers requests from a fluent configuration (sequential responses, delays, headers) and verifies what was sent. UseFakeHttpResponseHandler swaps only the network handler of the library's HttpClient, so tests exercise the real retries, authentication and caching. Works with any test framework. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package [4.0.0].</Description>
+    <Description>Test helpers for WebSpark.HttpClientUtility. FakeHttpResponseHandler answers requests from a fluent configuration (sequential responses, delays, headers) and verifies what was sent. UseFakeHttpResponseHandler swaps only the network handler of the library's HttpClient, so tests exercise the real retries, authentication and caching. Works with any test framework. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package at suite version $(SuiteVersion).</Description>
     <PackageTags>httpclient;testing;mocking;fake;unit-testing;test-helpers;test-doubles;http-testing;integration-testing;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageReadmeFile>README-Testing.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -28,6 +28,5 @@
   </ItemGroup>
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
   </PropertyGroup>
 </Project>

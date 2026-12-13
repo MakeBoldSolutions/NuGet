@@ -1,3 +1,6 @@
+<!-- suite-location -->
+Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
+
 # WebSpark.HttpClientUtility.Crawler
 
 A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
@@ -95,6 +98,6 @@ The crawler follows links and redirects from your server, inside your network. I
 
 - [Documentation](https://httpclientutility.makeboldspark.com/examples/crawler-harvested-scenarios/)
 - [Upgrade to 4.0](https://httpclientutility.makeboldspark.com/whats-new/)
-- [Issues](https://github.com/markhazleton/WebSpark.HttpClientUtility/issues)
+- [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
 MIT license.

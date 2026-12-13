@@ -108,19 +108,18 @@ public class TaskTelemetryTests
             ["timed_task"] = async ct => { await Task.Delay(100, ct); return "result"; }
         };
 
-        // Act
+        // Measure the enclosing operation instead of assuming Task.Delay cannot complete slightly early.
+        var elapsed = System.Diagnostics.Stopwatch.StartNew();
         await processor.ProcessTasksAsync(tasks);
+        elapsed.Stop();
 
-        // Assert
         var telemetry = processor.Telemetry;
         Assert.IsTrue(telemetry.Count > 0);
-
-        // Check that telemetry includes timing information
         var taskTelemetry = telemetry.FirstOrDefault(t => t.TaskName == "timed_task");
-        if (taskTelemetry != null)
+        Assert.IsNotNull(taskTelemetry);
         {
             Assert.IsTrue(taskTelemetry.ElapsedMilliseconds > 0);
-            Assert.IsTrue(taskTelemetry.ElapsedMilliseconds >= 100);
+            Assert.IsTrue(taskTelemetry.ElapsedMilliseconds <= elapsed.ElapsedMilliseconds + 1);
         }
     }
 

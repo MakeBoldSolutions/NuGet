@@ -283,7 +283,7 @@ public class TaskListProcessorEnhancedTests
     {
         // Arrange
         var progressReports = new List<TaskProgress>();
-        var progressReporter = new Progress<TaskProgress>(p => progressReports.Add(p));
+        var progressReporter = new NuGetSuite.TestSupport.ImmediateProgress<TaskProgress>(p => progressReports.Add(p));
 
         var processor = new TaskListProcessorEnhanced("TestProcessor", _mockLogger.Object, _options);
         await processor.InitializeAsync();

@@ -1,3 +1,6 @@
+<!-- suite-location -->
+Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
+
 # WebSpark.HttpClientUtility
 
 **HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
@@ -5,10 +8,10 @@
 [![NuGet Version](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Build Status](https://github.com/markhazleton/WebSpark.HttpClientUtility/actions/workflows/publish-nuget.yml/badge.svg)](https://github.com/markhazleton/WebSpark.HttpClientUtility/actions/workflows/publish-nuget.yml)
+[![Build Status](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
 [![.NET 10 and 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet)
 
-[Documentation](https://httpclientutility.makeboldspark.com/) · [Live demo](https://httpclientdecorator.makeboldspark.com/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/CHANGELOG.md)
+[Documentation](https://httpclientutility.makeboldspark.com/) · [Live demo](https://demo.makeboldspark.com/http/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.HttpClientUtility-CHANGELOG.md)
 
 ## Quick start
 
@@ -155,7 +158,7 @@ The [full upgrade guide](https://httpclientutility.makeboldspark.com/whats-new/)
 
 ## Contributing
 
-See the [contributing guide](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/.github/CONTRIBUTING.md). Report security problems [privately](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/.github/SECURITY.md), not in an issue.
+See the [contributing guide](https://github.com/MakeBoldSolutions/NuGet/blob/main/.github/CONTRIBUTING.md). Report security problems [privately](https://github.com/MakeBoldSolutions/NuGet/blob/main/.github/SECURITY.md), not in an issue.
 
 ```bash
 dotnet build --configuration Release
@@ -166,4 +169,4 @@ You need the .NET 11 SDK, the .NET 10 runtime and Node.js 20 or later.
 
 ## License
 
-[MIT](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/LICENSE). Built by [Mark Hazleton](https://markhazleton.com), part of the [Make Bold Spark](https://makeboldspark.com) portfolio.
+[MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/LICENSE). Built by [Mark Hazleton](https://markhazleton.com), part of the [Make Bold Spark](https://makeboldspark.com) portfolio.

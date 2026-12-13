@@ -34,21 +34,8 @@ try {
     process.exit(1);
   } else if (shouldIncrement) {
     throw new Error('Use python eng/set-version.py from the suite root to update all packages together.');
-    // Increment patch version
-    const major = parseInt(versionMatch[1]);
-    const minor = parseInt(versionMatch[2]);
-    const patch = parseInt(versionMatch[3]) + 1;
-    const newVersion = `${major}.${minor}.${patch}`;
-    
-    packageJson.version = newVersion;
-    console.log(`✓ Version incremented: ${version} → ${newVersion}`);
   } else {
     console.log(`✓ Using existing version: ${version}`);
-  }
-
-  if (shouldIncrement) {
-    // Update package.json only for explicit release/version bump workflows.
-    writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2) + '\n', 'utf8');
   }
 
   // Generate build info with current UTC timestamp

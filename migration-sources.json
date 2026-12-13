@@ -2736,5 +2736,11 @@
     "Dedicated demo applications and application-only tests; the maintained site is MakeBoldSolutions/demo.",
     "Human-only archives, DevSpark framework state, credentials, runtime data and build outputs.",
     "The organization ApiTestSpark fork has no commits ahead of the selected personal source and is 44 commits behind."
+  ],
+  "adaptations": [
+    "Central package metadata, dependency versions and coordinated release scripts replace repository-specific build/publish configuration.",
+    "TaskListProcessor adds net11.0 alongside net10.0 so framework dependency groups remain compatible.",
+    "Task tests use synchronous serialized progress observations and elapsed timing bounds to remove scheduler-dependent assertions.",
+    "Obsolete standalone API workbench PowerShell build/version/pack scripts were removed after import; eng/verify.ps1 and eng/set-version.py replace them."
   ]
 }

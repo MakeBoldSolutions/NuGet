@@ -6,7 +6,7 @@
     <AssemblyName>WebSpark.TaskListProcessor</AssemblyName>
     <RootNamespace>WebSpark.TaskListProcessor</RootNamespace>
     <PackageId>WebSpark.TaskListProcessor</PackageId>
-    <Description>A modern, enterprise-grade .NET 10.0 library for orchestrating asynchronous operations with comprehensive telemetry, circuit breakers, dependency injection, and advanced scheduling capabilities. Provides fault isolation, OpenTelemetry integration, priority-based scheduling, and type-safe results for building resilient, observable, high-performance systems.</Description>
+    <Description>A modern, enterprise-grade .NET 10 and .NET 11 library for orchestrating asynchronous operations with comprehensive telemetry, circuit breakers, dependency injection, and advanced scheduling capabilities. Provides fault isolation, OpenTelemetry integration, priority-based scheduling, and type-safe results for building resilient, observable, high-performance systems.</Description>
     <Copyright>Copyright © 2024-2026 Mark Hazleton</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>webspark;task-processing;async;orchestration;circuit-breaker;telemetry;dependency-injection;resilience;opentelemetry;concurrent;batch-processing;task-scheduler;dotnet10</PackageTags>
@@ -46,7 +46,6 @@
   </ItemGroup>
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 </Project>

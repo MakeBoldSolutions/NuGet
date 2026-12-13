@@ -1,3 +1,6 @@
+<!-- suite-location -->
+Maintained by **MakeBoldSolutions** in the [shared package repository](https://github.com/MakeBoldSolutions/NuGet). Build and release instructions are in its root README; the shared version comes from `eng/Version.props`. Live examples: [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com).
+
 # WebSpark.HttpClientUtility.Testing
 
 A fake network for testing code that uses [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). Retries, authentication and caching run as they do in production; only the network is replaced.
@@ -74,6 +77,6 @@ network.VerifyHeader("X-API-Key", "secret-key");
 ## Links
 
 - [Documentation](https://httpclientutility.makeboldspark.com/getting-started/)
-- [Issues](https://github.com/markhazleton/WebSpark.HttpClientUtility/issues)
+- [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
 MIT license.

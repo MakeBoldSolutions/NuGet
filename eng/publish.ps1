@@ -11,6 +11,10 @@ if (-not $env:NUGET_API_KEY) { throw 'NuGet trusted-publishing login must supply
 & python (Join-Path $PSScriptRoot 'verify-packages.py') $feed --verify-manifest
 if ($LASTEXITCODE -ne 0) { throw 'Refusing to publish an invalid package set.' }
 $manifest = Get-Content -LiteralPath (Join-Path $feed 'release-manifest.json') -Raw | ConvertFrom-Json
+$commit = & git -C $repoRoot rev-parse HEAD
+if ($LASTEXITCODE -ne 0 -or @($manifest.packages | Where-Object { $_.commit -cne $commit }).Count -gt 0) {
+    throw 'The verified artifacts must come from the current tagged source commit.'
+}
 & python (Join-Path $PSScriptRoot 'check-publication.py') $feed
 if ($LASTEXITCODE -ne 0) { throw 'Existing immutable NuGet.org content differs from this release.' }
 foreach ($package in $manifest.packages) {

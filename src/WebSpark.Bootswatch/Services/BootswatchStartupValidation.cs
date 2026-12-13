@@ -116,7 +116,7 @@ public class BootswatchStartupValidation : IHostedService
             _logger.LogWarning(
                 "⚠️ WebSpark.Bootswatch configuration validation completed with warnings. " +
                 "The application will function with default values, but you should review the warnings above. " +
-                "For complete setup guide, see: https://github.com/MarkHazleton/WebSpark.Bootswatch/wiki/Getting-Started");
+                "For complete setup guide, see: https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.Bootswatch/README.md");
         }
     }
 }

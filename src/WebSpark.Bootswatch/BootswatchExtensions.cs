@@ -105,7 +105,7 @@ public static class BootswatchExtensions
     /// 2. AddHttpClientUtility() called before this method
     /// 3. Configuration in appsettings.json (HttpRequestResultPollyOptions section)
     /// 
-    /// For troubleshooting, see: https://github.com/MarkHazleton/WebSpark.Bootswatch#-common-errors--solutions
+    /// For troubleshooting, see: https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.Bootswatch/README.md
     /// </remarks>
     public static IServiceCollection AddBootswatchThemeSwitcher(this IServiceCollection services)
     {
@@ -152,7 +152,7 @@ public static class BootswatchExtensions
                 "       \"RetryDelaySeconds\": 1\n" +
                 "     }\n" +
                 "   }\n\n" +
-                "For complete setup guide, see: https://github.com/MarkHazleton/WebSpark.Bootswatch/wiki/Getting-Started");
+                "For complete setup guide, see: https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.Bootswatch/README.md");
         }
     }
 

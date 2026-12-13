@@ -1,5 +1,6 @@
 using System.Net;
 using System.Reflection;
+using System.Text.Json;
 using ApiTestSpark;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +20,8 @@ static void Check(bool condition, string description)
 }
 
 var suiteVersion = Assembly.GetExecutingAssembly().GetName().Version;
+using var manifest = JsonDocument.Parse(await File.ReadAllTextAsync(args.Single()));
+var expectedCommit = manifest.RootElement.GetProperty("packages")[0].GetProperty("commit").GetString();
 var assemblies = new[] {
     typeof(ApiTestSparkExtensions).Assembly,
     typeof(HttpRequestResult<>).Assembly,
@@ -30,6 +33,7 @@ var assemblies = new[] {
 };
 Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 7, "Seven separate package assemblies load");
 Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
+Check(assemblies.All(a => a.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.EndsWith("+" + expectedCommit) == true), "Packed assemblies match the source commit in the release manifest");
 
 var apiAssembly = typeof(ApiTestSparkExtensions).Assembly;
 var resources = apiAssembly.GetManifestResourceNames();

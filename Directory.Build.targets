@@ -1,4 +1,7 @@
 <Project>
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReleaseNotes>$(SuiteVersion): Coordinated MakeBoldSolutions package suite. Compatibility and release notes: https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/RELEASE-NOTES.md</PackageReleaseNotes>
+  </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
   </ItemGroup>

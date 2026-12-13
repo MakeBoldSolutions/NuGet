@@ -6,7 +6,7 @@
     <OutputType>Library</OutputType>
     <IsPackable>true</IsPackable>
     <Title>WebSpark.HttpClientUtility.OpenTelemetry - Tracing and Exporters</Title>
-    <Description>OpenTelemetry tracing for WebSpark.HttpClientUtility: registers the library's activity sources and HttpClient instrumentation, with optional console and OTLP exporters. URLs are redacted before they reach a span. Part of the base package before 4.0. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package [4.0.0].</Description>
+    <Description>OpenTelemetry tracing for WebSpark.HttpClientUtility: registers the library's activity sources and HttpClient instrumentation, with optional console and OTLP exporters. URLs are redacted before they reach a span. Part of the base package before 4.0. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package at suite version $(SuiteVersion).</Description>
     <PackageTags>httpclient;opentelemetry;tracing;observability;otlp;distributed-tracing;dotnet;aspnetcore;net10;net11</PackageTags>
     <PackageReadmeFile>README-OpenTelemetry.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
@@ -27,6 +27,5 @@
   </ItemGroup>
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
   </PropertyGroup>
 </Project>

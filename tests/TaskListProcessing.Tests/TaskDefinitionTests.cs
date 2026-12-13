@@ -321,7 +321,7 @@ public class TaskDefinitionTests
     {
         // Arrange
         var progressReports = new List<TaskProgress>();
-        var progressReporter = new Progress<TaskProgress>(p => progressReports.Add(p));
+        var progressReporter = new NuGetSuite.TestSupport.ImmediateProgress<TaskProgress>(p => progressReports.Add(p));
 
         var processor = CreateProcessor();
         await processor.InitializeAsync();
