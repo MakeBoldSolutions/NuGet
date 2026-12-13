@@ -23,7 +23,7 @@ Package IDs, namespaces and existing signing identities are preserved. The GitHu
 
 All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
 
-**Next release: 5.1.0 (unpublished).** Slurper joins the suite as its eighth package, targeting .NET 10 and .NET 11. The standalone 3.5.2 package remains the choice for .NET 8/.NET 9 consumers.
+**Suite 5.1.0** adds Slurper as its eighth package, targeting .NET 10 and .NET 11. The standalone 3.5.2 package remains the choice for .NET 8/.NET 9 consumers.
 
 ## Unified documentation
 
