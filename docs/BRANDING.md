@@ -1,6 +1,6 @@
 # Package branding and attribution
 
-All seven packages use the **Make Bold Solutions** logo and credit **Mark Hazleton and Make Bold Solutions**. The GitHub organization is spelled `MakeBoldSolutions`; NuGet.org package ownership remains `markhazleton`.
+All eight packages use the **Make Bold Solutions** logo and credit **Mark Hazleton and Make Bold Solutions**. The GitHub organization is spelled `MakeBoldSolutions`; NuGet.org package ownership remains `markhazleton`.
 
 The approved 128 × 128 PNG is [branding/make-bold-solutions.png](branding/make-bold-solutions.png), copied unchanged from the existing ApiTestSpark package icon. The favicon is the approved Make Bold mark already used by DemoSite. Package icons are embedded PNGs; README images use absolute raw.githubusercontent.com URLs supported by NuGet.org.
 
@@ -15,6 +15,7 @@ The approved 128 × 128 PNG is [branding/make-bold-solutions.png](branding/make-
 | WebSpark.HttpClientUtility.Testing | https://demo.makeboldspark.com/http/ |
 | WebSpark.Bootswatch | https://demo.makeboldspark.com/themes/ |
 | WebSpark.TaskListProcessor | https://demo.makeboldspark.com/tasks/ |
+| WebSpark.Slurper | https://demo.makeboldspark.com/slurper/ |
 
 Existing source licenses, third-party notices and historical changelogs retain their original attribution. This includes the Control Origins copyright in Bootswatch's original MIT license; a brand refresh does not remove that notice. Current Bootstrap and Bootswatch credits remain in the packaged `NOTICE.txt`.
 

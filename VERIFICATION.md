@@ -1,5 +1,17 @@
 # Package consolidation verification
 
+## 5.1.0 Slurper integration — local, unpublished
+
+Verified December 13, 2026 on Windows. The suite now contains eight packages; Slurper builds and tests for `net10.0;net11.0`. Its original ID, namespaces, APIs and MIT license are retained. Its .NET 8/.NET 9 targets are removed; consumers on those runtimes can retain standalone 3.5.2.
+
+- Suite Release build passed. Tests: **1,607 passed, six inherited skips**, zero failures. Slurper: **234 passed and three inherited skips on each framework**.
+- All **eight package/symbol pairs** passed the content/metadata/license/branding audit. Isolated packaged consumers passed on .NET 10.0.16 and .NET 11.0.1.
+- DemoSite adopted the actual packages through a repository-local temporary feed and passed **439 tests**, including Slurper extraction, search, routes and OpenAPI integration. Its local deployment ZIP includes the Slurper assembly and catalogs.
+- Compiled documentation examples passed. Documentation has **280 indexed pages**, **366 total pages including compatibility pages**, and **24,840 verified links/anchors** across all eight packages, with no broken internal links.
+- The original Slurper checkout remains unchanged. `migration-sources.json` records source hashes at commit `2fd2a29cee533a3303e94c74a4f158d243c4586f`; its previous README is preserved in `docs/history/slurper`.
+
+Evidence is under ignored `artifacts/slurper-*` directories. These are local preview artifacts from the base Git commit plus uncommitted integration changes. Commit/review the source and rebuild immutable release artifacts before publication. No package publication, site deployment or source-repository retirement was performed. Existing documentation/nullability/analyzer warnings remain.
+
 ## Unified documentation
 
 The canonical site is [nuget.makeboldspark.com](https://nuget.makeboldspark.com), built and deployed from this repository through the [documentation workflow](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/documentation.yml).

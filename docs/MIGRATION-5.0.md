@@ -13,6 +13,14 @@ The package IDs and public namespaces remain the same. Consumers install only th
 
 The API workbench library and its React SPA stay together here; `ui/ApiTestSpark` supplies embedded assets to `src/ApiTestSpark`. Its strict TypeScript, ESLint and MSTest gates remain. Dedicated demo applications, test cases coupled to the old demo host, secrets, human-only archives and generated build outputs are excluded.
 
+## Slurper joins in 5.1.0
+
+Imported from Slurper commit `2fd2a29cee533a3303e94c74a4f158d243c4586f`. `WebSpark.Slurper` keeps its package ID, public types and namespaces, and now uses the suite version, dependency management, branding and release pipeline. The original Jim (Dimitrios) Andrakakis MIT license is retained unchanged.
+
+The standalone 3.5.2 targets were .NET 8, .NET 9 and .NET 10. The suite targets .NET 10 and .NET 11; .NET 8/.NET 9 consumers should retain 3.5.2 until upgrading. The inherited tests run on both supported frameworks. The old README is preserved in `docs/history/slurper`.
+
+The original checkout remains at `C:/NUGET/Slurper` with its Git history intact. Its demo controllers, views and bundled data now live in DemoSite's Slurper area, using DemoSite's shared layout, host environment and packaged dependencies.
+
 ## Compatibility carried from the selected sources
 
 - HTTP client packages and ApiTestSpark retain .NET 10 and .NET 11 builds. TaskListProcessor retains .NET 10 and adds an explicit .NET 11 build so its logging/options dependencies match the consuming framework. Bootswatch retains .NET 10 and is also checked in a .NET 11 consumer.

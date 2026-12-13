@@ -2786,6 +2786,489 @@
       "source": "README.md",
       "destination": "docs/history/TaskListProcessor-README.md",
       "source_sha256": "6f5521560523a2dbeb99bd752656ccefd28ed1ca74c1369792dabe5b1cf5e929"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Configuration/SlurperOptions.cs",
+      "destination": "src/WebSpark.Slurper/Configuration/SlurperOptions.cs",
+      "source_sha256": "13485f2e65f83539935c37a9433c653de2db8470450c49688250e02dbc6a8f12"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Exceptions/SlurperExceptions.cs",
+      "destination": "src/WebSpark.Slurper/Exceptions/SlurperExceptions.cs",
+      "source_sha256": "2d333e8f6bf9f3334fbde2da67f0f9167d4c43515c734778d48c25ec811e1a7e"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extensions/ISlurperPlugin.cs",
+      "destination": "src/WebSpark.Slurper/Extensions/ISlurperPlugin.cs",
+      "source_sha256": "8054d43f13763f8f9687223ded2641340207d42432740857b7dfbbd6b08fd7de"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extensions/ServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.Slurper/Extensions/ServiceCollectionExtensions.cs",
+      "source_sha256": "e282ab6b389183707d12b79f6de026643217da9da7f767df40f88d65ba84ce1a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/CsvExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/CsvExtractor.cs",
+      "source_sha256": "09e433584899310a3dfb84d23a0dcad576f8d4d08cc2de90f616ae1cc04188f5"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/HtmlExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/HtmlExtractor.cs",
+      "source_sha256": "5fe0f78ef31744d67f73cb96282464876053802967da6fce5aba6352daf1b897"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/ICsvExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/ICsvExtractor.cs",
+      "source_sha256": "305caf640346b725292d171639b1dff16d69de28229ba8575dfc6c6bfba1c6de"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/IExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/IExtractor.cs",
+      "source_sha256": "7528e8de64956b3ff92a9032165584412f957e4c72a8d38e79367ef900ab863b"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/IHtmlExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/IHtmlExtractor.cs",
+      "source_sha256": "3af49e325e1a2abd6e64a77e49c0ef53b343bd54e3e1658fea5469ea59584ce1"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/IJsonExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/IJsonExtractor.cs",
+      "source_sha256": "b679ddfce185618eca1409144b1dec167729110708601e726d97c4e0932b6f55"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/IXmlExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/IXmlExtractor.cs",
+      "source_sha256": "1d53c9f97b017241f66556e79cdb38ff222eb9bc003c008037efb0f1173759b2"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/JsonExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/JsonExtractor.cs",
+      "source_sha256": "2baf3238c9f0838360e0cf7cd0f22721bca8fab4e8c1991b59478e6af6ec9b31"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Extractors/XmlExtractor.cs",
+      "destination": "src/WebSpark.Slurper/Extractors/XmlExtractor.cs",
+      "source_sha256": "37a550838a53feb9baaefd9eec739b46682566d3e0b76115b211a60430dad48a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/icon.png",
+      "destination": "src/WebSpark.Slurper/icon.png",
+      "source_sha256": "b12ec75df55641660d434bbf384165efa4718c0a907ce89bcf9f8ff0927f310d"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/ISlurperFactory.cs",
+      "destination": "src/WebSpark.Slurper/ISlurperFactory.cs",
+      "source_sha256": "a0d42593e7c4c81741603ecf4885f92a6ad13897284c066f0fb708d93cb35a06"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/JsonSlurper.cs",
+      "destination": "src/WebSpark.Slurper/JsonSlurper.cs",
+      "source_sha256": "1459e8ac10d9c7bffcf358bde5d4389cec8fa57b235dac82ea0d76a4654a0c6c"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/LICENSE.txt",
+      "destination": "src/WebSpark.Slurper/LICENSE.txt",
+      "source_sha256": "9b3a3674f05a4625e5e60ac856c12ae5c9362b798f83ecfe8bb831c9a74a4102"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/obj/project.assets.json",
+      "destination": "src/WebSpark.Slurper/obj/project.assets.json",
+      "source_sha256": "0e00c6f6e022ed49d1649266125ea33c2c65ba562165c903622e49581fae3895"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/obj/project.nuget.cache",
+      "destination": "src/WebSpark.Slurper/obj/project.nuget.cache",
+      "source_sha256": "77433362cad04c91dc03ccc3d8e5978d5c53585496a37ced0e1be1ee77514910"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.dgspec.json",
+      "destination": "src/WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.dgspec.json",
+      "source_sha256": "1e3231f4e06c476451ffceef9dbe50618e61f970337a3cce4c8fd427e2193c28"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.g.props",
+      "destination": "src/WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.g.props",
+      "source_sha256": "44f85ad2855163a9ef9b9e827c15de01c149331844d0af7d4476ffed4c66ba87"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.g.targets",
+      "destination": "src/WebSpark.Slurper/obj/WebSpark.Slurper.csproj.nuget.g.targets",
+      "source_sha256": "c55f2b697fee70f5366543a28adbe0f3c43871182fb4c59295d72efccf016f8b"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Plugins/YamlExtractorPlugin.cs",
+      "destination": "src/WebSpark.Slurper/Plugins/YamlExtractorPlugin.cs",
+      "source_sha256": "9167d867eb141fbbbbb74c4c53ddacfce683fa945b8e028db37eafdc82baefc4"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/README.md",
+      "destination": "src/WebSpark.Slurper/README.md",
+      "source_sha256": "66a6fc968773d1657cfe4d4e75fe55ec610bc09610acbc53c9b7e91b3a2ee56a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Serializers/SerializerFactory.cs",
+      "destination": "src/WebSpark.Slurper/Serializers/SerializerFactory.cs",
+      "source_sha256": "bdee2710822d679b15e8c88c8343efd0a45f259d8497599a25b23af7c10adb58"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Services/HttpClientService.cs",
+      "destination": "src/WebSpark.Slurper/Services/HttpClientService.cs",
+      "source_sha256": "e56c494bd19e792bf1c0d19984a897954a3aa4dd3368253e1d83787c64832893"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Services/IHttpClientService.cs",
+      "destination": "src/WebSpark.Slurper/Services/IHttpClientService.cs",
+      "source_sha256": "6405ed8c2dd3b5b906af58d31b3aa5ca07987a0d9638b9c4e8e2283e27d9f8ba"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/SlurperFactory.cs",
+      "destination": "src/WebSpark.Slurper/SlurperFactory.cs",
+      "source_sha256": "3977deaf650591d788986f293b24daa1837cf375184f596e56ade394f446b01d"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/ToStringExpandoObject.cs",
+      "destination": "src/WebSpark.Slurper/ToStringExpandoObject.cs",
+      "source_sha256": "60826904e40946a57f4d114f743ce46d04f908eb81699aa4b8985cb981edbf2a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/USAGE.md",
+      "destination": "src/WebSpark.Slurper/USAGE.md",
+      "source_sha256": "14f97ac3db66692ed4abe61167c07ec4f12edf8e206399c4d3a1724ecea8914a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/Utilities/InputValidator.cs",
+      "destination": "src/WebSpark.Slurper/Utilities/InputValidator.cs",
+      "source_sha256": "923bb7d33647ee51662f9ef147684aeac46abf4026ff896755d1967a0ae84b96"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/ValueConversionException.cs",
+      "destination": "src/WebSpark.Slurper/ValueConversionException.cs",
+      "source_sha256": "5b04c3048ff5cc8d9a10fb88a593cb179e44ac89d8e60c3521934ba0561ba7f2"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/WebSpark.Slurper.csproj",
+      "destination": "src/WebSpark.Slurper/WebSpark.Slurper.csproj",
+      "source_sha256": "a549f47e9eb79cecaeb5c316faccfa64e4288b780d010070b9cbf5f4a6276a11"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper/XmlSlurper.cs",
+      "destination": "src/WebSpark.Slurper/XmlSlurper.cs",
+      "source_sha256": "9e00487ece65bdd1312ae3120d41bf9196887416e0c871e8fba4da6b3ee7d8c9"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/ExceptionTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/ExceptionTests.cs",
+      "source_sha256": "afa78c9284774d54d7b039b12f8b6de26cf97db266ce1d3ec95d75ce62182d6c"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Extractors/CsvExtractorTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Extractors/CsvExtractorTests.cs",
+      "source_sha256": "4c1837781eb69c0c7b546a5657aecb4ab270e90692dbec15897183714a1d26e0"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Extractors/HtmlExtractorTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Extractors/HtmlExtractorTests.cs",
+      "source_sha256": "a131b003b627927bdfe55cf9c374ae8d49fa3490630faac0dc4df885ff06c6ae"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Extractors/JsonExtractorTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Extractors/JsonExtractorTests.cs",
+      "source_sha256": "abbcd1126a3b3710df4e8618f50d1db3909a8a7c6075bc70a34049dc0c164d21"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Extractors/XmlExtractorTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Extractors/XmlExtractorTests.cs",
+      "source_sha256": "446344920941eb68efb3baa2b5f30e6be65eb5f54d6cf4063988c3a52f032e06"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/InputValidatorTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/InputValidatorTests.cs",
+      "source_sha256": "b5b14586f07c46cb172dfead04f31af81971f60e3402a46e10c5471389a045ba"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/JsonSlurperTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/JsonSlurperTests.cs",
+      "source_sha256": "e85b334bfe1bf3a3118d7b7d0c369d87e675ee512c050684283755df28e76998"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Serializers/ExpandoObjectExtensionsTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Serializers/ExpandoObjectExtensionsTests.cs",
+      "source_sha256": "11cee972848e444c94924a69e9fd2d6be61ce1f42dcec1d5935b0e16a157a710"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/Serializers/SerializerOptionsTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/Serializers/SerializerOptionsTests.cs",
+      "source_sha256": "3d0fd07f9105dc72df8e8dbd9ebd37ce620d56d66367fd732acf3d35a76308ed"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/ServiceCollectionExtensionsTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/ServiceCollectionExtensionsTests.cs",
+      "source_sha256": "fe10540e489ffd271f539138f2e745adeb4238b4b677507a2813b38aab8a6adf"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/SlurperFactoryTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/SlurperFactoryTests.cs",
+      "source_sha256": "cea1867b00e9d7580c5da2d0dfd4a88673d0cf57eba773f9893796e71d382091"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/BareJsonArray.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/BareJsonArray.json",
+      "source_sha256": "6edf93df8375b5e265edd9faf851f5a2480f77c7d8dd42642f94614caa4fb1b6"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/BaseJson.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/BaseJson.json",
+      "source_sha256": "bedeb41b82bc4bdc195f33494a6da489878f7a8bd494f2d91a3fb6129516d4f4"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/BaseJsonArray.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/BaseJsonArray.json",
+      "source_sha256": "0c606560760e4536bdf26fb6a3fb0e50603e4fd55569846a9f103bfcf11ed041"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/Book.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/Book.json",
+      "source_sha256": "946bb938c657aaaad882806eb205d28fdb76d0801c85f59d800c1fe6c34b6047"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/Book.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/Book.xml",
+      "source_sha256": "01c24027c6744c87b311e22c7182eaebb605d07003f0800b838a42f59a241e53"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/BookCatalog.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/BookCatalog.json",
+      "source_sha256": "1351e10b043b9dda365c628a074e40be8896f89eb7c32946c326134f051aa46d"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/BookCatalog.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/BookCatalog.xml",
+      "source_sha256": "241d36ef9ab33b29764e69a7969429363bddceb848b1a2ab45ec94739253285e"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/CData.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/CData.xml",
+      "source_sha256": "3c1a084837af6a87e59dce073a1eee2e38f347e53232eac233b6656ce8bc1db6"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/City.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/City.json",
+      "source_sha256": "9e9ec99b3d6f1ee847e007cb101bef55aa842d229b80382917f22e941bd00530"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/City.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/City.xml",
+      "source_sha256": "073ca60e95e24115a2858e9bc92b6b8161430881e7c6dc8dcf901995926b7364"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/Cityinfo.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/Cityinfo.json",
+      "source_sha256": "86cadf0beee877d09659a31bd7b26e0a9145b97dbeeee9be2c86894ed823328c"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/CityInfo.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/CityInfo.xml",
+      "source_sha256": "983fc2d4f0d665a9bac05f8d41e37dbdf81030ccafc35eeeb916ce6d57b74e0a"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/HardwareSettings.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/HardwareSettings.json",
+      "source_sha256": "c02790db2521abe8eb8baa263a347b138e08b6eaded3bb3d4ccb0c137283fd78"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/HardwareSettings.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/HardwareSettings.xml",
+      "source_sha256": "eb9e76fcb3543fdc6ff6e7e18ce4cb9e02c5393043d74dec80d14dd0139d5e99"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/localhost-site-file.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/localhost-site-file.xml",
+      "source_sha256": "999c3d5f81a3aa62b2e866ceb669e7bebd05ee33866d37b3f48d01a67594be24"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/mondial-3.0.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/mondial-3.0.xml",
+      "source_sha256": "a092a8e8c063a87d6c487c3ccc98d22d7ebaa5eccf57f0cc658db975fbb0ee67"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/Nutrition.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/Nutrition.json",
+      "source_sha256": "36a5af55d3d84594c2dac351349d858effdba107ff3fe524713fe4d8e20ed311"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/Nutrition.xml",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/Nutrition.xml",
+      "source_sha256": "6878f69a665205c2e5be66f542600e99e375aedadadb6949dd3a0a0d26eefe8e"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/testdata/socialsample.json",
+      "destination": "tests/WebSpark.Slurper.Tests/testdata/socialsample.json",
+      "source_sha256": "b1e3b7f8f54d717ed116e820543a219498d808fc1e0d1318bfb8dc8e211206f6"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/TestDataGenerator.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/TestDataGenerator.cs",
+      "source_sha256": "c7ece84f50edf5918f0965b42dc46e3eb7afd57e5540ac7f5b990b36ad02af23"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/TestUtility.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/TestUtility.cs",
+      "source_sha256": "f6e5399be7a3de83197866d882800f161d02e806db400038f61199fc6c7a3c5d"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/WebSpark.Slurper.Tests.csproj",
+      "destination": "tests/WebSpark.Slurper.Tests/WebSpark.Slurper.Tests.csproj",
+      "source_sha256": "06ddcf8e5f94cadb3ba20ea9ead3ba1e935033bcec9d4eadee5ec44a11517a2e"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/XmlSlurperTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/XmlSlurperTests.cs",
+      "source_sha256": "121a4d6d49195c293ff36f989844e31e96efc41f2334a807832a73798b8171e3"
+    },
+    {
+      "repository": "Slurper",
+      "commit": "2fd2a29cee533a3303e94c74a4f158d243c4586f",
+      "source": "WebSpark.Slurper.Tests/YamlExtractorPluginTests.cs",
+      "destination": "tests/WebSpark.Slurper.Tests/YamlExtractorPluginTests.cs",
+      "source_sha256": "6decc3647c3d72c23a1913bb6402a1046e3879e2d84dba579da967f710fdbc9f"
     }
   ],
   "excluded": [

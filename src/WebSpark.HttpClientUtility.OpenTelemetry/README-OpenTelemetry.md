@@ -11,7 +11,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.OpenTelemetry) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
 <!-- package-branding:end -->
 
 [Documentation](https://nuget.makeboldspark.com/packages/opentelemetry/) · [API reference](https://nuget.makeboldspark.com/api/opentelemetry/)
@@ -19,7 +19,7 @@ Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/Mak
 OpenTelemetry tracing for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility/). Before 4.0 these types were part of the base package; the namespace has not changed.
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.OpenTelemetry --version 5.0.1
+dotnet add package WebSpark.HttpClientUtility.OpenTelemetry --version 5.1.0
 ```
 
 ```csharp

@@ -11,7 +11,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/themes/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
 <!-- package-branding:end -->
 
 [Documentation](https://nuget.makeboldspark.com/packages/bootswatch/) · [API reference](https://nuget.makeboldspark.com/api/bootswatch/)
@@ -25,8 +25,8 @@ The library targets **.NET 10** and can also be used by **.NET 11** hosts. Both 
 ## Install
 
 ```bash
-dotnet add package WebSpark.Bootswatch --version 5.0.1
-dotnet add package WebSpark.HttpClientUtility --version 5.0.1
+dotnet add package WebSpark.Bootswatch --version 5.1.0
+dotnet add package WebSpark.HttpClientUtility --version 5.1.0
 ```
 
 WebSpark.HttpClientUtility is a package dependency; it must also be registered in dependency injection before the Bootswatch services.

@@ -29,9 +29,10 @@ var assemblies = new[] {
     typeof(OpenTelemetryServiceCollectionExtensions).Assembly,
     typeof(FakeHttpResponseHandler).Assembly,
     typeof(BootswatchStyleProvider).Assembly,
+    typeof(WebSpark.Slurper.SlurperFactory).Assembly,
     typeof(TaskListProcessorEnhanced).Assembly
 };
-Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 7, "Seven separate package assemblies load");
+Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 8, "Eight separate package assemblies load");
 Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
 Check(assemblies.All(a => a.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.EndsWith("+" + expectedCommit) == true), "Packed assemblies match the source commit in the release manifest");
 
@@ -62,6 +63,8 @@ Check(response.StatusCode == HttpStatusCode.OK && response.ResponseResults?.Valu
 Check(scope.ServiceProvider.GetRequiredService<ISiteCrawler>() is not null, "Crawler services resolve alongside the HTTP pipeline");
 var themes = await ActivatorUtilities.CreateInstance<BootswatchStyleProvider>(scope.ServiceProvider).GetSiteStylesAsync();
 Check(themes.Any(theme => theme.name == "Yeti"), "Bootswatch works with the suite HTTP client and retains its offline fallback");
+dynamic extracted = new WebSpark.Slurper.SlurperFactory().CreateJsonExtractor().Extract("{\"name\":\"Slurper\"}").First();
+Check(extracted.name.ToString() == "Slurper", "The packed Slurper extracts dynamic JSON");
 await using var processor = new TaskListProcessorEnhanced("package-consumer");
 var result = await processor.ExecuteTaskAsync("synthetic-task", Task.FromResult(7));
 Check(result.IsSuccessful, "The packed task processor executes a synthetic task successfully");

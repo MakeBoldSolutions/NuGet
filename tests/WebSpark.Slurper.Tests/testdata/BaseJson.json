@@ -1,0 +1,10 @@
+﻿{
+  "Name": "Joe",
+  "Age": 22,
+  "CanDrive": true,
+  "ContactDetails": {
+    "Email": "joe@hotmail.com",
+    "Mobile": "07738277382",
+    "Fax": null
+  }
+}

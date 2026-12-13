@@ -11,7 +11,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
 <!-- package-branding:end -->
 
 [Documentation](https://nuget.makeboldspark.com/packages/http-client/) · [API reference](https://nuget.makeboldspark.com/api/http-client/)
@@ -23,7 +23,7 @@ Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/Mak
 ## Quick start
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility --version 5.0.1
+dotnet add package WebSpark.HttpClientUtility --version 5.1.0
 ```
 
 ```csharp

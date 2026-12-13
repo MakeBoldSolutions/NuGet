@@ -76,6 +76,17 @@
       "docsSlug": "api-test-spark",
       "description": "Embedded API workbench with OpenAPI discovery and remote API profiles.",
       "demoPath": "/api-test-spark/host-api"
+    },
+    {
+      "id": "WebSpark.Slurper",
+      "project": "src/WebSpark.Slurper/WebSpark.Slurper.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ],
+      "docsSlug": "slurper",
+      "description": "Dynamic XML, JSON, CSV and HTML extraction with serialization and dependency injection.",
+      "demoPath": "/slurper/"
     }
   ]
 }

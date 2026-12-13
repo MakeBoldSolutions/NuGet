@@ -1,6 +1,6 @@
 # Unified package documentation
 
-The canonical documentation site is **https://nuget.makeboldspark.com**. All seven package guides, migration notes, searchable API references and licenses belong to this repository. Demonstrations remain at https://demo.makeboldspark.com.
+The canonical documentation site is **https://nuget.makeboldspark.com**. All eight package guides, migration notes, searchable API references and licenses belong to this repository. Demonstrations remain at https://demo.makeboldspark.com.
 
 ## Build locally
 
@@ -10,11 +10,11 @@ Install PowerShell 7, Node.js 24 and the .NET 10 and 11 SDKs/runtimes, then run:
 
 Use -SkipInstall after dependencies are installed. Serve artifacts/docs-site with any local static HTTP server. The build has no dependency on the original package repositories, DemoSite, IIS or account credentials.
 
-The build compiles and runs examples in eng/DocsApi/Examples.cs using synthetic HTTP handlers and local services. It loads all seven assemblies and their XML comments to generate namespace/type/member references, then builds the Eleventy site, API-aware search index, sitemap and compatibility pages. Every internal link and anchor is checked. Output and verification evidence stay under the ignored artifacts directory.
+The build compiles and runs examples in eng/DocsApi/Examples.cs using synthetic HTTP handlers and local services. It loads all eight assemblies and their XML comments to generate namespace/type/member references, then builds the Eleventy site, API-aware search index, sitemap and compatibility pages. Every internal link and anchor is checked. Output and verification evidence stay under the ignored artifacts directory.
 
 ## Edit content
 
-- Package overview pages come from the seven source READMEs.
+- Package overview pages come from the eight source READMEs.
 - Guides, layouts, navigation, search and styles live in docs/site.
 - Snippets marked with snippet comments are extracted from compiled C# regions.
 - eng/packages.json owns package descriptions, slugs and demo destinations.

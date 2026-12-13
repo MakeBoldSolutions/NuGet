@@ -27,4 +27,4 @@ foreach ($package in $manifest.packages) {
 }
 & python -u (Join-Path $PSScriptRoot 'check-publication.py') $feed --require-all --wait-seconds $IndexWaitSeconds
 if ($LASTEXITCODE -ne 0) { throw 'Package indexing is incomplete; retain these artifacts and rerun the failed publishing job after indexing completes.' }
-Write-Host "All seven packages are indexed and match the verified release for $version."
+Write-Host "All eight packages are indexed and match the verified release for $version."

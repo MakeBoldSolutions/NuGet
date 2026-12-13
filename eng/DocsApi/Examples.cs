@@ -31,7 +31,19 @@ static class DocumentationExamples
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
-        Console.WriteLine("Documentation examples passed for all seven packages without external network calls.");
+        Slurper();
+        Console.WriteLine("Documentation examples passed for all eight packages without external network calls.");
+    }
+
+    static void Slurper()
+    {
+        #region slurper
+        var factory = new WebSpark.Slurper.SlurperFactory();
+        dynamic person = factory.CreateJsonExtractor()
+            .Extract("{\"name\":\"Ada\",\"age\":37}").First();
+        string name = person.name.ToString();
+        #endregion
+        if (name != "Ada") throw new InvalidOperationException("Slurper JSON example failed.");
     }
 
     static async Task WorkbenchAsync()

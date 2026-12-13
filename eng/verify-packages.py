@@ -30,7 +30,7 @@ def verify(directory: Path) -> dict:
     assert brand_icon.startswith(b"\x89PNG\r\n\x1a\n"), "The shared brand icon must be a PNG."
     assert struct.unpack(">II", brand_icon[16:24]) == (128, 128), "Use the approved 128 x 128 brand icon."
     assert len(brand_icon) < 1024 * 1024, "NuGet icons must be smaller than 1 MB."
-    assert len(ids) == len(packages) == 7, "The catalog must contain exactly seven unique package IDs."
+    assert len(ids) == len(packages) == 8, "The catalog must contain exactly eight unique package IDs."
     for name in ["package.json", "package-lock.json"]:
         data = json.loads((ROOT / "ui/ApiTestSpark" / name).read_text())
         assert data["version"] == version, f"{name} is not synchronized with SuiteVersion."

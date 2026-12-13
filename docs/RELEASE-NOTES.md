@@ -1,5 +1,12 @@
 # Make Bold Solutions package releases
 
+## 5.1.0 — Slurper joins the suite (unpublished)
+
+- Add `WebSpark.Slurper` as the eighth independently installable package with XML, JSON, CSV and structured HTML extraction, serializers, dependency injection and legacy static APIs.
+- Target .NET 10 and .NET 11; remove the standalone package's .NET 8 and .NET 9 targets. Consumers on those older runtimes can retain 3.5.2.
+- Migrate the original library tests and fixtures, running them on both frameworks. Preserve the original MIT license and file-level source provenance.
+- Add Slurper API reference, a compiled example and package consumer verification. DemoSite hosts the migrated pages and product APIs under `/slurper` and `/api/slurper`.
+
 ## 5.0.1 — Consistent branding and attribution
 
 - All seven packages embed the approved Make Bold Solutions logo and credit Mark Hazleton and Make Bold Solutions in their authors, descriptions, copyright metadata and READMEs.

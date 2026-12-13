@@ -16,6 +16,8 @@ Each package is published separately. Shared release numbers describe the tested
 | Bootstrap themes and theme switching | WebSpark.Bootswatch | [Themes](/packages/bootswatch/) |
 | Task scheduling, concurrency and progress | WebSpark.TaskListProcessor | [Task processing](/packages/task-list-processor/) |
 
+| XML, JSON, CSV and structured HTML extraction | WebSpark.Slurper | [Slurper](/packages/slurper/) |
+
 ## Companion dependencies
 
 The Crawler, OpenTelemetry and Testing packages depend on the base HTTP package. Bootswatch also uses its services to retrieve theme data. Register `AddHttpClientUtility()` before their services.

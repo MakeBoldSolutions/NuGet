@@ -11,7 +11,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) · [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/api-test-spark/host-api) · [Issues](https://github.com/MakeBoldSolutions/NuGet/issues)
 
-Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
+Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.1.0**.
 <!-- package-branding:end -->
 
 [Documentation](https://nuget.makeboldspark.com/packages/api-test-spark/) · [API reference](https://nuget.makeboldspark.com/api/api-test-spark/)
@@ -24,7 +24,7 @@ Autodiscovers your OpenAPI v3 endpoints and renders a full-featured interactive 
 ## Install
 
 ```bash
-dotnet add package ApiTestSpark --version 5.0.1
+dotnet add package ApiTestSpark --version 5.1.0
 ```
 
 ## Quickstart

@@ -12,6 +12,7 @@ The coordinated package version is **{{ site.version }}**. Install the packages 
 |---|---|---|
 | ApiTestSpark | .NET 10, .NET 11 | ASP.NET Core Minimal APIs |
 | HTTP client and its three companions | .NET 10, .NET 11 | Console, service and ASP.NET Core applications |
+| WebSpark.Slurper | .NET 10, .NET 11 | Dynamic extraction and serialization |
 | WebSpark.TaskListProcessor | .NET 10, .NET 11 | Async workloads and background processing |
 | WebSpark.Bootswatch | .NET 10 | ASP.NET Core .NET 10 and .NET 11 hosts |
 

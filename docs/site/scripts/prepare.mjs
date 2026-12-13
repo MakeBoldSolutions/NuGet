@@ -25,7 +25,7 @@ const version = fs.readFileSync(path.join(root, "eng/Version.props"), "utf8").ma
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "eng/packages.json"), "utf8")).packages;
 const apiRoot = path.join(artifacts, "docs-api");
 const apiStats = JSON.parse(fs.readFileSync(path.join(apiRoot, "api-manifest.json"), "utf8"));
-if (apiStats.length !== 7 || catalog.some(item => !apiStats.some(api => api.id === item.id))) throw new Error("Build API reference for all seven packages before building the site.");
+if (apiStats.length !== catalog.length || catalog.some(item => !apiStats.some(api => api.id === item.id))) throw new Error("Build API reference for all eight packages before building the site.");
 function copy(source, target) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.cpSync(source, target, { recursive: true });
@@ -46,7 +46,7 @@ copy(path.join(prismRoot, "LICENSE"), path.join(input, "assets/Prism-LICENSE.txt
 fs.mkdirSync(path.join(input, "_data"));
 fs.writeFileSync(path.join(input, "_data/site.json"), JSON.stringify({
   url: "https://nuget.makeboldspark.com", version,
-  description: "Documentation for all seven Make Bold Solutions NuGet packages: installation, examples, migration and complete API reference.",
+  description: "Documentation for all eight Make Bold Solutions NuGet packages: installation, examples, migration and complete API reference.",
   publicTypes: apiStats.reduce((sum, entry) => sum + entry.publicTypes, 0),
   publicMembers: apiStats.reduce((sum, entry) => sum + entry.declaredPublicMembers, 0)
 }, null, 2));
@@ -165,4 +165,4 @@ for (const [permalink, redirect] of aliases) {
     { permalink, redirect, tags: [] });
 }
 fs.writeFileSync(path.join(input, "_data/legacy.json"), JSON.stringify({ aliases: aliases.size }));
-console.log("Prepared unified documentation for suite " + version + " and all seven packages.");
+console.log("Prepared unified documentation for suite " + version + " and all eight packages.");

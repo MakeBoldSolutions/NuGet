@@ -13,6 +13,7 @@
     <PackageReference Include="WebSpark.HttpClientUtility.OpenTelemetry" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.HttpClientUtility.Testing" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.Bootswatch" Version="[$(SuiteVersion)]" />
+    <PackageReference Include="WebSpark.Slurper" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.TaskListProcessor" Version="[$(SuiteVersion)]" />
   </ItemGroup>
 </Project>
