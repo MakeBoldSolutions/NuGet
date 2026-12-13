@@ -158,7 +158,7 @@ The [full upgrade guide](https://httpclientutility.makeboldspark.com/whats-new/)
 
 ## Contributing
 
-See the [contributing guide](https://github.com/MakeBoldSolutions/NuGet/blob/main/.github/CONTRIBUTING.md). Report security problems [privately](https://github.com/MakeBoldSolutions/NuGet/blob/main/.github/SECURITY.md), not in an issue.
+See the [shared build and release instructions](https://github.com/MakeBoldSolutions/NuGet) for contributions. Use the maintainer's existing private reporting channel for security reports.
 
 ```bash
 dotnet build --configuration Release

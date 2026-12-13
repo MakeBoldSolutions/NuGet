@@ -70,7 +70,6 @@
   <ItemGroup>
     <None Include="package-icon.png" Pack="true" PackagePath="WebSpark.png" />
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include="$(SuiteRoot)LICENSE" Pack="true" PackagePath="\" />
     <None Include="NOTICE.txt" Pack="true" PackagePath="\" />
     <None Include="Samples/BootswatchLayout.cshtml" Pack="true" PackagePath="contentFiles\any\any\" />
   </ItemGroup>

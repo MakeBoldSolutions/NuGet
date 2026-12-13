@@ -54,7 +54,6 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
     <None Include="icon.png" Pack="true" PackagePath="/" />
-    <None Include="$(SuiteRoot)LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
   <PropertyGroup>
     <_SpaSentinel>$(MSBuildProjectDirectory)/obj/$(Configuration)/spa-built.sentinel</_SpaSentinel>

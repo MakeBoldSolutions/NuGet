@@ -41,6 +41,8 @@ def verify(directory: Path) -> dict:
             assert "MakeBoldSolutions" in metadata.findtext("{*}authors", ""), path.name
             license_entry = metadata.find("{*}license")
             assert license_entry is not None and license_entry.text == "MIT", path.name
+            assert "LICENSE" in names, f"The original source license is missing from {path.name}."
+            assert archive.read("LICENSE") in [path.read_bytes() for path in (ROOT / "LICENSES").glob("*-LICENSE")], path.name
             readme = metadata.findtext("{*}readme")
             assert readme and readme in names and len(archive.read(readme)) > 100, f"Missing readme in {path.name}."
             icon = metadata.findtext("{*}icon")
