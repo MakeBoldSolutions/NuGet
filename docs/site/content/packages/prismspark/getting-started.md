@@ -22,7 +22,7 @@ The output contains encoded code and token spans. Place it in a `pre`/`code` blo
 stylesheet. Source text is highlighted rather than executed. Use trusted grammar registrations and
 renderer/plugin implementations; do not accept arbitrary grammars from public requests.
 
-Grammar patterns use a two-second match timeout when no explicit timeout is provided. Bound public
+Grammar patterns use a five-second match timeout when no explicit timeout is provided. Bound public
 input sizes and handle `RegexMatchTimeoutException` in hosts that accept untrusted source text.
 
 `EnhancedHtmlHighlighter` adds line numbers and highlighting options. `ThemedHtmlHighlighter` and

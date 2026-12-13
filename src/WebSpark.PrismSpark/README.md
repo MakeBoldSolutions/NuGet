@@ -61,4 +61,4 @@ version was available during this consolidation review.
 Original MIT notices are preserved in `LICENSE.txt` and the repository's `LICENSES` directory.
 PrismJS's pinned upstream grammar fixtures and notice are retained with the package tests.
 
-Built-in grammar patterns use a two-second match timeout when none is supplied. Explicit caller timeouts are retained. Hosts should also bound input sizes and handle `RegexMatchTimeoutException` for unusually expensive inputs.
+Built-in grammar patterns use a five-second match timeout when none is supplied. Explicit caller timeouts are retained. Hosts should also bound input sizes and handle `RegexMatchTimeoutException` for unusually expensive inputs.

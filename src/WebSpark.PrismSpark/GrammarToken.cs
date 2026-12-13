@@ -43,7 +43,7 @@ public class GrammarToken
         bool lookbehind = false,
         bool greedy = false,
         string[]? alias = null,
-        Grammar? inside = null) : this(new Regex(pattern, RegexOptions.Compiled, TimeSpan.FromSeconds(2)), lookbehind, greedy, alias, inside)
+        Grammar? inside = null) : this(new Regex(pattern, RegexOptions.Compiled, TimeSpan.FromSeconds(5)), lookbehind, greedy, alias, inside)
     {
     }
 
@@ -65,7 +65,7 @@ public class GrammarToken
         // Built-in grammars process untrusted source text in web editors. Bound each
         // match, while retaining an explicitly configured timeout supplied by a caller.
         Pattern = pattern.MatchTimeout == Regex.InfiniteMatchTimeout
-            ? new Regex(pattern.ToString(), pattern.Options, TimeSpan.FromSeconds(2))
+            ? new Regex(pattern.ToString(), pattern.Options, TimeSpan.FromSeconds(5))
             : pattern;
         Lookbehind = lookbehind;
         Greedy = greedy;

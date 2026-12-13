@@ -9,8 +9,8 @@ public sealed class GrammarTokenTimeoutTests
     [TestMethod]
     public void DefaultPatternsHaveBoundedMatching()
     {
-        Assert.AreEqual(TimeSpan.FromSeconds(2), new GrammarToken("x+").Pattern.MatchTimeout);
-        Assert.AreEqual(TimeSpan.FromSeconds(2), new GrammarToken(new Regex("x+", RegexOptions.IgnoreCase)).Pattern.MatchTimeout);
+        Assert.AreEqual(TimeSpan.FromSeconds(5), new GrammarToken("x+").Pattern.MatchTimeout);
+        Assert.AreEqual(TimeSpan.FromSeconds(5), new GrammarToken(new Regex("x+", RegexOptions.IgnoreCase)).Pattern.MatchTimeout);
         Assert.IsTrue(new GrammarToken(new Regex("x+", RegexOptions.IgnoreCase)).Pattern.IsMatch("XXX"));
     }
 
