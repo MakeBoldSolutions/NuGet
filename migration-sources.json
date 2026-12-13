@@ -2730,6 +2730,55 @@
       "source": "LICENSE",
       "destination": "LICENSE",
       "source_sha256": "1ee9ab69eb716d176af96a44302ace99c1e9dd7616ecd302ed3dc86e461af0a0"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.HttpClientUtility/LICENSE.txt",
+      "source_sha256": "e7f493b4828f3f57517406a5443a25f6f2ebcf33567f1d356f870df3b86cf158"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/LICENSE.txt",
+      "source_sha256": "e7f493b4828f3f57517406a5443a25f6f2ebcf33567f1d356f870df3b86cf158"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/LICENSE.txt",
+      "source_sha256": "e7f493b4828f3f57517406a5443a25f6f2ebcf33567f1d356f870df3b86cf158"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.HttpClientUtility.Testing/LICENSE.txt",
+      "source_sha256": "e7f493b4828f3f57517406a5443a25f6f2ebcf33567f1d356f870df3b86cf158"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.Bootswatch/LICENSE.txt",
+      "source_sha256": "33fa4f1199b96353cb5c9f671234df7fe5b8df68fbfcf2b0105d5100fc9f75d6"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "LICENSE",
+      "destination": "src/WebSpark.TaskListProcessor/LICENSE.txt",
+      "source_sha256": "66ae292cca6777b7c7570ba9fe69302f778dd55473632210194c58ce0e178572"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "LICENSE",
+      "destination": "src/ApiTestSpark/LICENSE.txt",
+      "source_sha256": "1ee9ab69eb716d176af96a44302ace99c1e9dd7616ecd302ed3dc86e461af0a0"
     }
   ],
   "excluded": [

@@ -18,10 +18,6 @@
     <Authors>MakeBoldSolutions; Mark Hazleton</Authors>
     <Product>MakeBoldSolutions NuGet packages</Product>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageSourceLicense>WebSpark.HttpClientUtility-LICENSE</PackageSourceLicense>
-    <PackageSourceLicense Condition="'$(MSBuildProjectName)' == 'ApiTestSpark'">ApiTestSpark-LICENSE</PackageSourceLicense>
-    <PackageSourceLicense Condition="'$(MSBuildProjectName)' == 'WebSpark.Bootswatch'">WebSpark.Bootswatch-LICENSE</PackageSourceLicense>
-    <PackageSourceLicense Condition="'$(MSBuildProjectName)' == 'WebSpark.TaskListProcessor'">TaskListProcessor-LICENSE</PackageSourceLicense>
     <PackageProjectUrl>https://demo.makeboldspark.com/Home/Packages</PackageProjectUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>

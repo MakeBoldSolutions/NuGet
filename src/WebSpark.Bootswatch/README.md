@@ -48,7 +48,7 @@ We prioritized **latest packages over legacy support** for these reasons:
 </PropertyGroup>
 
 <!-- Update package versions -->
-<PackageReference Include="WebSpark.Bootswatch" Version="2.6.0" />
+<PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
 <PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
 ```
 
@@ -81,7 +81,7 @@ dotnet add package WebSpark.HttpClientUtility --version 2.1.1
 
 ```xml
 <!-- Version 2.x (NET 10 only) -->
-<PackageReference Include="WebSpark.Bootswatch" Version="2.6.0" />
+<PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
 <PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
 
 <!-- Version 1.x (NET 8/9/10) -->
@@ -93,7 +93,7 @@ dotnet add package WebSpark.HttpClientUtility --version 2.1.1
 
 ```xml
 <!-- For .NET 10 projects -->
-<PackageReference Include="WebSpark.Bootswatch" Version="2.6.0" />
+<PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
 <PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />
 ```
 
@@ -115,5 +115,5 @@ dotnet add package WebSpark.HttpClientUtility --version 2.1.1
 Your `.csproj` should now include BOTH packages:
 
 ```xml
-<PackageReference Include="WebSpark.Bootswatch" Version="2.6.0" />
+<PackageReference Include="WebSpark.Bootswatch" Version="5.0.0" />
 <PackageReference Include="WebSpark.HttpClientUtility" Version="2.5.1" />

@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
-    <None Include="$(SuiteRoot)LICENSES/$(PackageSourceLicense)" Pack="true" PackagePath="LICENSE.txt" />
+    <None Include="LICENSE.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="VerifySuiteMetadata" BeforeTargets="Build;Pack" Condition="'$(IsPackable)' == 'true'">
     <Error Condition="'$(Version)' != '$(SuiteVersion)'" Text="All packages must use SuiteVersion $(SuiteVersion) from eng/Version.props." />
