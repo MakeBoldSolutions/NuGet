@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.1.0**. Install only the packages your application needs.
+Release: **5.2.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher, light/dark modes, caching and a Yeti fallback.
@@ -25,8 +25,8 @@ The library targets **.NET 10** and can also be used by **.NET 11** hosts. Both 
 ## Install
 
 ```bash
-dotnet add package WebSpark.Bootswatch --version 5.1.0
-dotnet add package WebSpark.HttpClientUtility --version 5.1.0
+dotnet add package WebSpark.Bootswatch --version 5.2.0
+dotnet add package WebSpark.HttpClientUtility --version 5.2.0
 ```
 
 WebSpark.HttpClientUtility is a package dependency; it must also be registered in dependency injection before the Bootswatch services.

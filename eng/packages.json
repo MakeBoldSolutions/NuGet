@@ -87,6 +87,17 @@
       "docsSlug": "slurper",
       "description": "Dynamic XML, JSON, CSV and HTML extraction with serialization and dependency injection.",
       "demoPath": "/slurper/"
+    },
+    {
+      "id": "WebSpark.PrismSpark",
+      "project": "src/WebSpark.PrismSpark/WebSpark.PrismSpark.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ],
+      "docsSlug": "prismspark",
+      "description": "Server-side syntax highlighting, language grammars, plugins and themes.",
+      "demoPath": "/prism/"
     }
   ]
 }

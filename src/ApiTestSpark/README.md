@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.1.0**. Install only the packages your application needs.
+Release: **5.2.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 **ApiTestSpark** is an API testing workbench for ASP.NET Core.
@@ -24,7 +24,7 @@ Autodiscovers your OpenAPI v3 endpoints and renders a full-featured interactive 
 ## Install
 
 ```bash
-dotnet add package ApiTestSpark --version 5.1.0
+dotnet add package ApiTestSpark --version 5.2.0
 ```
 
 ## Quickstart

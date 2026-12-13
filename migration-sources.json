@@ -3269,6 +3269,2204 @@
       "source": "WebSpark.Slurper.Tests/YamlExtractorPluginTests.cs",
       "destination": "tests/WebSpark.Slurper.Tests/YamlExtractorPluginTests.cs",
       "source_sha256": "6decc3647c3d72c23a1913bb6402a1046e3879e2d84dba579da967f710fdbc9f"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Grammar.cs",
+      "destination": "src/WebSpark.PrismSpark/Grammar.cs",
+      "source_sha256": "387b174583688c494ef1e656d3c8626c166ea6b0769e3580f7545303a04d8383"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/GrammarToken.cs",
+      "destination": "src/WebSpark.PrismSpark/GrammarToken.cs",
+      "source_sha256": "a8c1cacc3cbb3adb93836364c2e915f86b553ab723ac4aa30d3efd97c01cd44b"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/HighlightContext.cs",
+      "destination": "src/WebSpark.PrismSpark/HighlightContext.cs",
+      "source_sha256": "6f185c3c7d6f522c52e4fc170b699b3c608b7a3fcc227e37c1b6750ac0b6a7b9"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Hooks.cs",
+      "destination": "src/WebSpark.PrismSpark/Hooks.cs",
+      "source_sha256": "638e01223bb0460e57104193c0eeb943ea2c1801c7efd66efae75706f396ce11"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/IGrammarDefinition.cs",
+      "destination": "src/WebSpark.PrismSpark/IGrammarDefinition.cs",
+      "source_sha256": "c6c6e39773809bd8819ed2ebc7849d7c7eaca5e7f24048f23658ba28d2c1702e"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/IHighlighter.cs",
+      "destination": "src/WebSpark.PrismSpark/IHighlighter.cs",
+      "source_sha256": "21658e289fec66cf14f169241cecfc30020f28d018f1f05294d2fec20e806011"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/IPlugin.cs",
+      "destination": "src/WebSpark.PrismSpark/IPlugin.cs",
+      "source_sha256": "85c94d814342519654598d4743fc81cff1ebbffa00ff3ab897dde1bfb5ffd565"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/LanguageGrammars.cs",
+      "destination": "src/WebSpark.PrismSpark/LanguageGrammars.cs",
+      "source_sha256": "79639550538911f86a17a4d2e7c04c9b0d35a7ea311ce68eb587181f5749b05f"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/PluginManager.cs",
+      "destination": "src/WebSpark.PrismSpark/PluginManager.cs",
+      "source_sha256": "29f014d34cde6113cda3e60d3d5a7f19240e171aa99b5776e83e3d12b76c640b"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Prism.cs",
+      "destination": "src/WebSpark.PrismSpark/Prism.cs",
+      "source_sha256": "ca82d831f83b8aad9830bfbea5b319e27dda70805478e09bbf367e379b98ed6e"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/PrismSharp.cs",
+      "destination": "src/WebSpark.PrismSpark/PrismSharp.cs",
+      "source_sha256": "56fdb63b6f6731ddfb80fe5fe48a08a5a4758807be973d434ed33579ad8f9c5c"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/README.md",
+      "destination": "src/WebSpark.PrismSpark/README.md",
+      "source_sha256": "a9a0fbd8642c2e3586d1523ec2d9bdfa45756e9fb9475894da19956dc8930f19"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Token.cs",
+      "destination": "src/WebSpark.PrismSpark/Token.cs",
+      "source_sha256": "92d6d18ada65187a82891efa47cbfb919d4f1bec9bd24d136ace14f6d0573d6f"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Util.cs",
+      "destination": "src/WebSpark.PrismSpark/Util.cs",
+      "source_sha256": "dfd342c2af14d0fdd2dc0fb5c3eec3307e562d8eda3dfc06d30da04c13a2e3d6"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/WebSpark.PrismSpark.csproj",
+      "destination": "src/WebSpark.PrismSpark/WebSpark.PrismSpark.csproj",
+      "source_sha256": "b5ae09ece43b78cd850377b0f45461b1831f6cf3433da3acba5f70ade332e3b5"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Examples/PrismSharpExamples.cs",
+      "destination": "src/WebSpark.PrismSpark/Examples/PrismSharpExamples.cs",
+      "source_sha256": "3fe2ee9e0832a429196665af676a949d1571b54b4f819e16ebc872a8d6760e7d"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Highlighting/EnhancedHtmlHighlighter.cs",
+      "destination": "src/WebSpark.PrismSpark/Highlighting/EnhancedHtmlHighlighter.cs",
+      "source_sha256": "b45b651407ffb1d1ce9b8de806c09567c3286bf6799c0cb80b7c1005fb825f86"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Highlighting/HtmlHighlighter.cs",
+      "destination": "src/WebSpark.PrismSpark/Highlighting/HtmlHighlighter.cs",
+      "source_sha256": "b2d6eaf613d27bd2d1be8938c7f75ae02371b9d9581441808ac79b7b21235159"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Highlighting/ThemedHtmlHighlighter.cs",
+      "destination": "src/WebSpark.PrismSpark/Highlighting/ThemedHtmlHighlighter.cs",
+      "source_sha256": "ba88b84e85dc75d6b82d308c0cb09774d643f4270a98dda9f42471f9cb52f1ad"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/AdditionalLanguages.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/AdditionalLanguages.cs",
+      "source_sha256": "f51b477e269365b5b22595e8447afa247a7f3f7c6f06b9fe6898fddf26df318a"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/AspNet.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/AspNet.cs",
+      "source_sha256": "b3b13eb11f6ca30ad823a55e79ae8cc4604db0cafadde7454b1285e764045c72"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Bash.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Bash.cs",
+      "source_sha256": "2dc19d6da15caa3d6b025bbd3134ebeea02da89946aecf567f1a6087c1554e3c"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Batch.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Batch.cs",
+      "source_sha256": "a707b7c05b7f2ea227bd162b820dc40334b36d66d3f4811c6704e1316e1a05a5"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/C.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/C.cs",
+      "source_sha256": "cf35dbd222040a6c28c871be461eed1d4c3ce39b8e4346f0cfa72c3e21142f17"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Cil.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Cil.cs",
+      "source_sha256": "026aa1d8787351e2b807413a6f7d304aae8eebc7313309dd98867a1b9cf3ed11"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/CLike.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/CLike.cs",
+      "source_sha256": "2c628dcda7284ef07e08174f117a10d96152512092d8c6bd41b58da90ad6377c"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Cpp.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Cpp.cs",
+      "source_sha256": "12b6a2d7c64b9e1dd422a5855723a0af35d537b12ff81fb6484edcaac233263c"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/CSharp.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/CSharp.cs",
+      "source_sha256": "27b6d5e5256b6a9739efadc8faeb66f1c2f4121afd36bb65f3729051398c6b00"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/CSHtml.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/CSHtml.cs",
+      "source_sha256": "2a4331bca3cea71a2b240ab2d1370facac5353d465079ce9579c99dd7b161de7"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Css.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Css.cs",
+      "source_sha256": "9c48bff353bb29d80c3f3ea367fbdb96d9888509457bd32eb11f87c54d8be455"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Go.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Go.cs",
+      "source_sha256": "d3a6f91f889b930835a9ddbd7348e2c8f7d2e8130d51abad0010c9872ba2ab49"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Java.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Java.cs",
+      "source_sha256": "f9ad1b013c9d29ff0a13e721878c292b81314a2e59f3f80e0993c701b1de3283"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/JavaScript.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/JavaScript.cs",
+      "source_sha256": "463724018bd42853bf526791f26148f95ac009ce3bdf978967eb1d954f5c3d04"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Json.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Json.cs",
+      "source_sha256": "8ffe7bb05dbba278ca7b2dad21db148b6dbd1baf17f9bb2e8e53fd8242765aae"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Lua.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Lua.cs",
+      "source_sha256": "690325bd83a74f06e011bb69fd22d642642b563bc9751fbc474bfdd0a5f54f39"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Markdown.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Markdown.cs",
+      "source_sha256": "d99c533649a840c0a26d6c050a23d57329fb66e33f2da8669ec274c1c6812b12"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Markup.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Markup.cs",
+      "source_sha256": "098afed48b8afa1532f5498556214d90bbb7c9ce31e7fdd2c0c86de20f879a2d"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/PopularLanguages.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/PopularLanguages.cs",
+      "source_sha256": "eec9b64c3c621dae49bd1d3bd9e72ce7508780ca115b9e13da2d4ebb00911fa7"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/PowerShell.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/PowerShell.cs",
+      "source_sha256": "a0adceaeec325e968aa5b7e40e76c56b1bd81a74d25cf22005ef1b5e5117ecf9"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Pug.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Pug.cs",
+      "source_sha256": "794f103a57084e2529071595bc285cdf0a29bf985fce6704476185b4bfc30c31"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Python.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Python.cs",
+      "source_sha256": "5792923d74fd72b158415bfa5602313afc05de8959ec1f3b0b711b9dcc75634a"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/RegExp.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/RegExp.cs",
+      "source_sha256": "2193deb7cea9f638f867b194f2c451ae1b5d4e8bb1a5756194bea9565c8cf2e4"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Rust.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Rust.cs",
+      "source_sha256": "c5af5317232df56bdaf8b41fdd85534a6f8d3671219414a8bc095320ba9de32a"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Sql.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Sql.cs",
+      "source_sha256": "3d75487b7a25410a59b8c3c3d9914194203d568bc2cfe7c56d706b6697cba13e"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Languages/Yaml.cs",
+      "destination": "src/WebSpark.PrismSpark/Languages/Yaml.cs",
+      "source_sha256": "bee899b7c8e151a3f9dea859f8e70f14efdd1fd86c10134f510dc0a46cffbeee"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Plugins/AdvancedPlugins.cs",
+      "destination": "src/WebSpark.PrismSpark/Plugins/AdvancedPlugins.cs",
+      "source_sha256": "88fe4539f418cec365d7dc833a2e521048de2409a3e4e0f7d0cb662a4d167acc"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Plugins/BuiltinPlugins.cs",
+      "destination": "src/WebSpark.PrismSpark/Plugins/BuiltinPlugins.cs",
+      "source_sha256": "7e142c85eef8f7d00d1aa17ad59c3adae339491fb0aae28b11236be66a60f3e8"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Themes/ThemeManager.cs",
+      "destination": "src/WebSpark.PrismSpark/Themes/ThemeManager.cs",
+      "source_sha256": "9c5e9ca8d8c638f2bb2cf08f6587bf65175d2ef392c0c78499f33e28771fe945"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark/Utilities/CoreUtils.cs",
+      "destination": "src/WebSpark.PrismSpark/Utilities/CoreUtils.cs",
+      "source_sha256": "b265451858f48017885c4dbbfae4984328a6b62fd27822f62d8e4c70ac73650b"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/GrammarTest.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/GrammarTest.cs",
+      "source_sha256": "d3581d8deb7637e1d3e9e407fe132a9886111f0620cf577d1600d3e41a77dc94"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/HtmlHighlighterTest.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/HtmlHighlighterTest.cs",
+      "source_sha256": "766b983b7e039150c1584e9167482ada3eaaf28e8d2ca0ffb17a598a8d59ba6b"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/IntegrationTests.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/IntegrationTests.cs",
+      "source_sha256": "e140a2b8f35f6a5e4dc935728eba05e45d07dc4754551521060ee72ca1dbfb78"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/LanguageTokenizeTest.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/LanguageTokenizeTest.cs",
+      "source_sha256": "d3442dba8d29bd7b7e539e2b95dd35feb801fb8b43bc730d95858192a28c5954"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/PrismTest.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/PrismTest.cs",
+      "source_sha256": "0effb4e4ba3ec0fd847c255f5b0b8b12ce2f1ece8f95bd8c0b099030653e4364"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/TestCaseFile.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/TestCaseFile.cs",
+      "source_sha256": "d6dc93acdd05f16bdf3ec10061f052c67dad23d08a7c4a47eab0a434fac4b509"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/TestHelper.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/TestHelper.cs",
+      "source_sha256": "347db8806b13caa7d05f1f6bdfd72aaddd6d2c1d5f5bdb9af3d8a860c1de030d"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/UtilTest.cs",
+      "destination": "tests/WebSpark.PrismSpark.Tests/UtilTest.cs",
+      "source_sha256": "8e876999603d7d31d6c36c95d5a63f1077177974e894ab29688930088bb6b45d"
+    },
+    {
+      "repository": "markhazleton/WebSpark.PrismSpark",
+      "commit": "021066d97b5abbd9cdb81e9d6eb6b0c69c0d799f",
+      "source": "WebSpark.PrismSpark.Tests/WebSpark.PrismSpark.Tests.csproj",
+      "destination": "tests/WebSpark.PrismSpark.Tests/WebSpark.PrismSpark.Tests.csproj",
+      "source_sha256": "a57e93a97b80a9f7a2a4459aa4c15df5db7c0be2a05ae66a1b5a9717bf5ffbfb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/aspnet/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/aspnet/comment_feature.test",
+      "source_sha256": "e579216b2484f9f546d77a728cd48500d18ba432f9d122fed589b3858eca58ba"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/aspnet/page-directive_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/aspnet/page-directive_feature.test",
+      "source_sha256": "ecbd07be1959b75f78ecf38cce988958d78f7cb483b57dd856f0b843148dbcf1"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/arithmetic_environment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/arithmetic_environment_feature.test",
+      "source_sha256": "10671a4963bdb70849da92d66f3de7a3c2ec3f3552fc487c900e3b64053c2c8e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/assign-left_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/assign-left_feature.test",
+      "source_sha256": "7f3acc36c4c03e810b3bd28b6aee0aaaab9347a1547ebd8ab2fae21f01e9e73a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/builtin_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/builtin_feature.test",
+      "source_sha256": "d3bfe07a0ff9ed42fe83e4ebef8808b0361d8fcc9221f14789ceee54ecd275ca"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/command_substitution_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/command_substitution_feature.test",
+      "source_sha256": "77656f404a2d97f81839755649f74704b0a2cec87bd4c3d56763588a13f8faa3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/comment_feature.test",
+      "source_sha256": "c368bacdb870d4a61bc494b271fbde9942cfddb536f18620954662159fa2a6c4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/entities_in_strings_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/entities_in_strings_feature.test",
+      "source_sha256": "44dc21735af99c07b728cb789debd2dbbb9c0c5c5c0dd95ed4acec6c2643eeb2"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/environment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/environment_feature.test",
+      "source_sha256": "0116ccf24ccedcb7d64da77be9bef025d8a44ab26be53be0553f23c9ad69096b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/for-or-select_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/for-or-select_feature.test",
+      "source_sha256": "9d156e74a35b628167f72359a4e5066c94d2cb68805b29702e64189f30a88bb8"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/function-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/function-name_feature.test",
+      "source_sha256": "28735a3b586f79a542963265c37273be2d31a97cd07e5b58530d869be3cb1894"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/function_feature.test",
+      "source_sha256": "7dff8946a65894efe860fd7113f5fc61291065aebed59f4ed15ba0a2ba66c481"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/issue2436.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/issue2436.test",
+      "source_sha256": "c6f84c08af7919d547e225c332a9dc738a408c327e52389d57d9b889f44e81a0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/keyword_feature.test",
+      "source_sha256": "1dabeb427e8c1e5ada2e65173e590a0524a92128e400a8a68ece80ec2000074f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/operator_feature.test",
+      "source_sha256": "c082bf13c6fc511450abd2335214e576208a067ba75c1e876265c689233e8b00"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/parameter_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/parameter_feature.test",
+      "source_sha256": "40bc25224b7adc72566a7b714af2332733061918566ccb167c977abd39c1801b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/shebang_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/shebang_feature.test",
+      "source_sha256": "eccc74c431b412be1cf4218e5ad6a52db6299d0e8689d269b65d53cfdf2091a9"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/string_feature.test",
+      "source_sha256": "3a0cf5e60364f37c84b1bcd1ffbf9f738ed385a6ed4e6d5351e52b1db7113600"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/variable_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/variable_feature.test",
+      "source_sha256": "1d187679c04958d31b97fa39460ae7a1f62e9c665615af8e203c283e93a66897"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/bash/variable_operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/bash/variable_operator_feature.test",
+      "source_sha256": "c780af37fd8e52425ec8a90b269f434a2c8c3bc6222ba5654b712e96dded7a8c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/batch/command_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/batch/command_feature.test",
+      "source_sha256": "a189b0878c8de767ca6827064c034b22fbf2173293ade4bff80e437fb74ddfc3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/batch/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/batch/comment_feature.test",
+      "source_sha256": "1c4e01f5bcf0f810fb6ef758e77c988f69bf4cd8b061b8b6c5efaebd457534c7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/batch/label_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/batch/label_feature.test",
+      "source_sha256": "ca3478701425bb97c863bd2bc786c7adc16f563ae47f73b05af1f4fad424d705"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/batch/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/batch/string_feature.test",
+      "source_sha256": "47111b8c71b87982ce460cc7652a45c789a7e76cf0cc29530a985b8ed7a58491"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/char_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/char_feature.test",
+      "source_sha256": "fad05af5b704f3c946470c5d98b084619f085383ff67911d69a5381367cbf5c5"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/class-name_feature.test",
+      "source_sha256": "2fafe49fee57029f9616a83453993b324af623ce73ad5e223e8687654e149cae"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/comment_feature.test",
+      "source_sha256": "a33740bb23cd1868140a29aeda2106efc8f665a0b577c35aa06146ffd0a074ff"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/constant_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/constant_feature.test",
+      "source_sha256": "8dd45a3ed0c5fd438648c6a737b20036f70eddcce4ba124ec1a82a4ff1e70579"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/function_feature.test",
+      "source_sha256": "df8a0d9ccf084164edc533cc27fa67949915970731079eb0c78afc96bfa043d5"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/keyword_feature.test",
+      "source_sha256": "fbb24e3a3d534ccae31ffde79c186c4f1180d00b8b3718b534602cc12fc680a5"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/macro_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/macro_feature.test",
+      "source_sha256": "b6a9436b0a79ed80cec658a10a7837c2c90f4187023906101cd48d11df7cf4fa"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/number_feature.test",
+      "source_sha256": "f4f9269e22dc305aa36f6eaca8860d0a222356d05ab863bdd65bf3c988343ab2"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/operator_feature.test",
+      "source_sha256": "9b829f59c6e70c812c07acd626ac55b5b7b9a9de65185b11937ce4d13308695c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/c/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/c/string_feature.test",
+      "source_sha256": "d3641ec3244d227ef55ef88a414626d2ffe020c17eaefc128ae756a51554a52c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/asm_reference.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/asm_reference.test",
+      "source_sha256": "ab9bd03b2808e93e5ab4ff1df774f3e5e3ed23411f2bac403a27ad5863d5f4d0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/boolean.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/boolean.test",
+      "source_sha256": "bc7f07093fe8b8f6ff4d6df898664de142a47283b388ce0f6be9f549e85b5e94"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/comment.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/comment.test",
+      "source_sha256": "1f254b2a1b7c1c2573b82b58f890ffd5c547b876343e453b9a985124eb9e3d9f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/directive_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/directive_feature.test",
+      "source_sha256": "1d7d4825737d7f374dbde39fdf5baa809d7ddfc4bdbb3c823a3c7c1f047f10db"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/instructions.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/instructions.test",
+      "source_sha256": "75d58c52275ba0e58aabaeb9cd01e9c97b4c2e3e91989d146ed4d1f2f36d4a06"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/keywords.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/keywords.test",
+      "source_sha256": "c71c0f85fd0bf7d7aaa7ceb8651e9108bcd158ba36838175aad5e7534cef3a87"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/number_feature.test",
+      "source_sha256": "c01d52b65287a04e00945a032e6d6980d877b74d6db4cea9ac7439415d4fd652"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/punctuation_feature.test",
+      "source_sha256": "fd00035f3b53626b5d1a3ab0a9d4275170eab10c464ec50a0525cfe75213e51b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cil/strings.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cil/strings.test",
+      "source_sha256": "727622351c92b9462ed1ab689d22b6f484eb4cc46c5c41167e909eac71437001"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/boolean_feature.test",
+      "source_sha256": "3e87e7ecd0ca4d27ce0ae01d1a98f947f506e59ec1907ac1d0c11467c29360f1"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/class-name_feature.test",
+      "source_sha256": "a2381ca0bcd7d3212d26e0d2b11ddb1294f47f1672ebc215949330694d751b87"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/comment_feature.test",
+      "source_sha256": "95eccac4dd990db0790e5fd7884588ff3bd43c123093a1092c4f98d9f57e724b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/function_feature.test",
+      "source_sha256": "44c2fc37841c37b0e14ba5ce135d82f937a0c0ba6ca3a1f1c35f57bb602790b0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/issue1340.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/issue1340.test",
+      "source_sha256": "e918675e563a052f27d72daa6e8242abdf25bc5eb947528b92c936209cec2d5a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/keyword_feature.test",
+      "source_sha256": "2a1aaf252419421dc93fcff3bc9f6f8f5a09cf1b06679889c258762db8a6d807"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/number_feature.test",
+      "source_sha256": "400e97d205782e42cb0444583863ff15dc077079a21616d1b857f979d54ceaff"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/operator_feature.test",
+      "source_sha256": "c6eb79670f3c0689fbe97fda949291f02c9197677ac959a382a0ad73698e3296"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/clike/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/clike/string_feature.test",
+      "source_sha256": "aedc4d0713162c7e6f983e591a3bea15c7e6b02bfbaf014b5429de76fb109488"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/base-clause_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/base-clause_feature.test",
+      "source_sha256": "05c35daeb872f1d32092b9f4c541d19db7fe5b6f6339f34594e1d5916635c5a6"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/boolean_feature.test",
+      "source_sha256": "011576addff99733fc80372131b124afaa1db94dc57bcdafe943bf7c2a326987"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/class-name_feature.test",
+      "source_sha256": "4f5f593b8a6b93b30bc8b9cfbe5ebb1ac8f869918d0e1bb03af16ad608185de9"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/comment_feature.test",
+      "source_sha256": "a33740bb23cd1868140a29aeda2106efc8f665a0b577c35aa06146ffd0a074ff"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/function_feature.test",
+      "source_sha256": "4589d0a4ea15b9fa00d5dbc3b9b10c929d73fff65bc3b0a1b039f82671cdb4d1"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/issue2347.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/issue2347.test",
+      "source_sha256": "cdfa7da53147c3f65a2fc58c2d74d1265cd33b77f73b8f23cd2c5f514083beda"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/issue3042.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/issue3042.test",
+      "source_sha256": "431a3c5fb2f5b71342ff64b2c13186faea3ead7bd6486afdd46e6f893ea9c405"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/keyword_feature.test",
+      "source_sha256": "a450e780dfeeacd9d82d94e9cd7e0b3196173929c2b3afe5e75af55a0d43e39d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/module_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/module_feature.test",
+      "source_sha256": "2d7f47404798f69de585c23d9d032ae6669f5cbcf72a7de71d7c5ae28ab97ffa"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/number_feature.test",
+      "source_sha256": "2d6b5715589e068c9a040fec8ce03b24ab713b2fcb279b1c6f92625184dc9a29"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/operator_feature.test",
+      "source_sha256": "ff62231eb706a07561cb8b0d2fc30d3b5d9dbd8243343abcb6d513e2df73b275"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/punctuation_feature.test",
+      "source_sha256": "5083b7ed6566c94e43190e533f5b6562f028c39cdd9f66efa81e98e025269f46"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cpp/raw_string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cpp/raw_string_feature.test",
+      "source_sha256": "663eeded129d2172e39136d6a72f8e854119823134f54225ed3ee0347cad385b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/attribute_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/attribute_feature.test",
+      "source_sha256": "345837c25facdeefe3ee03e09ad6fde059eb58c8f5e36c89c99e975f39f902ed"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/char_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/char_feature.test",
+      "source_sha256": "ab598f56263ecc3678a17a7b9a1848c3cd1d9e9ad5fc15770374ff67d77803e8"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/class-name-declaration_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/class-name-declaration_feature.test",
+      "source_sha256": "b0a877f07a16f3f1a0b3330c3ff38db99262ef79570a1df2dc80f68733608349"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/class-name-variables-parameters_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/class-name-variables-parameters_feature.test",
+      "source_sha256": "cb4ba28662e3f2f1c8f7bf8c4d1bfbd49763d5d117e7e4a6780147c7977aee33"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/constructor-invocation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/constructor-invocation_feature.test",
+      "source_sha256": "fb676dbfc0d118188639dc459fc9706766b9f0d8cdf0f158929b5789d66c824c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/for_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/for_feature.test",
+      "source_sha256": "49aed5ccb5aafe05492927b4f27c62dcfa82c70d78288164dc83a68ea2ab04c7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/generic-constraint_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/generic-constraint_feature.test",
+      "source_sha256": "ac3a17122188b42e03f30f1cb544fd4e8f6363b9f345b28055f90b3428bef987"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/generic_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/generic_feature.test",
+      "source_sha256": "c34ab72a96ca037e2146af356a2559fcfd5641d2ef1696605bffd62a43f98acb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/interpolation-string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/interpolation-string_feature.test",
+      "source_sha256": "188127daa23b60e5fc6290a4e0b0bb62e2ec303dce755a2cfad138d09f5a553a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/issue1091.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/issue1091.test",
+      "source_sha256": "5ee593c309b60f1db8773780bb5629f5f653220589100ff40ac8432c0bce3697"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/issue1365.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/issue1365.test",
+      "source_sha256": "71041cd288f33cf9970e7799572e0a624832c1eb44b8b02d694222dd17ca6bfd"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/issue1371.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/issue1371.test",
+      "source_sha256": "e4166428e6948f7df64a4429dc72a1b6ecb4a12be49ca36f0d24240b635dd9db"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/issue2968.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/issue2968.test",
+      "source_sha256": "d1d6367dd8aafe6e9dc3a49da46d317517d84497ea59c9742e63bf0d2edd3f2d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/issue806.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/issue806.test",
+      "source_sha256": "f472c85a005c35ace2fc1f9715eb8e20b649c9706061d0ef1f255990ad9f21f0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/keyword_feature.test",
+      "source_sha256": "cf9e3866b766469ccd743c5bd163bed55d32b29dca22fa4aeb2a7d8aa47b74fb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/named-parameter_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/named-parameter_feature.test",
+      "source_sha256": "6c230ac5d2d09b210dad25ca5921b9f265bb8e39db2519ebf67bbd5f5b53eaaf"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/namespace_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/namespace_feature.test",
+      "source_sha256": "137ef09d3b97686aec8f9b0b196492f9a6b9e2a4691bac5a6660f4e6aade6480"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/number_feature.test",
+      "source_sha256": "49937095d48d02fd228f1291826ea38f0407c887ed54a226cef2a91d4b0b1ccd"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/operator_feature.test",
+      "source_sha256": "fab2f5af00784c8cb05aa45541dbc467d4d9e0d58047f48c638d87d263e9cbf4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/preprocessor_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/preprocessor_feature.test",
+      "source_sha256": "8ac7e2c4de07687bbbd8f7f249e56f19ac9c9a995622279bd7b31a8c2a1c3be0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/punctuation_feature.test",
+      "source_sha256": "1bcc14bd1945f7d0e90cbafe6da9e13b3c00dfc492daf23039ae84ea2d430fce"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/range_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/range_feature.test",
+      "source_sha256": "65733332bc9f22abf3de37848e6968f7464085e9def63a29e82c1fa9ffd39dc4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/return-type_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/return-type_feature.test",
+      "source_sha256": "68ed5f39335005f531723cccc4f3910c092683d8f439b4499dc7c9f48acd4613"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/string_feature.test",
+      "source_sha256": "e895006c2ec52828dec5684a313c61255630e640d3de3957389423d2a68dc96b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/switch_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/switch_feature.test",
+      "source_sha256": "6df6af671f74abcdc2244811a49d6bc9c9a8166fbdf3a3eda70ff855fa07f659"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/type-expression_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/type-expression_feature.test",
+      "source_sha256": "32de2f0f02b9f3f55d17c41b64ccbaa07c8c73467be28f18cd6ea2adc797a352"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/type-list_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/type-list_feature.test",
+      "source_sha256": "16d0a60afb6f0621becf151ed3b794a4c43e17b1499688918fd541da0ee51f05"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp/using-directive_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp/using-directive_feature.test",
+      "source_sha256": "3ac4f7f41605ecfd8aa2974f12539db263e1de520f852e397a937c8cb2db7c93"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/csharp+aspnet/directive_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/csharp+aspnet/directive_feature.test",
+      "source_sha256": "59b0196dab30d14b79ba03eae07b931df5aee1b83fe0aa725467309d3bd34304"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cshtml/block_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cshtml/block_feature.test",
+      "source_sha256": "0f9a7aa76683a8e77fae18bffb80ac8df9e55102022c714977e2c6245b4520b7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cshtml/code-block_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cshtml/code-block_feature.test",
+      "source_sha256": "b7819b4af83d810132e5834b887e53ae2e28a879bf999af9c660c2bcb83a2d2b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cshtml/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cshtml/comment_feature.test",
+      "source_sha256": "72d5050934d5dbece5d5eab288ff355a9f11a554fd4fbe7ad6568db8252f8767"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cshtml/issue3354.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cshtml/issue3354.test",
+      "source_sha256": "daeeafdb1080cc376429716df9ea8f5c066ce52ed5460bfffe390e13d9c1bcaa"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/cshtml/value_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/cshtml/value_feature.test",
+      "source_sha256": "e2d4c9969e26dcaf15f2241b8e9697d64359e08c4dc99cb9ab0ff8cb321f14ca"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/atrule_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/atrule_feature.test",
+      "source_sha256": "e4b679c73b50830d4dc07aa6d0f1e978877ae36839c386d8242c3ae405d60e21"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/atrule_selector-function-argument_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/atrule_selector-function-argument_feature.test",
+      "source_sha256": "2f04e2217b71e1e2535ffaad0eaf3a2e40c5be708734118469f05bbf9238321b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/comment_feature.test",
+      "source_sha256": "a6666efe1f74e982163ed7dd7d0a60057fd1fac2254e5459ca2875372f58d0b1"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/function_feature.test",
+      "source_sha256": "bcb8b445581f091f894b51dcccbcb422d7d5ec9b01fbf55204960b982f727755"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/important_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/important_feature.test",
+      "source_sha256": "71d68e0aaf61655cf7993666213f1b1a9586f7df4c87b14aba0902d5c3b0863b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/property_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/property_feature.test",
+      "source_sha256": "5cdce8c4f754f3335e9e34a41ff31c8f2bcb6a927f7b717fc7ea73a22eb23a76"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/selector_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/selector_feature.test",
+      "source_sha256": "b047fc7066c249658f830fdec80ed7f2eed5bdcf3a5f64538d78a6600b743322"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/string_feature.test",
+      "source_sha256": "17cf9fc6da3370a594ad24bf325dc40dfa233b6b6b89fc7f7b4a85e418b57dda"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/css/url_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/css/url_feature.test",
+      "source_sha256": "06f9af7695325b28d49b73099f17c89b5f77031f60836a4f1c6b57d276e00d88"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/boolean_feature.test",
+      "source_sha256": "7faa07e4dbac872cc6183136cbb7a4103b023d8425fb5033b506d16d8189b2dc"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/builtin_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/builtin_feature.test",
+      "source_sha256": "0ac0e16988080775f030c0455468b57c3422d8013407c5a5c190be04216eca2e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/char_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/char_feature.test",
+      "source_sha256": "67c05709f4c63b5d4b8973d57aebc0f15f549421f34e0d6a85b330ef1ae1f52d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/keyword_feature.test",
+      "source_sha256": "e4525182b54c380f5a012c1aec5692c9225a8b251a9b7514ae8a846a79c85334"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/number_feature.test",
+      "source_sha256": "63909db65a41afa989ff414359740b325dc077f38babfb999f7dabe91a840d48"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/operator_feature.test",
+      "source_sha256": "dc8ef3f44464876d32d8adc9b6d65177b47e6d133f200fad115f6afd5d73ddfe"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/punctuation_feature.test",
+      "source_sha256": "958fa7941cfe3e7746d636bcce4c29685b76ae07a03f2d4d243c23e7ac549a99"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/go/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/go/string_feature.test",
+      "source_sha256": "ed5a1c08493c794829f7922c19047534934848d1fe1a2b3d776dba52a3ba10b2"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/annotation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/annotation_feature.test",
+      "source_sha256": "5d5ea051f91ec6508db74e2434db4046070767bf8a7e51d313bac32422a81861"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/char_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/char_feature.test",
+      "source_sha256": "a4cc4ce6d04ca39b16755131f24417f2143593c03460054b354e67479985ed92"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/class-name_feature.test",
+      "source_sha256": "3ce5ef89809c9951f9d9b0266daa292a74ecf414482cbd3a6ab5febaca1968ef"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/constant_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/constant_feature.test",
+      "source_sha256": "7c6d125a8ef7956f7027ca5cf662b41d53427b9f39399569a2c4c9bf146f0504"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/function_featrue.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/function_featrue.test",
+      "source_sha256": "ec47844829f01be498cba9eb0a69e54a1dfccdb796eb1ddf04d7f9c02eefef69"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/generics_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/generics_feature.test",
+      "source_sha256": "c5b59f941e1444aba06a595eb775cd89c3df194af54ace318c87f97375ccf125"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/issue1351.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/issue1351.test",
+      "source_sha256": "bacaaeda690ba8fa48e4c363d1c49d37db2adc112da55fcc7a254c7b7af6773d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/issue3345.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/issue3345.test",
+      "source_sha256": "9823283a539f2d9c13643729c7e9080a60b2e9ff2db4f2e4b52edd53fb1307f7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/issue3350.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/issue3350.test",
+      "source_sha256": "ab0f4f5b28106a2131fea001827835d49aa533bfaddaf7ff83be8e792d03b549"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/keyword_feature.test",
+      "source_sha256": "8192e6ac4e0945c5d2427e9034a3e17cbf09a4f19a230631ae6215481798c534"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/module_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/module_feature.test",
+      "source_sha256": "823c8a76954bb062850ce92d6c5a5227a437026f10715fff1dac21c3d1800ded"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/number_feature.test",
+      "source_sha256": "7e91544e1655cf227f80cc9ce87ab725b72509dcedafdd47e6fdfd6e156f9a91"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/operator_feature.test",
+      "source_sha256": "bbb47289e12c64b46e9f74c6c5b5de6ec07eafb9b4d5e16e0f904829f91eb7b8"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/package_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/package_feature.test",
+      "source_sha256": "dc9f9fbb16eff05df0bbe7a094e9fd58dcb7bdbe113bb95bbfb789bc63269f36"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/java/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/java/string_feature.test",
+      "source_sha256": "cf78d2976a6921aeb20c1424fa11dd554a476984ab717d67e4d83d9c7c793eb9"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/boolean_feature.test",
+      "source_sha256": "011576addff99733fc80372131b124afaa1db94dc57bcdafe943bf7c2a326987"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/class-method_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/class-method_feature.test",
+      "source_sha256": "c9ac0d6d0d4dba776b84bba090d87ee86953467a6fecd415c3d8d546caffa3fb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/constant_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/constant_feature.test",
+      "source_sha256": "0f1159b9bb9fe281b0b239f4696d3230bac04f05efb169c9481c781f6bad7da7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/function-variable_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/function-variable_feature.test",
+      "source_sha256": "8863dda1a99a6c960a26da08068ce9698a1500f51c51b42e715d33e8c47017fe"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/function_feature.test",
+      "source_sha256": "3c6c3bc1d4bde85d7dd80531396b6e491b374ba94933698e8fadc040b02bb302"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/getter-setter_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/getter-setter_feature.test",
+      "source_sha256": "bd52d96972e744df29cc52289092c1ee92fb89e5188bbe7deeb6eb6569dbe209"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/hashbang_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/hashbang_feature.test",
+      "source_sha256": "a0eaf386ad81245c3da37c10181d8214cc83122e63a921bc8f648ce68d2f4bb4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue1337.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue1337.test",
+      "source_sha256": "941c48ca43e674510db6e626bbfba3c85db8b8a4d6abb3e843cba46d03652770"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue1340.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue1340.test",
+      "source_sha256": "46319f30b2a8ff64ae2e86b39a5a89c4fa4610c48e7a06ed0395e6f1dc76108f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue1397.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue1397.test",
+      "source_sha256": "503c73dd598835ebec54a3ac10703470be6f50e19fa75a791781d51704ebca36"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue1526.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue1526.test",
+      "source_sha256": "c6da714ddec139836e6ce1a9787b1eb1f3e6a1a9d35c28d732b6c3f0c5ce3e27"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue1807.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue1807.test",
+      "source_sha256": "dcace6f34d87ccd94717010565b10d2a988b0030ede9bf845e05344f48271c57"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/issue2694.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/issue2694.test",
+      "source_sha256": "55c88ef42ca3418ce557a07f448da316cd71e51a1408c32e76f43d9900dd4233"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/keyword_feature.test",
+      "source_sha256": "e836ba0862152ad51767df65971d1405435010b251b9e238f543dd6e4308a62d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/number_feature.test",
+      "source_sha256": "c659e5edbe53b2594f89d7b67b7df40bc26649ca0f5a53872a19b6cd431fc48e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/operator_feature.test",
+      "source_sha256": "d0222828fa538d21c188ba965095dd5c37d3ff041e7a62c3adea67f19d44c1af"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/private_fields_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/private_fields_feature.test",
+      "source_sha256": "ffdeda1894dec033717cc97393e9fc8f3e4c4a89e28b650c148ab034892e9c06"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/property_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/property_feature.test",
+      "source_sha256": "db2f65183b6c94883c6cc40e5f4e977f5102c9114f3f51f1375ee956e11b9678"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/regex_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/regex_feature.test",
+      "source_sha256": "63d9a756ac8ce282f89b0ed50e30a017878f9cd18fbe0fec082f73a617906164"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/spread_and_keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/spread_and_keyword_feature.test",
+      "source_sha256": "1c24b84edf487c839ea0880201511b97f75431ff7b9f81f7ebc8826d55282ed6"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/supposed-classes_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/supposed-classes_feature.test",
+      "source_sha256": "b78e5c72b2ccb0e38ad6ff311e4a29e72788644265ba464e7ec9c2526b131144"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/supposed-function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/supposed-function_feature.test",
+      "source_sha256": "8640d490e3f6d5792aa32a57dc4f963b08da2cfa28dc804c814a04934d4ce2f4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/template-string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/template-string_feature.test",
+      "source_sha256": "c2340677ebbc53102319d3028b516aeaf445ac248acedacc36496e4b343139a8"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/try-catch_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/try-catch_feature.test",
+      "source_sha256": "88f7e661b4f8f6a3c4fbc14b6bc70dfd88541de89dd66ee9b215726ecbe15a5e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/javascript/variable_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/javascript/variable_feature.test",
+      "source_sha256": "4de2a81f3d9e7bd65142eda28586ae6d66ec30321fcb42f9fb499beacef8d096"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/boolean_feature.test",
+      "source_sha256": "011576addff99733fc80372131b124afaa1db94dc57bcdafe943bf7c2a326987"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/comment_feature.test",
+      "source_sha256": "74d535f6bacc32e5568df3c32486e6ff4fc9f843e680d9e4db454afb454fd818"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/issue1852.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/issue1852.test",
+      "source_sha256": "9137a7d15588ce835d5ee25c4f27b4d855ec2856465d25b77d5b7901217599e0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/null_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/null_feature.test",
+      "source_sha256": "fdaab48972e40d1d8998bc0806e4db7d033cc298a2abd1c49fe0f848eca235f6"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/number_feature.test",
+      "source_sha256": "aa004a4efbcd2d9c1e7c004ea0ede5c14a0a3f0af164ffa6ce125b88b40ec85d"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/operator_feature.test",
+      "source_sha256": "87be0a3553119e340674e02fffb0d47054eeec0b486c2ea556f4ff96bf4ac93f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/property_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/property_feature.test",
+      "source_sha256": "a10e677212cb4ceb36a3b256f5e8171876540a227aa32601305ed239c10bdfc7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/punctuation_feature.test",
+      "source_sha256": "b38db34f31f1a7701774a45e680e434265d1032e8e7025d4e64348656395befb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/json/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/json/string_feature.test",
+      "source_sha256": "c613d9b527da228ee92f1f5b7d5ec93ab4111f56d8829ea87d4f31c21257b094"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/comment_feature.test",
+      "source_sha256": "93a9f3d8bd27c3a2bd4618665599e0654db2d05d925d98424b4aaec9e44e01c3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/function_feature.test",
+      "source_sha256": "6ce7610117439b27958122e5c16beaa15ab580f1441478d5e7e6f6deef7026db"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/keyword_feature.test",
+      "source_sha256": "cd2a2e2ef02fe3d6097e9f83ce77962093736d6fb977ac7b77a43efceadc9449"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/number_feature.test",
+      "source_sha256": "81d095a60d8e68e8e8ca1cb376d0c96c630e5c88071bfe3c904c1eaad3851e04"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/operator_feature.test",
+      "source_sha256": "4c5bd6e41d12a87295ec924a83b25ff4ae9725890de9edb55592b75ff450c9d7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/lua/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/lua/string_feature.test",
+      "source_sha256": "599b8aee42095c0e59d4535cba9036d7eb7799d95335937597b3a5c7fd92f1bd"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/cdata_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/cdata_feature.test",
+      "source_sha256": "cc9d5df066e9f6a7683c5cf3de908316a8b9a7a2ee1cb02f143d2b84e015105b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/comment_feature.test",
+      "source_sha256": "f3e8c1e8787b80378d8e137e2a67b17a971e80db99d9f7e57d80f66444af36f7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/doctype_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/doctype_feature.test",
+      "source_sha256": "4f82516f475299e809c17c6917bc977b67c62f587345ef9521e00dc82a172281"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/entity_feature.html.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/entity_feature.html.test",
+      "source_sha256": "e08a8882cc50c7700ea847b4264f90074b50b0d4d346208e8591f1090a25c54f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/issue3441.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/issue3441.test",
+      "source_sha256": "236f338aa4b94cdc316812c7e7fb290c80861438dafcb365c2204f0f6ccac5fe"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/issue585.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/issue585.test",
+      "source_sha256": "acd7768d3cd3c0df88d35886840a769374bdc825ccc2bee7a04e27fac8a7516f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/issue888.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/issue888.test",
+      "source_sha256": "ae73163c54aaee662b82f4d8d5fb5c4890b66a23f5844ce53730b4c6c42ea6ec"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/prolog_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/prolog_feature.test",
+      "source_sha256": "b32401293a874def83bf010315c8f24a55f5b080f5213f8fc8066f4996933349"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/tag_attribute_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/tag_attribute_feature.test",
+      "source_sha256": "dc4e1b6c79cffe35c0acaaab778a5c5969ec73c958c2547ccf500b96210d489a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup/tag_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup/tag_feature.test",
+      "source_sha256": "cc73d6fa088fc341bad81530d2b53f28b9899bc6ef3170dcb781f955a267fe47"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup!+css/css_inclusion.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup!+css/css_inclusion.test",
+      "source_sha256": "c4951f08f4a984cfbd256535da2c5b6101ca6591ca208aaaf86357c3e6bf877f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup!+css+javascript/issue1240.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup!+css+javascript/issue1240.test",
+      "source_sha256": "3a1d11ba6fbc13a0797d3914515b6dfd1bf0a828390f7d5858f9ed4d1c69b2e5"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup!+javascript/javascript_inclusion.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup!+javascript/javascript_inclusion.test",
+      "source_sha256": "286e57f8640fdfccbab29ab0347147c12e844577cfa3d9ae8736057bd10e46f3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/markup+javascript+csharp+aspnet/script_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/markup+javascript+csharp+aspnet/script_feature.test",
+      "source_sha256": "2be21f128abcedb74ec436294d9bb053813c65c2fe5681de96c24f3f44fc4ca8"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/boolean_feature.test",
+      "source_sha256": "8d647fd38f7b24406d09c230d4b4fe8345c7bd0d5073777c997309f8872c6ff3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/comment_feature.test",
+      "source_sha256": "aa55dd900f72dea5f439df00a008837fc9567b8161382a480e169e4dec08865c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/function_feature.test",
+      "source_sha256": "590f3e1f5d83badabf3ca1995165f1af477253b63e035e89cbcfdcbdea9b42c9"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/issue1407.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/issue1407.test",
+      "source_sha256": "7c2cf3dcf5ce5a7713563e3495e5c45c9120521ae03237582e076e9c89433869"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/keyword_feature.test",
+      "source_sha256": "8f211dff471c388296cb72d07a8a922fbbab40f2037e4bdfe8caee7b852086c4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/namespace_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/namespace_feature.test",
+      "source_sha256": "20dd645f3bca5098664496059bf22459b291b2dba038b70e88945f588becbd9e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/operator_feature.test",
+      "source_sha256": "a9fa1e724c7adb8e8f4cab19cf33cd43d9ae7372059b8bcc3c6deef2a412ff21"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/string_feature.test",
+      "source_sha256": "eced3fe5fe5b744c951cfc51a28a814928509996edac62b4f40fe75cbc3cc12b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/powershell/variable_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/powershell/variable_feature.test",
+      "source_sha256": "0db334fea8a2ea2707daa6dd4e927a6514c3a2f022657b1a1609f90fc89c7bf3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/boolean_feature.test",
+      "source_sha256": "f12b4f62cdd89fa45c975f89759a645b6a120aadc514ab0adbc63f380eca4614"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/builtin_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/builtin_feature.test",
+      "source_sha256": "59fba428879890a1d8b92373b51125c37cc3bcefa990377a0d5e3014903b5ecf"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/class-name_feature.test",
+      "source_sha256": "1ae38198b2942f8e9927b40fea877afdde21299e43171c9bea997e23a8c620de"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/comment_feature.test",
+      "source_sha256": "317c0e99d14fda987148c0e8feeb735658b8287b30dd79330a9a82bf1c858b56"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/decorator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/decorator_feature.test",
+      "source_sha256": "d677d79193c6b292431d6e9a89198c7c7f2c4429b68b92ba26a4554f28e8266c"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/function_feature.test",
+      "source_sha256": "07c4de7f67e3c27bcc771fdd4a26cac013bd80d3beecbbcb7e4596a995b8d1ee"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/issue1355.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/issue1355.test",
+      "source_sha256": "7e268ba923d4780eb2ad0e84b7e618730d5495df6a1e6ab12aef134646c9655e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/keyword_feature.test",
+      "source_sha256": "f66882df6e40db63a020cacbb521bfcf7d94175f92f736a2692f93f731ab4c9b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/number_feature.test",
+      "source_sha256": "cea32acfd5a52d542c188d6b686761c2aad4a8c3d026645eecbf50e2b4687ee2"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/operator_feature.test",
+      "source_sha256": "7814fe8c20c6058b4a46001a41eb6912a183f1bc630780c709615d3bd5b93950"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/string-interpolation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/string-interpolation_feature.test",
+      "source_sha256": "7c39c3877237c631855fa4edbb3211f4199fd94b1b9c15e4069bfe267cfeb358"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/string_feature.test",
+      "source_sha256": "eea69ae64fd16c0bf569fc2c148561102b0dbf94fadbac34abba301ff6a437cf"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/python/triple-quoted-string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/python/triple-quoted-string_feature.test",
+      "source_sha256": "3d927f4743a2dad18fc2c24592c02d9aa19ceae2a06f95eb3b598466a42f7758"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/anchor_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/anchor_feature.test",
+      "source_sha256": "ba333937cacba3024864241be3f404a8d822a77dfb19fec7a66a5b445386fe21"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/backreference_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/backreference_feature.test",
+      "source_sha256": "084f31e54ec9512a077ceaa2b75f3e4e272e189956b9f122969a8de32263d140"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/char-class_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/char-class_feature.test",
+      "source_sha256": "67009d7176c9e615f689b6f97008dce9c628ccd35c5ed0d7f90088f9c6411975"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/char-set_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/char-set_feature.test",
+      "source_sha256": "b0586c10f75176e4b193bab9914780daffdbd153564e6944a86f953fecbccbf3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/escape_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/escape_feature.test",
+      "source_sha256": "8718c3a79fb9c9d6b76c1f1d17ef2bf85654a02565639eba28fc8388fe96f7cc"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/group_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/group_feature.test",
+      "source_sha256": "12ab8ee00a732320ff0ead0ede731dd57ed38b9e1493ac5c1cd8c37b97688dcb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/quantifier_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/quantifier_feature.test",
+      "source_sha256": "f1754c948d2df4dac8ad8192fcc668d3a6b05c1934cad348b01df6387c720e08"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/regex/range_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/regex/range_feature.test",
+      "source_sha256": "3da46660e2c06fce593ee29fd4ec4d15d67088bd9225ac4a73f278f78e46a0a4"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/attribute_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/attribute_feature.test",
+      "source_sha256": "f3f6c6c8bf0239029f8e7db2da70c48e7b23e8713deefa7c51410d8519f20fdb"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/boolean_feature.test",
+      "source_sha256": "1ccf604d47a499eb476dfae40ccab40416a3908c17dcbd56013c6e1c326cb580"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/char_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/char_feature.test",
+      "source_sha256": "78452294cd73f4e6db838a012e28f162651dd5768112d81815af2286fd16a5f2"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/class-name_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/class-name_feature.test",
+      "source_sha256": "01bd6a56324dd7adfedd63ca516d39a9dcd1b3ec8d84b1d36cd6e4693c3dd32b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/closure-params_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/closure-params_feature.test",
+      "source_sha256": "d17ad1361d630f242d95ff7350d4fa1f2ebfd23122d6a6136ecce7603340a08e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/comment_feature.test",
+      "source_sha256": "e2e3069131b6eb49a49e52b578097e3c90d4cf05d1477c97cfbae8802e95b8d9"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/constant_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/constant_feature.test",
+      "source_sha256": "d3d40eff9432a3f0692aa1ffd8e650da82aaa9fed73973d05cfe106f0bb3b21a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/function_feature.test",
+      "source_sha256": "30e7339c94a3c621b18f961662182d2bb43abbec3ec776487e9075cf0316fc3b"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/issue1339.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/issue1339.test",
+      "source_sha256": "bcdda9fe1f3b338ada055d18c37dccae31dd3ac915679b09bf2ce8a17afdc29f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/issue1353.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/issue1353.test",
+      "source_sha256": "4e417cb999bea2f67fe5cb4f7c28c6d2dc684047753ca245cc3bce551e160507"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/keyword_feature.test",
+      "source_sha256": "bbe32a9a11656a0f05fa7cb1d07e6defff47c27a530be188fb3878353a274b01"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/lifetime-annotation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/lifetime-annotation_feature.test",
+      "source_sha256": "d25fbd64c08b9f325dc0f932072b8002936c7c050c03463e5e1f879d04ed0b20"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/macro_example.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/macro_example.test",
+      "source_sha256": "40c7837b796d6a4bc92c18fa856effda3e185bbf52952f61bb97e1630e159988"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/macro_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/macro_feature.test",
+      "source_sha256": "ab17a5caffa83ae1d76368ad163070850422664d602d019346a93184f9a78a48"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/namespace_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/namespace_feature.test",
+      "source_sha256": "1abac821d885742236cd3eb80af5b5c80686d5e9e3e53ac08a4dcccfc2eb6ca3"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/number_feature.test",
+      "source_sha256": "a5a18bd1dc01e7efc66bbed2fab44388c5e5f588cbd8f8a317a8af8437dc02ae"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/operator_feature.test",
+      "source_sha256": "f399867dd60c696cc6d6a5199b3ed33fd49d2fe4b3a16fa74f151f599b176565"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/punctuation_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/punctuation_feature.test",
+      "source_sha256": "bff3add3b5f0e7c2162081ce2f54c4450cb9716b36b10c078f4707acbdf1f694"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/rust/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/rust/string_feature.test",
+      "source_sha256": "c1334fbc38c4efa211b779d7a3e74a0c4aa1bea8df639fbf151c3f8440fdb015"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/boolean_feature.test",
+      "source_sha256": "d4a6416df38a173f1dd3a5f85b87e9440564df2d80ab00efea5101b23ef94d11"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/comment_feature.test",
+      "source_sha256": "50e173f5879a8808817690f61edebfe9b2a207a558a325e60f3296b258404e3a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/function_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/function_feature.test",
+      "source_sha256": "d3d44874995b8bdcf894ce2bd020e6388ac78793f49e21d6f15f33418df3d33a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/identifier_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/identifier_feature.test",
+      "source_sha256": "2c8a70ba02385830ce3c2c8b360204e9010aa0769d9321720baf9d41675693c7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/issue3140.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/issue3140.test",
+      "source_sha256": "4e2eed0126cf5b46cc03f422b582089912daa884a24b456491ca68f1468c7375"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/keyword_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/keyword_feature.test",
+      "source_sha256": "7b6a8bcdc6d92074ac3eb57d5ab6733ca7404cfec243a482e783b9cda6d40423"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/number_feature.test",
+      "source_sha256": "64dfe6a4f87db79dbbf778f66c88d2963730ace9abb1d6e7f1e834d6a30930d0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/operator_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/operator_feature.test",
+      "source_sha256": "ea3124bbaece3016e56cfdc82dabe90fa662471eaf6473416effaba4c2769d44"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/string_feature.test",
+      "source_sha256": "6ad5f63a61480a1104bfb5357ef8bddbdfd63de7d3c7f27273345e7af498d2c5"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/sql/variable_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/sql/variable_feature.test",
+      "source_sha256": "3ea5925eb18b2af043fd2c1a60916052df47ddc63ab08665014df0e577ac6234"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/anchor_and_alias_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/anchor_and_alias_feature.test",
+      "source_sha256": "9ffc9f6477225f7b833f4192fc41c591cce28e45d4c97e92db466228c6ca6c42"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/boolean_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/boolean_feature.test",
+      "source_sha256": "268b591384e2a5466bed16c58f57ab4657845c67aa03941a8b5acee4efe17d1e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/comment_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/comment_feature.test",
+      "source_sha256": "317c0e99d14fda987148c0e8feeb735658b8287b30dd79330a9a82bf1c858b56"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/datetime_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/datetime_feature.test",
+      "source_sha256": "9b6a8f23e5944afa3a3a36f6de8e66297133cedd2e95d77c38dcb09ac8adec49"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/directive_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/directive_feature.test",
+      "source_sha256": "2b15f935bcca52f9e1f645973729dea29419a296f40c838b86839ed6cdd4d6b0"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/important_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/important_feature.test",
+      "source_sha256": "ec3f7afb07927019207e5207e02b1c5ecdd4d8d63290c03af6cb66c7e77ad60f"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/key_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/key_feature.test",
+      "source_sha256": "b06f67aaae4d3dd5c5028e4fa407a133c06371c3abf2844091e9222b08cd615e"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/null_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/null_feature.test",
+      "source_sha256": "f85e70a689f0e4fa8ce854a4817a2948ca0b7fd7480355d8413709363c43a61a"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/number_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/number_feature.test",
+      "source_sha256": "bf31f4700da3c64ff45aa8ae5b72c975b7172407118786a83ebdd124b9eb69e7"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/scalar_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/scalar_feature.test",
+      "source_sha256": "a0f38dbe47192004e7e48533e19024937d35e23343c2d3414379fc4017265f34"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/string_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/string_feature.test",
+      "source_sha256": "2c00e369a2682cb2447e5129796921bd9f742071cbc5713981f34a85b8738242"
+    },
+    {
+      "repository": "PrismJS/prism",
+      "commit": "76dde18a575831c91491895193f56081ac08b0c5",
+      "source": "tests/languages/yaml/tag_feature.test",
+      "destination": "tests/WebSpark.PrismSpark.Tests/testcases/yaml/tag_feature.test",
+      "source_sha256": "3c482ff7a95f12a23a574ae446dc6d3311d7f3f36cac527d332d342fd86a2533"
     }
   ],
   "excluded": [

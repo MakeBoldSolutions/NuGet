@@ -1,5 +1,13 @@
 # Package consolidation verification
 
+## 5.2.0 PrismSpark candidate verification
+
+Verified locally on December 13, 2026. The nine-package catalog adds WebSpark.PrismSpark for .NET 10 and .NET 11. Source hashes, original licenses and 256 PrismJS fixtures at pinned commit 76dde18a575831c91491895193f56081ac08b0c5 are retained.
+
+The full suite build and original tests passed (1,711 passed, six inherited skips). PrismSpark then passed 54 tests on each framework, including two additional timeout checks; default grammar regex matches are bounded and explicit caller timeouts are retained. All nine package/symbol pairs passed metadata, source, license, branding and payload checks. Isolated packed consumers passed on both frameworks, including syntax highlighting. Compiled documentation examples and API reflection passed; the generated site contains 441 pages and 31,313 checked internal links/anchors, with no broken links.
+
+These are candidate checks. Official publication and consumer adoption must use artifacts rebuilt from the reviewed release commit. DemoSite owns the interactive Prism pages; source repository retirement and IIS deployment are tracked there. Earlier sections below record previous releases and their original verification states.
+
 ## Published suite 5.1.0 - December 13, 2026
 
 [Release run 49131542575](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49131542575) passed verification and published all eight package/symbol pairs using trusted publishing. The immutable tag **v5.1.0** identifies **f54644158a2fb82bca08ada131577a4c12fed374**. The downloaded release artifact passes `eng/verify-packages.py --verify-manifest`; all eight NuGet.org package payloads match it using `eng/check-publication.py --require-all`, allowing only repository signing. All sixteen artifacts and the manifest are preserved in the GitHub release.

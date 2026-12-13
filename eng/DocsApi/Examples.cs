@@ -32,7 +32,9 @@ static class DocumentationExamples
         await TaskDefinitionsAsync();
         TaskServices();
         Slurper();
-        Console.WriteLine("Documentation examples passed for all eight packages without external network calls.");
+        var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("var answer = 42;", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
+        if (!highlighted.Contains("token")) throw new InvalidOperationException("PrismSpark highlighting failed.");
+        Console.WriteLine("Documentation examples passed for all nine packages without external network calls.");
     }
 
     static void Slurper()

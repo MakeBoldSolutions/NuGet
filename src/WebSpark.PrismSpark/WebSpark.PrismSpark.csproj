@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>WebSpark.PrismSpark</PackageId>
+    <Title>PrismSpark syntax highlighting</Title>
+    <Description>PrismJS-inspired tokenization and HTML syntax highlighting for .NET, with language grammars, plugins, themes and extensible rendering.</Description>
+    <PackageTags>syntax-highlighting;prism;tokenizer;html;themes</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.ILLink.Tasks" PrivateAssets="all" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

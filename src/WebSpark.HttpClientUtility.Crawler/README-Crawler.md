@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Crawler) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.1.0**. Install only the packages your application needs.
+Release: **5.2.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
@@ -23,7 +23,7 @@ Supports .NET 10 and .NET 11. Use the same version as the base package.
 ## Install
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.Crawler --version 5.1.0
+dotnet add package WebSpark.HttpClientUtility.Crawler --version 5.2.0
 ```
 
 ## Register

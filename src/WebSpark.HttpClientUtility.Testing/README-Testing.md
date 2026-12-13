@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.Testing) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.1.0**. Install only the packages your application needs.
+Release: **5.2.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 A fake network for testing code that uses [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). Retries, authentication and caching run as they do in production; only the network is replaced.
@@ -21,7 +21,7 @@ A fake network for testing code that uses [WebSpark.HttpClientUtility](https://w
 Works with any test framework, on .NET 10 and .NET 11. Use the same version as the base package.
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility.Testing --version 5.1.0
+dotnet add package WebSpark.HttpClientUtility.Testing --version 5.2.0
 ```
 
 ## Test through the real pipeline
