@@ -1,0 +1,12 @@
+---
+layout: layouts/doc.njk
+title: API reference
+tags: [docs]
+---
+<p>Browse every exported type and declared public member in the seven package assemblies. Reference pages include declarations, parameters, return descriptions, source comments and links to the implementing source.</p>
+<p>The reference is generated from the .NET 11 builds and Bootswatch's compatible .NET 10 assembly. Package guides describe the supported targets and runtime behavior.</p>
+<table>
+<thead><tr><th>Package</th><th>Public types</th><th>Public members</th></tr></thead>
+<tbody>{% for item in apiStats %}<tr><td><a href="/api/{{ item.slug }}/">{{ item.id }}</a></td><td>{{ item.publicTypes }}</td><td>{{ item.declaredPublicMembers }}</td></tr>{% endfor %}</tbody>
+</table>
+<p>Use the documentation search to find a type or member by name, including constructors, overloads and configuration properties.</p>

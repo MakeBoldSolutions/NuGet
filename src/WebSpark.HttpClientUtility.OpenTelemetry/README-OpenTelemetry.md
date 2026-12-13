@@ -14,6 +14,8 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
 <!-- package-branding:end -->
 
+[Documentation](https://nuget.makeboldspark.com/packages/opentelemetry/) · [API reference](https://nuget.makeboldspark.com/api/opentelemetry/)
+
 OpenTelemetry tracing for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility/). Before 4.0 these types were part of the base package; the namespace has not changed.
 
 ```bash

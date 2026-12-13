@@ -50,6 +50,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -90,3 +91,10 @@ jobs:
           }
           gh release upload $env:GITHUB_REF_NAME artifacts/packages/* --clobber
           if ($LASTEXITCODE -ne 0) { throw 'Release artifact upload failed.' }
+      - name: Refresh documentation for the published suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh workflow run documentation.yml --repo MakeBoldSolutions/NuGet --ref main
+          if ($LASTEXITCODE -ne 0) { throw 'Package publication succeeded, but documentation refresh could not be dispatched.' }

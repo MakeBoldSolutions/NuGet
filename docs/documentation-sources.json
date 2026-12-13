@@ -1,0 +1,205 @@
+{
+  "site": "https://nuget.makeboldspark.com",
+  "imports": [
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/about.md",
+      "sha256": "79ff54b1ced1606bd0c08607be3ec480553bc8d2bbc9940b4c3bda533bc43d81",
+      "preserved": "docs/history/http-client-site/about.md",
+      "destination": "/packages/http-client/about/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/api-reference.md",
+      "sha256": "46cf147530709b8cdb2d11309528bbd977c23dda044fc78a403242f91b2f728b",
+      "preserved": "docs/history/http-client-site/api-reference.md",
+      "destination": "/packages/http-client/api-reference/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/examples.md",
+      "sha256": "cbc834ccc8fb5fae3fb3839eb0f79c7b5dd64cf47d0d2c006c7eb1747cd4e3cd",
+      "preserved": "docs/history/http-client-site/examples.md",
+      "destination": "/packages/http-client/examples/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/features.md",
+      "sha256": "52cc1810acd6a36649db2eb254d3741dd8dcfaa5a645a8cc529bc4e49f872bcf",
+      "preserved": "docs/history/http-client-site/features.md",
+      "destination": "/packages/http-client/features/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/getting-started.md",
+      "sha256": "3d7df8bdf372b0834816b3b5f83a17b73e19ac341f6af52179c385505d3748a6",
+      "preserved": "docs/history/http-client-site/getting-started.md",
+      "destination": "/packages/http-client/getting-started/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/guidance.md",
+      "sha256": "78524671d937f5ef90857a5605571558dffbb7b73d1f783cfcdd7d2350c3577b",
+      "preserved": "docs/history/http-client-site/guidance.md",
+      "destination": "/packages/http-client/guidance/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/index.md",
+      "sha256": "fddbeeab98cf6c03feb05a6739d1bbb236d7650985216b1e581cedf7cd86f898",
+      "preserved": "docs/history/http-client-site/index.md",
+      "destination": "/packages/http-client/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/whats-new.md",
+      "sha256": "0febd0b3335b62b75a125deb019f69ea5ee48d7af0c60e44806009bb3583501d",
+      "preserved": "docs/history/http-client-site/whats-new.md",
+      "destination": "/packages/http-client/whats-new/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/examples/crawler-harvested-scenarios.md",
+      "sha256": "7b8e7646cb1da956e9f26fa6e66c9c19ebe6e2dabd75bf2d3e21b57929f1ad57",
+      "preserved": "docs/history/http-client-site/examples/crawler-harvested-scenarios.md",
+      "destination": "/packages/http-client/examples/crawler-harvested-scenarios/"
+    },
+    {
+      "repository": "markhazleton/WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "src/pages/examples/httpclient-decorator-pattern-scenarios.md",
+      "sha256": "89a98e54083ec182851f24e4fc55b434c957b612e11f00c4ff3ec2a2164fdfd4",
+      "preserved": "docs/history/http-client-site/examples/httpclient-decorator-pattern-scenarios.md",
+      "destination": "/packages/http-client/examples/httpclient-decorator-pattern-scenarios/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/getting-started/00-README.md",
+      "sha256": "1d8b2018ab4547e52ee7800d11c1e91bb260e5788332abc31bc31849e655d9c3",
+      "preserved": "docs/history/task-list-processor-guides/getting-started/00-README.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/getting-started/01-quick-start-5-minutes.md",
+      "sha256": "abe73b0e2ddec7cabfc4707a1abfaec3917988f22623b40a82b3371c693c88c4",
+      "preserved": "docs/history/task-list-processor-guides/getting-started/01-quick-start-5-minutes.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/getting-started/02-fundamentals.md",
+      "sha256": "7d67cca0fed4ef83adbc9f91a400fd251e3850d7494a58014577187a1825f2db",
+      "preserved": "docs/history/task-list-processor-guides/getting-started/02-fundamentals.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/getting-started/03-your-first-processor.md",
+      "sha256": "02082ae8c6f9a158a975a79bb95025e77d56063e66c642b060622ed2f3fc42b8",
+      "preserved": "docs/history/task-list-processor-guides/getting-started/03-your-first-processor.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/getting-started/04-common-pitfalls.md",
+      "sha256": "827cc51e1d28dc0db72d781a55c22e7475c36ee99397a32b5539382ccc55b5e8",
+      "preserved": "docs/history/task-list-processor-guides/getting-started/04-common-pitfalls.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/beginner/01-simple-task-execution.md",
+      "sha256": "e5a3f1f64107bab8f5bd4f0ad21891852bb82b2e8843053cd681a0576777be2d",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/beginner/01-simple-task-execution.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/beginner/02-batch-processing.md",
+      "sha256": "fa203323b4ce32534e7a9c812eaf3896b517156c400a841bc9ec0917b26c0b04",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/beginner/02-batch-processing.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/beginner/03-error-handling.md",
+      "sha256": "eb76358b1c26e893386ef81b70b1d2d9722e4959bfc8f167d1c69b743b3a6c77",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/beginner/03-error-handling.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/beginner/04-progress-reporting.md",
+      "sha256": "0184ac7ca50bbdec07b414e1168c490d4b58dc0a3353702d7e198a0683d34502",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/beginner/04-progress-reporting.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/beginner/05-basic-telemetry.md",
+      "sha256": "15ea1894759dd0ed2ffab15f615b3ef399e5712fc5a0ed3f4abc65f7d71c7597",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/beginner/05-basic-telemetry.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/tutorials/intermediate/01-dependency-injection.md",
+      "sha256": "a3c29e7a1ac9826f51b0fd5bc90ddc1292c857d98c92fdc2fbe198ebbd8e2bf2",
+      "preserved": "docs/history/task-list-processor-guides/tutorials/intermediate/01-dependency-injection.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/architecture/design-principles.md",
+      "sha256": "cee8992b8027d4971dc688fa614078bcfd80aab59e49477e96993d39779d27f7",
+      "preserved": "docs/history/task-list-processor-guides/architecture/design-principles.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/architecture/performance-considerations.md",
+      "sha256": "cb2c4199ddfba891a1bb4da6ba9011212fce196d7955146d81d0c3178faf2f05",
+      "preserved": "docs/history/task-list-processor-guides/architecture/performance-considerations.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/troubleshooting/faq.md",
+      "sha256": "8ee9775069b2eb074c7cf9aa76208670bbc6d7feba74a265e51eebf742fa9e7d",
+      "preserved": "docs/history/task-list-processor-guides/troubleshooting/faq.md",
+      "destination": "/packages/task-list-processor/"
+    },
+    {
+      "repository": "markhazleton/TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "docs/MIGRATION_GUIDE.md",
+      "sha256": "52856c1e3fd0d6596913ae663611f0d50b204b158baa3e337b2cb8fee72b6c0b",
+      "preserved": "docs/history/task-list-processor-guides/MIGRATION_GUIDE.md",
+      "destination": "/guides/migration/"
+    }
+  ]
+}

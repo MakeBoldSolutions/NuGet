@@ -7,7 +7,10 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "http-client",
+      "description": "HTTP requests with safe retries, authentication, caching and structured results.",
+      "demoPath": "/http/"
     },
     {
       "id": "WebSpark.HttpClientUtility.Crawler",
@@ -15,7 +18,10 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "crawler",
+      "description": "Website crawling, sitemap discovery and live progress.",
+      "demoPath": "/http/Crawler"
     },
     {
       "id": "WebSpark.HttpClientUtility.OpenTelemetry",
@@ -23,7 +29,10 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "opentelemetry",
+      "description": "HTTP tracing, instrumentation and exporters.",
+      "demoPath": "/http/"
     },
     {
       "id": "WebSpark.HttpClientUtility.Testing",
@@ -31,14 +40,20 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "testing",
+      "description": "Fake network responses and request verification for the real HTTP pipeline.",
+      "demoPath": "/Home/Packages#testing-example"
     },
     {
       "id": "WebSpark.Bootswatch",
       "project": "src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj",
       "frameworks": [
         "net10.0"
-      ]
+      ],
+      "docsSlug": "bootswatch",
+      "description": "Bootswatch theme switching, light/dark modes and cached theme data.",
+      "demoPath": "/themes/"
     },
     {
       "id": "WebSpark.TaskListProcessor",
@@ -46,7 +61,10 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "task-list-processor",
+      "description": "Async orchestration with concurrency, cancellation, progress and telemetry.",
+      "demoPath": "/tasks/"
     },
     {
       "id": "ApiTestSpark",
@@ -54,7 +72,10 @@
       "frameworks": [
         "net10.0",
         "net11.0"
-      ]
+      ],
+      "docsSlug": "api-test-spark",
+      "description": "Embedded API workbench with OpenAPI discovery and remote API profiles.",
+      "demoPath": "/api-test-spark/host-api"
     }
   ]
 }

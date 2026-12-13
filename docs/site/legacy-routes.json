@@ -1,0 +1,169 @@
+{
+  "description": "Compatibility paths from the retired DemoSite task documentation viewer. Build uses this manifest without depending on any sibling repository.",
+  "taskDocuments": [
+    {
+      "path": "CLEANUP_SUMMARY.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "DOCS_BROWSER_QUICK_REFERENCE.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "MARKDOWN_ENCODING_FIX_GUIDE.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "DOCS_POST_IMPLEMENTATION_CHECKLIST.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "IMPROVEMENT_PLAN_UPDATE_SUMMARY.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "DOCS_LAYOUT_FIX_QUICK.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "EXECUTION_PLAN.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "IMPROVEMENT_PLAN.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "DOCS_LAYOUT_FIX.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "ENCODING_FIX_FINAL_SUMMARY.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "FOLDER_STRUCTURE.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "ENCODING_FIX_COMPLETE.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "Generic TaskResult_T_ in List_20231110_111944.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "DOCS_TOC_VISIBILITY_FIX.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "DOCS_TOC_TEXT_EXTRACTION_FIX.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "PHASE0_COMPLETE.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "PROGRESS_REPORT.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "NET Code Article_ Task Handling_20231110_084310.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "PHASE2_COMPLETE.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "MIGRATION_GUIDE.md",
+      "target": "/guides/migration/"
+    },
+    {
+      "path": "PHASE1_README.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "MARKDOWN_VIEWER_IMPLEMENTATION.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "PHASE1_PROGRESS.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "Phase1-Summary.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "QUICK_START_PLAN.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "REPOSITORY_REVIEW.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "troubleshooting/faq.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "architecture/performance-considerations.md",
+      "target": "/packages/task-list-processor/architecture/"
+    },
+    {
+      "path": "tutorials/intermediate/01-dependency-injection.md",
+      "target": "/packages/task-list-processor/dependency-injection/"
+    },
+    {
+      "path": "architecture/design-principles.md",
+      "target": "/packages/task-list-processor/architecture/"
+    },
+    {
+      "path": "getting-started/04-common-pitfalls.md",
+      "target": "/packages/task-list-processor/troubleshooting/"
+    },
+    {
+      "path": "getting-started/03-your-first-processor.md",
+      "target": "/packages/task-list-processor/getting-started/"
+    },
+    {
+      "path": "getting-started/02-fundamentals.md",
+      "target": "/packages/task-list-processor/getting-started/"
+    },
+    {
+      "path": "getting-started/01-quick-start-5-minutes.md",
+      "target": "/packages/task-list-processor/getting-started/"
+    },
+    {
+      "path": "getting-started/00-README.md",
+      "target": "/packages/task-list-processor/"
+    },
+    {
+      "path": "tutorials/beginner/05-basic-telemetry.md",
+      "target": "/packages/task-list-processor/errors-and-telemetry/"
+    },
+    {
+      "path": "tutorials/beginner/04-progress-reporting.md",
+      "target": "/packages/task-list-processor/progress-and-cancellation/"
+    },
+    {
+      "path": "tutorials/beginner/03-error-handling.md",
+      "target": "/packages/task-list-processor/errors-and-telemetry/"
+    },
+    {
+      "path": "tutorials/beginner/02-batch-processing.md",
+      "target": "/packages/task-list-processor/task-definitions/"
+    },
+    {
+      "path": "tutorials/beginner/01-simple-task-execution.md",
+      "target": "/packages/task-list-processor/getting-started/"
+    }
+  ]
+}

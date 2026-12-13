@@ -22,6 +22,10 @@ Package IDs, namespaces and existing signing identities are preserved. The GitHu
 
 All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
 
+## Unified documentation
+
+The [NuGet documentation site](https://nuget.makeboldspark.com) covers all seven packages with installation guides, compiled examples, searchable API reference, migration advice and original license notices. Its source and automated Pages deployment live in this repository; [maintainer instructions](docs/DOCUMENTATION.md) explain the build and legacy routes.
+
 ## Build and verify
 
 Use the .NET 10 and 11 SDK/runtimes, Node.js 24, Python 3.11+ and PowerShell 7. From `C:\NUGET\NuGet`:
@@ -37,11 +41,11 @@ Outputs are under `artifacts/packages`: seven `.nupkg` files, seven symbol packa
 ## Versions and releases
 
 ```powershell
-python eng/set-version.py 5.0.1
+python eng/set-version.py 5.0.2
 ./eng/verify.ps1
 ```
 
-Commit the version change and release notes, then tag that reviewed commit `v5.0.1`. The publishing workflow requires the tag to match `SuiteVersion`, builds and tests the entire suite, and publishes all seven packages and symbols using NuGet trusted publishing. Branch builds never publish. The embedded SPA's npm version is updated by the version script and checked against the suite version before publication.
+Commit the version change and release notes, then tag that reviewed commit `v5.0.2`. The publishing workflow requires the tag to match `SuiteVersion`, builds and tests the entire suite, and publishes all seven packages and symbols using NuGet trusted publishing. Branch builds never publish. The embedded SPA's npm version is updated by the version script and checked against the suite version before publication.
 
 Owned project references become NuGet dependencies on at least the shared release version. Synchronized release numbers do not force consumers to upgrade every installed package together; use the versions in the suite manifest for the tested combination.
 

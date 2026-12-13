@@ -1,0 +1,167 @@
+using System.Net;
+using ApiTestSpark;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using WebSpark.Bootswatch;
+using WebSpark.Bootswatch.Provider;
+using WebSpark.HttpClientUtility;
+using WebSpark.HttpClientUtility.Crawler;
+using WebSpark.HttpClientUtility.OpenTelemetry;
+using WebSpark.HttpClientUtility.RequestResult;
+using WebSpark.HttpClientUtility.Testing;
+using WebSpark.HttpClientUtility.Testing.Fakes;
+using WebSpark.TaskListProcessor.Core;
+using WebSpark.TaskListProcessor.Extensions;
+using WebSpark.TaskListProcessor.Models;
+
+static class DocumentationExamples
+{
+    public static async Task VerifyAsync()
+    {
+        await WorkbenchAsync();
+        await HttpPipelineAsync();
+        await ThemesAsync();
+        await TasksAsync();
+        await TaskDefinitionsAsync();
+        TaskServices();
+        Console.WriteLine("Documentation examples passed for all seven packages without external network calls.");
+    }
+
+    static async Task WorkbenchAsync()
+    {
+        #region workbench
+        var builder = WebApplication.CreateBuilder();
+        builder.Logging.ClearProviders();
+        builder.Services.AddOpenApi();
+        await using var app = builder.Build();
+        app.MapOpenApi();
+        app.MapGet("/sample", () => new { message = "Hello from your API" });
+        app.MapApiTestSpark(options => options.EnableDemoIntegrations = false);
+        // Call app.Run() in your web application to start the host.
+        #endregion
+    }
+
+    static async Task HttpPipelineAsync()
+    {
+        #region http-pipeline
+        var network = new FakeHttpResponseHandler();
+        network.ForRequest("/api/weather")
+            .RespondWith(HttpStatusCode.OK, new WeatherData("Example City", 21));
+
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddHttpClientUtility(options => options.EnableResilience = false);
+        services.AddWebSparkOpenTelemetry();
+        services.AddWebSparkHttpRequestResultServiceWithOpenTelemetry();
+        services.UseFakeHttpResponseHandler(network);
+        services.AddHttpClientCrawler();
+
+        await using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var http = scope.ServiceProvider.GetRequiredService<IHttpRequestResultService>();
+        var response = await http.HttpSendRequestResultAsync(
+            new HttpRequestResult<WeatherData>
+            {
+                RequestPath = "https://synthetic.example.test/api/weather"
+            });
+
+        network.VerifyRequestCount("/api/weather", Times.Once());
+        #endregion
+        Require(response.IsSuccessStatusCode && response.ResponseResults?.Temperature == 21, "Fake HTTP response");
+        Require(scope.ServiceProvider.GetRequiredService<ISiteCrawler>() is not null, "Crawler registration");
+    }
+
+    static async Task ThemesAsync()
+    {
+        #region themes
+        var network = new FakeHttpResponseHandler();
+        network.ForRequest("/api/5.json").RespondWith(HttpStatusCode.ServiceUnavailable);
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
+        services.AddHttpClientUtility(options => options.EnableResilience = false);
+        services.UseFakeHttpResponseHandler(network);
+        services.AddBootswatchThemeSwitcher();
+        await using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var styles = await ActivatorUtilities
+            .CreateInstance<BootswatchStyleProvider>(scope.ServiceProvider)
+            .GetSiteStylesAsync();
+        #endregion
+        Require(styles.Any(style => style.name == "Yeti"), "Offline Yeti fallback");
+    }
+
+    static async Task TasksAsync()
+    {
+        #region tasks
+        await using var processor = new TaskListProcessorEnhanced("documentation");
+        await processor.InitializeAsync();
+        var factories = new Dictionary<string, Func<CancellationToken, Task<object?>>>
+        {
+            ["first"] = token => Task.FromResult<object?>("first result"),
+            ["second"] = token => Task.FromResult<object?>("second result")
+        };
+        var progress = new InlineProgress<TaskProgress>(value =>
+            Console.WriteLine($"{value.CompletedTasks}/{value.TotalTasks} completed"));
+        await processor.ProcessTasksAsync(factories, progress, CancellationToken.None);
+        var completed = processor.TaskResults;
+        #endregion
+        Require(completed.Count == 2 && completed.All(result => result.IsSuccessful), "Task factories and progress");
+    }
+
+    static async Task TaskDefinitionsAsync()
+    {
+        #region task-definitions
+        await using var processor = new TaskListProcessorEnhanced("definitions");
+        await processor.InitializeAsync();
+        var definitions = new[]
+        {
+            new TaskDefinition
+            {
+                Name = "prepare",
+                Priority = 10,
+                Factory = token => Task.FromResult<object?>("prepared")
+            },
+            new TaskDefinition
+            {
+                Name = "process",
+                Priority = 1,
+                Timeout = TimeSpan.FromSeconds(5),
+                Factory = token => Task.FromResult<object?>("processed")
+            }
+        };
+        await processor.ProcessTaskDefinitionsAsync(definitions);
+        #endregion
+        Require(processor.TaskResults.Count == 2, "Task definitions");
+    }
+
+    static void TaskServices()
+    {
+        #region task-services
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddTaskListProcessor(options => options.MaxConcurrentTasks = 4);
+        using var provider = services.BuildServiceProvider();
+        var processor = provider.GetRequiredService<TaskListProcessorEnhanced>();
+        #endregion
+        Require(processor is not null, "Task processor DI");
+    }
+
+    static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException("Documentation example failed: " + message);
+    }
+}
+
+#region progress-helper
+sealed class InlineProgress<T>(Action<T> handler) : IProgress<T>
+{
+    public void Report(T value) => handler(value);
+}
+#endregion
+
+#region weather-model
+sealed record WeatherData(string City, double Temperature);
+#endregion

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <ProjectReference Include="../../src/ApiTestSpark/ApiTestSpark.csproj" />
+    <ProjectReference Include="../../src/WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />
+    <ProjectReference Include="../../src/WebSpark.HttpClientUtility.Crawler/WebSpark.HttpClientUtility.Crawler.csproj" />
+    <ProjectReference Include="../../src/WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj" />
+    <ProjectReference Include="../../src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj" />
+    <ProjectReference Include="../../src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj" />
+    <ProjectReference Include="../../src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
+  </ItemGroup>
+</Project>

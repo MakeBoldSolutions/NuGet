@@ -14,6 +14,8 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
 <!-- package-branding:end -->
 
+[Documentation](https://nuget.makeboldspark.com/packages/api-test-spark/) · [API reference](https://nuget.makeboldspark.com/api/api-test-spark/)
+
 **ApiTestSpark** is an API testing workbench for ASP.NET Core.
 
 Embed the branded React SPA into any **.NET 10 or .NET 11 Minimal API** with a single method call.

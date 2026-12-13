@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }} | Make Bold Solutions NuGet</title>
+  <meta name="description" content="{{ (description or site.description) | escape }}">
+  <meta name="theme-color" content="#982407">
+  <link rel="canonical" href="{{ site.url }}{{ redirect or page.url }}">
+  {% if redirect %}<meta name="robots" content="noindex"><meta http-equiv="refresh" content="1;url={{ redirect }}">{% endif %}
+  <meta property="og:title" content="{{ title | escape }} | Make Bold Solutions">
+  <meta property="og:description" content="{{ (description or site.description) | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="/assets/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/prism.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/prism.js" defer></script>
+  <script src="/assets/site.js" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#doc-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Make Bold Solutions NuGet documentation home">
+    <img src="/favicon.svg" width="43" height="25" alt="">
+    <span>Make Bold Solutions<small>NuGet documentation</small></span>
+  </a>
+  <span class="version">v{{ site.version }}</span>
+  <form class="header-search" action="/search/" role="search">
+    <label class="sr-only" for="header-query">Search documentation</label>
+    <input id="header-query" type="search" name="q" placeholder="Search packages, guides, APIs…" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <a class="demo-link" href="https://demo.makeboldspark.com">Live demos ↗</a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">Dark</button>
+  <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+</header>
+<div class="docs-shell">
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  <p class="nav-label">Start here</p>
+  <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Overview</a>
+  <a href="/getting-started/" {% if page.url == "/getting-started/" %}aria-current="page"{% endif %}>Installation and compatibility</a>
+  <a href="/search/">Search documentation</a>
+  <a href="/guides/choosing-packages/">Choose your packages</a>
+  <a href="/guides/migration/">Migration to the shared suite</a>
+  <p class="nav-label">Packages</p>
+  {% for item in catalog %}
+  <details class="package-nav" {% if package == item.docsSlug %}open{% endif %}>
+    <summary>{{ item.id }}</summary>
+    <a href="/packages/{{ item.docsSlug }}/" {% if page.url == "/packages/" + item.docsSlug + "/" %}aria-current="page"{% endif %}>Overview and quick start</a>
+    {% for doc in collections.docs | packagePages(item.docsSlug) %}
+      {% if doc.url != "/packages/" + item.docsSlug + "/" %}
+      <a href="{{ doc.url }}" {% if page.url == doc.url %}aria-current="page"{% endif %}>{{ doc.data.navTitle or doc.data.title }}</a>
+      {% endif %}
+    {% endfor %}
+    <a href="/api/{{ item.docsSlug }}/" {% if section == "api" and package == item.docsSlug %}aria-current="page"{% endif %}>API reference</a>
+  </details>
+  {% endfor %}
+  <p class="nav-label">Reference and support</p>
+  <a href="/api/">All package APIs</a>
+  <a href="/guides/troubleshooting/">Troubleshooting</a>
+  <a href="/releases/">Release notes</a>
+  <a href="/contributing/">Build and contribute</a>
+  <a href="/about/">Credits and licenses</a>
+  <a href="https://github.com/MakeBoldSolutions/NuGet/issues">Report an issue ↗</a>
+</nav>
+<main class="article-shell">
+  <article id="doc-content" data-package="{{ package or '' }}" data-section="{{ section or 'guide' }}" {% if redirect %}data-redirect="{{ redirect }}"{% endif %}>
+    {% if home %}<p class="eyebrow">One suite. Seven packages.</p>{% endif %}
+    <h1>{{ title | escape }}</h1>
+    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+    {% if package %}
+    <div class="article-tools">
+      <span class="version">Suite {{ site.version }}</span>
+      <a href="/api/{{ package }}/">API reference</a>
+      {% for item in catalog %}{% if item.docsSlug == package %}<a href="https://demo.makeboldspark.com{{ item.demoPath }}">Live demonstration ↗</a>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    {{ content | safe }}
+  </article>
+  {% if source %}
+  <p class="source-link"><a href="https://github.com/MakeBoldSolutions/NuGet/blob/main/{{ source }}">View this source on GitHub ↗</a></p>
+  {% endif %}
+  <footer class="page-footer">
+    <p>Developed by <a href="https://markhazleton.com">Mark Hazleton</a> and <a href="https://makeboldsolutions.com">Make Bold Solutions</a>.</p>
+    <p><a href="https://github.com/MakeBoldSolutions/NuGet">Package source</a> · <a href="https://demo.makeboldspark.com">DemoSite by MakeBoldSpark</a> · <a href="/about/">MIT and third-party notices</a></p>
+  </footer>
+</main>
+{% if not home and page.url != "/search/" %}
+<aside class="on-this-page" aria-label="On this page">
+  <p class="nav-label">On this page</p>
+  {% for heading in content | toc %}<a href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}
+</aside>
+{% endif %}
+</div>
+</body>
+</html>

@@ -14,6 +14,8 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
 <!-- package-branding:end -->
 
+[Documentation](https://nuget.makeboldspark.com/packages/testing/) · [API reference](https://nuget.makeboldspark.com/api/testing/)
+
 A fake network for testing code that uses [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). Retries, authentication and caching run as they do in production; only the network is replaced.
 
 Works with any test framework, on .NET 10 and .NET 11. Use the same version as the base package.

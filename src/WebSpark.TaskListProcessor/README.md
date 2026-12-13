@@ -14,6 +14,8 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
 <!-- package-branding:end -->
 
+[Documentation](https://nuget.makeboldspark.com/packages/task-list-processor/) · [API reference](https://nuget.makeboldspark.com/api/task-list-processor/)
+
 Task orchestration for .NET 10 and .NET 11. It provides bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers and scheduling.
 
 ```powershell

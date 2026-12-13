@@ -14,9 +14,11 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Part of the coordinated [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet). Release: **5.0.1**.
 <!-- package-branding:end -->
 
+[Documentation](https://nuget.makeboldspark.com/packages/http-client/) · [API reference](https://nuget.makeboldspark.com/api/http-client/)
+
 **HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
 
-[Documentation](https://httpclientutility.makeboldspark.com/) · [Live demo](https://demo.makeboldspark.com/http/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.HttpClientUtility-CHANGELOG.md)
+[Documentation](https://nuget.makeboldspark.com/packages/http-client/) · [Live demo](https://demo.makeboldspark.com/http/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.HttpClientUtility-CHANGELOG.md)
 
 ## Quick start
 
@@ -78,7 +80,7 @@ Use the same version of each.
 ### When something else fits better
 
 - You want typed interfaces generated from your API: use [Refit](https://github.com/reactiveui/refit).
-- You only need retries: `AddHttpClient().AddStandardResilienceHandler()` may be enough. Our [HttpClient guidance](https://httpclientutility.makeboldspark.com/guidance/) shows how to set it up safely.
+- You only need retries: `AddHttpClient().AddStandardResilienceHandler()` may be enough. Our [HttpClient guidance](https://nuget.makeboldspark.com/packages/http-client/guidance/) shows how to set it up safely.
 - You are on .NET 8 or 9: use version 3.0.1. Microsoft's support for both ended on November 10, 2026.
 
 ## How a request flows
@@ -142,7 +144,7 @@ var result = await http.HttpSendRequestResultAsync(request, AppJsonContext.Defau
 internal partial class AppJsonContext : JsonSerializerContext;
 ```
 
-More in the [examples](https://httpclientutility.makeboldspark.com/examples/) and [API reference](https://httpclientutility.makeboldspark.com/api-reference/).
+More in the [examples](https://nuget.makeboldspark.com/packages/http-client/examples/) and [API reference](https://nuget.makeboldspark.com/packages/http-client/api-reference/).
 
 ## Upgrade from v3
 
@@ -159,7 +161,7 @@ More in the [examples](https://httpclientutility.makeboldspark.com/examples/) an
 | Your handlers run before authentication | Don't read `Authorization` in them |
 | `Retries` and the argument of `AddHttpClientUtilityWithCaching` are gone; neither did anything | Remove them |
 
-The [full upgrade guide](https://httpclientutility.makeboldspark.com/whats-new/) covers the rest. **If you are staying on 3.x, update to 3.0.1**, which fixes cached responses being shared between users and API keys being logged.
+The [full upgrade guide](https://nuget.makeboldspark.com/packages/http-client/whats-new/) covers the rest. **If you are staying on 3.x, update to 3.0.1**, which fixes cached responses being shared between users and API keys being logged.
 
 ## Contributing
 

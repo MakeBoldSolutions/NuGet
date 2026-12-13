@@ -1,0 +1,4 @@
+# Preserve exact imported source/license bytes for the provenance checks.
+docs/history/http-client-site/** -text
+docs/history/task-list-processor-guides/** -text
+docs/site/assets/fonts/OFL-InterTight.txt -text

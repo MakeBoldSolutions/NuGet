@@ -1,0 +1,41 @@
+---
+layout: layouts/doc.njk
+title: Documentation for the whole suite
+description: Installation, practical guides, tested examples and API reference for every Make Bold Solutions NuGet package.
+home: true
+tags: [docs]
+---
+<div class="guide-cta">
+  <a class="button" href="/getting-started/">Get started</a>
+  <a class="button" href="/api/">Explore the APIs</a>
+</div>
+<div class="support-note">
+  <strong>One coordinated release: {{ site.version }}.</strong>
+  Six libraries target .NET 10 and .NET 11. Bootswatch targets .NET 10 and also works in .NET 11 hosts.
+  The API reference covers {{ site.publicTypes }} exported types and {{ site.publicMembers }} declared public members.
+</div>
+<h2 id="packages">Find your package</h2>
+<div class="package-grid">
+{% for item in catalog %}
+<section class="package-card" data-package-id="{{ item.id }}">
+  <h2><a href="/packages/{{ item.docsSlug }}/">{{ item.id }}</a></h2>
+  <p>{{ item.description }}</p>
+  <div class="card-links">
+    <a href="/packages/{{ item.docsSlug }}/">Guide</a>
+    <a href="/api/{{ item.docsSlug }}/">API reference</a>
+    <a href="https://demo.makeboldspark.com{{ item.demoPath }}">Live example ↗</a>
+  </div>
+</section>
+{% endfor %}
+</div>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+  <li><a href="/guides/choosing-packages/">Choose only the packages your application needs.</a></li>
+  <li><a href="/packages/http-client/getting-started/">Send an HTTP request with one service registration.</a></li>
+  <li><a href="/packages/api-test-spark/">Embed an API workbench in your application.</a></li>
+  <li><a href="/packages/task-list-processor/getting-started/">Process tasks with bounded concurrency.</a></li>
+  <li><a href="/packages/bootswatch/integration/">Add a theme switcher to an ASP.NET Core layout.</a></li>
+  <li><a href="/guides/migration/">Upgrade from the earlier package repositories.</a></li>
+</ul>
+<h2 id="demos">See the packages work together</h2>
+<p><a href="https://demo.makeboldspark.com">DemoSite by MakeBoldSpark</a> hosts the interactive package demonstrations, local sample APIs, request runner and .NET async lessons.</p>

@@ -1,0 +1,19 @@
+{
+  "name": "makeboldsolutions-nuget-documentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:content": "node scripts/prepare.mjs",
+    "build": "npm run prepare:content && eleventy && node scripts/index-site.mjs && node scripts/verify-site.mjs",
+    "serve": "eleventy --serve",
+    "verify": "node scripts/verify-site.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "markdown-it": "14.3.3",
+    "markdown-it-anchor": "9.2.0",
+    "prismjs": "1.30.0"
+  }
+}

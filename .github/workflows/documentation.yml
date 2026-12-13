@@ -1,0 +1,86 @@
+name: Build and publish package documentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'eng/DocsApi/**'
+      - 'eng/build-docs.ps1'
+      - 'eng/packages.json'
+      - 'eng/Version.props'
+      - 'src/**'
+      - 'README.md'
+      - 'VERIFICATION.md'
+      - 'Directory.*.props'
+      - 'Directory.*.targets'
+      - '.github/workflows/documentation.yml'
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.release.outputs.released }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            ui/ApiTestSpark/package-lock.json
+            docs/site/package-lock.json
+      - name: Compile examples, generate APIs, build and verify all documentation
+        shell: pwsh
+        run: ./eng/build-docs.ps1
+      - name: Require a published suite version before deploying
+        id: release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [xml]$version = Get-Content eng/Version.props -Raw
+          $expectedTag = "v$($version.Project.PropertyGroup.SuiteVersion)"
+          $publishedTag = gh release view --repo MakeBoldSolutions/NuGet --json tagName --jq .tagName
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify the published suite release.' }
+          $released = ($expectedTag -ceq $publishedTag.Trim()).ToString().ToLowerInvariant()
+          "released=$released" >> $env:GITHUB_OUTPUT
+          if ($released -eq 'false') { Write-Host 'Candidate documentation is verified; deployment waits for this suite version to be published.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-verification
+          path: artifacts/docs-site/
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && steps.release.outputs.released == 'true'
+        with:
+          path: artifacts/docs-site/
+  deploy:
+    if: github.event_name != 'pull_request' && needs.build.outputs.released == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy the verified documentation
+        id: deployment
+        uses: actions/deploy-pages@v4
