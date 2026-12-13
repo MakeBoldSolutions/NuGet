@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/MakeBoldSolutions/NuGet"
 
 
+def license_text(data: bytes) -> str:
+    # Git checkouts can use different text line endings; compare the original license text.
+    return data.decode("utf-8-sig").replace("\r\n", "\n")
+
+
 def verify(directory: Path) -> dict:
     version = ET.parse(ROOT / "eng/Version.props").findtext(".//SuiteVersion")
     catalog = json.loads((ROOT / "eng/packages.json").read_text())
@@ -42,8 +47,9 @@ def verify(directory: Path) -> dict:
             license_entry = metadata.find("{*}license")
             assert license_entry is not None and license_entry.text == "MIT", path.name
             assert "LICENSE.txt" in names, f"The original source license is missing from {path.name}."
-            assert archive.read("LICENSE.txt") == (ROOT / Path(package["project"]).parent / "LICENSE.txt").read_bytes(), path.name
-            assert archive.read("LICENSE.txt") in [path.read_bytes() for path in (ROOT / "LICENSES").glob("*-LICENSE")], path.name
+            license_body = license_text(archive.read("LICENSE.txt"))
+            assert license_body == license_text((ROOT / Path(package["project"]).parent / "LICENSE.txt").read_bytes()), path.name
+            assert license_body in [license_text(path.read_bytes()) for path in (ROOT / "LICENSES").glob("*-LICENSE")], path.name
             readme = metadata.findtext("{*}readme")
             assert readme and readme in names and len(archive.read(readme)) > 100, f"Missing readme in {path.name}."
             icon = metadata.findtext("{*}icon")
