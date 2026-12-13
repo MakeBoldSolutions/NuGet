@@ -1,0 +1,66 @@
+using System.Net;
+using System.Reflection;
+using ApiTestSpark;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using WebSpark.Bootswatch.Provider;
+using WebSpark.HttpClientUtility;
+using WebSpark.HttpClientUtility.Crawler;
+using WebSpark.HttpClientUtility.OpenTelemetry;
+using WebSpark.HttpClientUtility.RequestResult;
+using WebSpark.HttpClientUtility.Testing;
+using WebSpark.HttpClientUtility.Testing.Fakes;
+using WebSpark.TaskListProcessor.Core;
+
+static void Check(bool condition, string description)
+{
+    if (!condition) throw new InvalidOperationException(description);
+    Console.WriteLine($"PASS: {description}");
+}
+
+var suiteVersion = Assembly.GetExecutingAssembly().GetName().Version;
+var assemblies = new[] {
+    typeof(ApiTestSparkExtensions).Assembly,
+    typeof(HttpRequestResult<>).Assembly,
+    typeof(ISiteCrawler).Assembly,
+    typeof(OpenTelemetryServiceCollectionExtensions).Assembly,
+    typeof(FakeHttpResponseHandler).Assembly,
+    typeof(BootswatchStyleProvider).Assembly,
+    typeof(TaskListProcessorEnhanced).Assembly
+};
+Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 7, "Seven separate package assemblies load");
+Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
+
+var apiAssembly = typeof(ApiTestSparkExtensions).Assembly;
+var resources = apiAssembly.GetManifestResourceNames();
+using var indexStream = apiAssembly.GetManifestResourceStream("ApiTestSpark.build.index.html");
+Check(indexStream is not null, "The packed API workbench contains its embedded HTML shell");
+using var indexReader = new StreamReader(indexStream!);
+Check((await indexReader.ReadToEndAsync()).Contains("/api-test-spark/assets/"), "Embedded HTML uses the package mount path");
+Check(resources.Any(name => name.StartsWith("ApiTestSpark.build.assets.") && name.EndsWith(".js")), "The packed API workbench contains JavaScript assets");
+
+var network = new FakeHttpResponseHandler();
+network.ForRequest("/api/check").RespondWith(HttpStatusCode.OK, new Payload(7));
+network.ForRequest("/api/5.json").RespondWith(HttpStatusCode.ServiceUnavailable);
+var services = new ServiceCollection();
+services.AddLogging();
+services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
+services.AddHttpClientUtility(options => options.EnableResilience = false);
+services.AddWebSparkOpenTelemetry();
+services.AddWebSparkHttpRequestResultServiceWithOpenTelemetry();
+services.UseFakeHttpResponseHandler(network);
+services.AddHttpClientCrawler();
+await using var provider = services.BuildServiceProvider();
+await using var scope = provider.CreateAsyncScope();
+var http = scope.ServiceProvider.GetRequiredService<IHttpRequestResultService>();
+var response = await http.HttpSendRequestResultAsync(new HttpRequestResult<Payload> { RequestPath = "https://synthetic.example.test/api/check" });
+Check(response.StatusCode == HttpStatusCode.OK && response.ResponseResults?.Value == 7, "HTTP, tracing and testing packages cooperate against a fake network");
+Check(scope.ServiceProvider.GetRequiredService<ISiteCrawler>() is not null, "Crawler services resolve alongside the HTTP pipeline");
+var themes = await ActivatorUtilities.CreateInstance<BootswatchStyleProvider>(scope.ServiceProvider).GetSiteStylesAsync();
+Check(themes.Any(theme => theme.name == "Yeti"), "Bootswatch works with the suite HTTP client and retains its offline fallback");
+await using var processor = new TaskListProcessorEnhanced("package-consumer");
+var result = await processor.ExecuteTaskAsync("synthetic-task", Task.FromResult(7));
+Check(result is not null, "The packed task processor executes a synthetic task");
+Console.WriteLine($"Package consumer passed on {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}.");
+
+public sealed record Payload(int Value);

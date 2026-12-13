@@ -1,0 +1,92 @@
+name: Publish package suite
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nuget-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require a matching version tag on main
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -ne 'tag') { throw 'Run this workflow on a version tag.' }
+          [xml]$version = Get-Content eng/Version.props -Raw
+          if ($env:GITHUB_REF_NAME -cne "v$($version.Project.PropertyGroup.SuiteVersion)") { throw 'Tag and SuiteVersion differ.' }
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'Release commit must be on main.' }
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ui/ApiTestSpark/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify and pack the complete suite
+        shell: pwsh
+        run: ./eng/verify.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-packages
+          path: artifacts/packages/*
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-packages
+          path: artifacts/packages
+      - name: Require the NuGet policy account
+        shell: pwsh
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          if (-not $env:NUGET_USER) { throw 'Set NUGET_USER after configuring the matching NuGet.org trusted publishing policy.' }
+      - name: NuGet login through trusted publishing
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish all packages and symbols
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: ./eng/publish.ps1 -Tag $env:GITHUB_REF_NAME
+      - name: Record the suite release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:GITHUB_REF_NAME --verify-tag --title "MakeBoldSolutions packages $env:GITHUB_REF_NAME" --notes-file docs/RELEASE-NOTES.md
+            if ($LASTEXITCODE -ne 0) { throw 'GitHub release creation failed.' }
+          }
+          gh release upload $env:GITHUB_REF_NAME artifacts/packages/* --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release artifact upload failed.' }

@@ -1,0 +1,42 @@
+# MakeBoldSolutions NuGet packages
+
+Seven separate NuGet packages are maintained and released together from [MakeBoldSolutions/NuGet](https://github.com/MakeBoldSolutions/NuGet). The shared release version comes from `eng/Version.props`; the first consolidated candidate is **5.0.0**. This source migration does not publish a release by itself.
+
+| Package | Supported targets | Purpose |
+|---|---|---|
+| ApiTestSpark | .NET 10, .NET 11 | Embedded React API workbench |
+| WebSpark.HttpClientUtility | .NET 10, .NET 11 | HTTP requests, caching, authentication and resilience |
+| WebSpark.HttpClientUtility.Crawler | .NET 10, .NET 11 | Crawling and SignalR progress |
+| WebSpark.HttpClientUtility.OpenTelemetry | .NET 10, .NET 11 | HTTP tracing and exporters |
+| WebSpark.HttpClientUtility.Testing | .NET 10, .NET 11 | Fake network and pipeline test helpers |
+| WebSpark.Bootswatch | .NET 10 | Theme components and static assets; usable by .NET 11 hosts |
+| WebSpark.TaskListProcessor | .NET 10 | Task orchestration; usable by .NET 11 hosts |
+
+Package IDs, namespaces and existing signing identities are preserved. Repository and company metadata now point to MakeBoldSolutions. Actual NuGet.org ownership is configured separately from the GitHub organization; follow the [publishing handoff](docs/PUBLISHING.md).
+
+All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
+
+## Build and verify
+
+Use the .NET 10 and 11 SDK/runtimes, Node.js 24, Python 3.11+ and PowerShell 7. From `C:\NUGET\NuGet`:
+
+```powershell
+./eng/verify.ps1
+```
+
+Verification installs locked npm dependencies, checks the workbench's lint/type rules and production build, restores/builds the solution, runs the package tests, packs the explicit seven-package catalog, and checks the actual package contents. A separate consumer restores those `.nupkg` files into an isolated cache and exercises them together on .NET 10 and .NET 11 without sibling source references or external API calls.
+
+Outputs are under `artifacts/packages`: seven `.nupkg` files, seven symbol packages and `release-manifest.json` with source commit, frameworks, dependencies and SHA-256 checksums. Build outputs and runtime data are excluded from Git. Windows and Linux CI run the same verification.
+
+## Versions and releases
+
+```powershell
+python eng/set-version.py 5.0.1
+./eng/verify.ps1
+```
+
+Commit the version change and release notes, then tag that reviewed commit `v5.0.1`. The publishing workflow requires the tag to match `SuiteVersion`, builds and tests the entire suite, and publishes all seven packages and symbols using NuGet trusted publishing. Branch builds never publish. The embedded SPA's npm version is updated by the version script and checked against the suite version before publication.
+
+Owned project references become NuGet dependencies on at least the shared release version. Synchronized release numbers do not force consumers to upgrade every installed package together; use the versions in the suite manifest for the tested combination.
+
+See [migration and compatibility](docs/MIGRATION-5.0.md), [release notes](docs/RELEASE-NOTES.md), [publishing setup](docs/PUBLISHING.md) and [source provenance](migration-sources.json). Original licenses remain in `LICENSES`, and prior changelogs remain in `docs/history`. The original repositories are retained until the publishing cutover succeeds.

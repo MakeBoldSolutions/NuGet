@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApiTestSpark/ApiTestSpark.csproj" />
+    <Project Path="src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj" />
+    <Project Path="src/WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />
+    <Project Path="src/WebSpark.HttpClientUtility.Crawler/WebSpark.HttpClientUtility.Crawler.csproj" />
+    <Project Path="src/WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj" />
+    <Project Path="src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj" />
+    <Project Path="src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApiTestSpark.Tests/ApiTestSpark.Tests.csproj" />
+    <Project Path="tests/WebSpark.Bootswatch.Tests/WebSpark.Bootswatch.Tests.csproj" />
+    <Project Path="tests/WebSpark.HttpClientUtility.Test/WebSpark.HttpClientUtility.Test.csproj" />
+    <Project Path="tests/WebSpark.HttpClientUtility.Crawler.Test/WebSpark.HttpClientUtility.Crawler.Test.csproj" />
+    <Project Path="tests/TaskListProcessing.Tests/TaskListProcessing.Tests.csproj" />
+  </Folder>
+</Solution>

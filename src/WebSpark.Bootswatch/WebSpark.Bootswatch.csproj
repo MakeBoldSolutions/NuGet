@@ -1,0 +1,85 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>_content/WebSpark.Bootswatch</StaticWebAssetBasePath>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>WebSpark.Bootswatch</PackageId>
+    <Title>WebSpark.Bootswatch</Title>
+    <Description>WebSpark.Bootswatch provides Bootswatch themes for ASP.NET Core applications. It
+      includes the full Bootswatch catalog and a theme switcher that can be easily integrated with ASP.NET Core MVC or Razor
+      Pages applications. Requires .NET 10.0.
+
+      ⚠️ BREAKING CHANGE: Version 2.0+ targets .NET 10 exclusively for access to latest NuGet
+      packages and features.
+
+      ⚠️ IMPORTANT: This package requires WebSpark.HttpClientUtility to be installed and registered
+      separately.
+
+      SETUP:
+      1. Install: dotnet add package WebSpark.HttpClientUtility
+      2. Register: builder.Services.AddHttpClientUtility(); (BEFORE AddBootswatchThemeSwitcher)
+      3. Configure appsettings.json with HttpRequestResultPollyOptions section
+
+      See package README for complete setup guide.</Description>
+    <Copyright>Copyright © 2025 Mark Hazleton</Copyright>
+    <PackageTags>
+      bootswatch;bootstrap;bootstrap5;themes;razor;aspnetcore;css;styling;theme-switcher;net10;dark-mode;light-mode</PackageTags>
+    <PackageIcon>WebSpark.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(SuiteRoot)eng/keys/WebSpark.snk</AssemblyOriginatorKeyFile>
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFileName>README.md</PackageReadmeFileName>
+    <PackageReadmeTitle>WebSpark.Bootswatch - Bootstrap Theming for ASP.NET Core</PackageReadmeTitle>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>2.5.1</PackageValidationBaselineVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    </PropertyGroup>
+  <ItemGroup>
+    <Content Include="favicon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <EmbeddedResource Include="wwwroot\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Components\**\*.cshtml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <EmbeddedResource Include="Components\**\*.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="package-icon.png" Pack="true" PackagePath="WebSpark.png" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="$(SuiteRoot)LICENSE" Pack="true" PackagePath="\" />
+    <None Include="NOTICE.txt" Pack="true" PackagePath="\" />
+    <None Include="Samples/BootswatchLayout.cshtml" Pack="true" PackagePath="contentFiles\any\any\" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
+  </PropertyGroup>
+</Project>

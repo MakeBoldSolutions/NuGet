@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PackageId>WebSpark.HttpClientUtility.Crawler</PackageId>
+    <OutputType>Library</OutputType>
+    <IsPackable>true</IsPackable>
+    <Title>WebSpark.HttpClientUtility.Crawler - Web Crawling Extension</Title>
+    <Summary>Web crawling extension for WebSpark.HttpClientUtility with robots.txt compliance,
+			sitemap generation, HTML parsing, and SignalR progress updates for .NET 10 and .NET 11.</Summary>
+    <Description>Web crawling extension for WebSpark.HttpClientUtility. Includes SiteCrawler and
+			SimpleSiteCrawler with robots.txt compliance, HTML link extraction (HtmlAgilityPack),
+			sitemap generation, CSV export, and real-time SignalR progress updates. Perfect for web
+			scraping, SEO audits, and site analysis. Supports .NET 10 and .NET 11. Requires
+			WebSpark.HttpClientUtility base package [4.0.0]. Install both packages and call AddHttpClientUtility() +
+			AddHttpClientCrawler() in your DI registration.</Description>
+    <PackageTags>
+			web-crawler;crawler;web-scraping;site-crawler;sitemap;sitemap-generator;robots-txt;html-parser;htmlagilitypack;signalr;csv-export;link-extraction;seo;seo-audit;content-migration;dotnet;aspnetcore;net10;net11</PackageTags>
+    <PackageReadmeFile>README-Crawler.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <Deterministic>true</Deterministic>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright © 2025 Mark Hazleton</Copyright>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README-Crawler.md" Pack="true" PackagePath="\" />
+    <None Include="..\WebSpark.HttpClientUtility\images\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />
+    <PackageReference Include="Microsoft.NET.ILLink.Tasks" PrivateAssets="all" />
+    <PackageReference Include="HtmlAgilityPack" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
+  </PropertyGroup>
+</Project>

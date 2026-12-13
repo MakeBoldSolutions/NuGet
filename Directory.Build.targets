@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+  <Target Name="VerifySuiteMetadata" BeforeTargets="Build;Pack" Condition="'$(IsPackable)' == 'true'">
+    <Error Condition="'$(Version)' != '$(SuiteVersion)'" Text="All packages must use SuiteVersion $(SuiteVersion) from eng/Version.props." />
+    <Error Condition="'$(RepositoryUrl)' != 'https://github.com/MakeBoldSolutions/NuGet'" Text="Package repository metadata must point to MakeBoldSolutions/NuGet." />
+    <Error Condition="'$(Company)' != 'MakeBoldSolutions'" Text="Package Company must be MakeBoldSolutions." />
+  </Target>
+</Project>

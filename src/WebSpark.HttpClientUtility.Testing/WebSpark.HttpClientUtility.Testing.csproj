@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PackageId>WebSpark.HttpClientUtility.Testing</PackageId>
+    <OutputType>Library</OutputType>
+    <IsPackable>true</IsPackable>
+    <Title>WebSpark.HttpClientUtility.Testing - Test Helpers &amp; Fakes</Title>
+    <Summary>Test helpers for WebSpark.HttpClientUtility: a fake HTTP handler with a fluent response builder, request verification, and a one-line way to run the library's real pipeline against it.</Summary>
+    <Description>Test helpers for WebSpark.HttpClientUtility. FakeHttpResponseHandler answers requests from a fluent configuration (sequential responses, delays, headers) and verifies what was sent. UseFakeHttpResponseHandler swaps only the network handler of the library's HttpClient, so tests exercise the real retries, authentication and caching. Works with any test framework. Supports .NET 10 and .NET 11. Requires WebSpark.HttpClientUtility base package [4.0.0].</Description>
+    <PackageTags>httpclient;testing;mocking;fake;unit-testing;test-helpers;test-doubles;http-testing;integration-testing;dotnet;aspnetcore;net10;net11</PackageTags>
+    <PackageReadmeFile>README-Testing.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README-Testing.md" Pack="true" PackagePath="\" Condition="Exists('README-Testing.md')" />
+    <None Include="..\WebSpark.HttpClientUtility\images\icon.png" Pack="true" PackagePath="\" Condition="Exists('..\WebSpark.HttpClientUtility\images\icon.png')" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.NET.ILLink.Tasks" PrivateAssets="all" />
+  </ItemGroup>
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
+  </PropertyGroup>
+</Project>

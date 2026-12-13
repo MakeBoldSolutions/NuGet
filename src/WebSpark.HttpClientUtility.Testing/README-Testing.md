@@ -1,0 +1,79 @@
+# WebSpark.HttpClientUtility.Testing
+
+A fake network for testing code that uses [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). Retries, authentication and caching run as they do in production; only the network is replaced.
+
+Works with any test framework, on .NET 10 and .NET 11. Use the same version as the base package.
+
+```bash
+dotnet add package WebSpark.HttpClientUtility.Testing
+```
+
+## Test through the real pipeline
+
+```csharp
+using System.Net;
+using WebSpark.HttpClientUtility;
+using WebSpark.HttpClientUtility.RequestResult;
+using WebSpark.HttpClientUtility.Testing;
+using WebSpark.HttpClientUtility.Testing.Fakes;
+
+var network = new FakeHttpResponseHandler();
+network.ForRequest("/api/weather")
+    .RespondWith(HttpStatusCode.ServiceUnavailable)
+    .ThenOnNextRequest()
+    .RespondWith(HttpStatusCode.OK, new WeatherData("Seattle", 65));
+
+var services = new ServiceCollection();
+services.AddLogging();
+services.AddHttpClientUtility(options => options.EnableResilience = true);
+services.UseFakeHttpResponseHandler(network);
+
+await using var provider = services.BuildServiceProvider();
+await using var scope = provider.CreateAsyncScope();
+var http = scope.ServiceProvider.GetRequiredService<IHttpRequestResultService>();
+
+var result = await http.HttpSendRequestResultAsync(
+    new HttpRequestResult<WeatherData> { RequestPath = "https://example.com/api/weather" });
+
+network.VerifyRequestCount("/api/weather", Times.Exactly(2)); // The 503 was retried
+```
+
+Only GET, HEAD, OPTIONS and TRACE are retried by default, so a test that expects a POST to be retried needs `ResilienceOptions.RetryUnsafeHttpMethods = true`.
+
+## Test a plain HttpClient
+
+```csharp
+var client = new HttpClient(network);
+```
+
+## Slow responses
+
+```csharp
+network.ForRequest("/api/weather")
+    .WithDelay(TimeSpan.FromMilliseconds(500))
+    .RespondWith(HttpStatusCode.OK, new WeatherData("Seattle", 65));
+```
+
+## Check what was sent
+
+```csharp
+network.VerifyRequest(
+    request => request.Method == HttpMethod.Get && request.RequestUri?.AbsolutePath == "/api/weather",
+    Times.Once());
+network.VerifyHeader("X-API-Key", "secret-key");
+```
+
+`network.Requests` lists every request received.
+
+## Good to know
+
+- A sequence built with `ThenOnNextRequest()` answers in order, and its last response keeps answering.
+- `ForRequest` also takes a predicate, to match on the method or headers.
+- Each response gets its own copy of the content, and the handler is thread-safe.
+
+## Links
+
+- [Documentation](https://httpclientutility.makeboldspark.com/getting-started/)
+- [Issues](https://github.com/markhazleton/WebSpark.HttpClientUtility/issues)
+
+MIT license.

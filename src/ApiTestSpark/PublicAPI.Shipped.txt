@@ -1,0 +1,71 @@
+#nullable enable
+ApiTestSpark.ApiTestSparkExtensions
+ApiTestSpark.ApiTestSparkOptions
+ApiTestSpark.ApiTestSparkOptions.ApiTestSparkOptions() -> void
+ApiTestSpark.ApiTestSparkOptions.AuthScheme.get -> string?
+ApiTestSpark.ApiTestSparkOptions.AuthScheme.set -> void
+ApiTestSpark.ApiTestSparkOptions.CorsOrigins.get -> string![]!
+ApiTestSpark.ApiTestSparkOptions.CorsOrigins.set -> void
+ApiTestSpark.ApiTestSparkOptions.DefaultHeaders.get -> System.Collections.Generic.Dictionary<string!, string!>!
+ApiTestSpark.ApiTestSparkOptions.DefaultHeaders.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteDefaultHeaders.get -> System.Collections.Generic.Dictionary<string!, string!>!
+ApiTestSpark.ApiTestSparkOptions.RemoteDefaultHeaders.set -> void
+ApiTestSpark.ApiTestSparkOptions.EnableVerboseLogging.get -> bool
+ApiTestSpark.ApiTestSparkOptions.EnableVerboseLogging.set -> void
+ApiTestSpark.ApiTestSparkOptions.Environments.get -> string![]!
+ApiTestSpark.ApiTestSparkOptions.Environments.set -> void
+ApiTestSpark.ApiTestSparkOptions.EnableDemoIntegrations.get -> bool
+ApiTestSpark.ApiTestSparkOptions.EnableDemoIntegrations.set -> void
+ApiTestSpark.ApiTestSparkOptions.EnableRemoteCallProxy.get -> bool
+ApiTestSpark.ApiTestSparkOptions.EnableRemoteCallProxy.set -> void
+ApiTestSpark.ApiTestSparkOptions.OpenApiUrl.get -> string?
+ApiTestSpark.ApiTestSparkOptions.OpenApiUrl.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteApiProfiles.get -> System.Collections.Generic.List<ApiTestSpark.RemoteApiProfile!>!
+ApiTestSpark.ApiTestSparkOptions.RemoteApiProfiles.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteBaseUrl.get -> string?
+ApiTestSpark.ApiTestSparkOptions.RemoteBaseUrl.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiUrl.get -> string?
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiUrl.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiApiKeyHeader.get -> string?
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiApiKeyHeader.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiApiKeyValue.get -> string?
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiApiKeyValue.set -> void
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiBearerToken.get -> string?
+ApiTestSpark.ApiTestSparkOptions.RemoteOpenApiBearerToken.set -> void
+ApiTestSpark.ApiTestSparkOptions.RequireAuthenticatedUser.get -> bool
+ApiTestSpark.ApiTestSparkOptions.RequireAuthenticatedUser.set -> void
+ApiTestSpark.ApiTestSparkOptions.TestHttpClient.get -> System.Net.Http.HttpClient?
+ApiTestSpark.ApiTestSparkOptions.TestHttpClient.set -> void
+ApiTestSpark.RemoteApiProfile
+ApiTestSpark.RemoteApiProfile.Description.get -> string?
+ApiTestSpark.RemoteApiProfile.Description.set -> void
+ApiTestSpark.RemoteApiProfile.Id.get -> string!
+ApiTestSpark.RemoteApiProfile.Id.set -> void
+ApiTestSpark.RemoteApiProfile.Name.get -> string!
+ApiTestSpark.RemoteApiProfile.Name.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteBaseUrl.get -> string?
+ApiTestSpark.RemoteApiProfile.RemoteBaseUrl.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteDefaultHeaders.get -> System.Collections.Generic.Dictionary<string!, string!>!
+ApiTestSpark.RemoteApiProfile.RemoteDefaultHeaders.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiApiKeyHeader.get -> string?
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiApiKeyHeader.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiApiKeyValue.get -> string?
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiApiKeyValue.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiBearerToken.get -> string?
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiBearerToken.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiUrl.get -> string?
+ApiTestSpark.RemoteApiProfile.RemoteOpenApiUrl.set -> void
+ApiTestSpark.RemoteApiProfile.RemoteApiProfile() -> void
+ApiTestSpark.RemoteApiProfile.OAuth.get -> ApiTestSpark.RemoteApiProfileOAuth?
+ApiTestSpark.RemoteApiProfile.OAuth.set -> void
+ApiTestSpark.RemoteApiProfileOAuth
+ApiTestSpark.RemoteApiProfileOAuth.RemoteApiProfileOAuth() -> void
+ApiTestSpark.RemoteApiProfileOAuth.ClientId.get -> string!
+ApiTestSpark.RemoteApiProfileOAuth.ClientId.set -> void
+ApiTestSpark.RemoteApiProfileOAuth.ClientSecret.get -> string!
+ApiTestSpark.RemoteApiProfileOAuth.ClientSecret.set -> void
+ApiTestSpark.RemoteApiProfileOAuth.TokenEndpointUrl.get -> string!
+ApiTestSpark.RemoteApiProfileOAuth.TokenEndpointUrl.set -> void
+static ApiTestSpark.ApiTestSparkExtensions.MapApiTestSpark(this Microsoft.AspNetCore.Builder.WebApplication! app, System.Action<ApiTestSpark.ApiTestSparkOptions!>? configure = null) -> Microsoft.AspNetCore.Builder.WebApplication!
+ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.get -> bool
+ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.set -> void

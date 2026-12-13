@@ -1,0 +1,59 @@
+{
+  "repository": "MakeBoldSolutions/NuGet",
+  "packages": [
+    {
+      "id": "WebSpark.HttpClientUtility",
+      "project": "src/WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ]
+    },
+    {
+      "id": "WebSpark.HttpClientUtility.Crawler",
+      "project": "src/WebSpark.HttpClientUtility.Crawler/WebSpark.HttpClientUtility.Crawler.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ]
+    },
+    {
+      "id": "WebSpark.HttpClientUtility.OpenTelemetry",
+      "project": "src/WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ]
+    },
+    {
+      "id": "WebSpark.HttpClientUtility.Testing",
+      "project": "src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ]
+    },
+    {
+      "id": "WebSpark.Bootswatch",
+      "project": "src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj",
+      "frameworks": [
+        "net10.0"
+      ]
+    },
+    {
+      "id": "WebSpark.TaskListProcessor",
+      "project": "src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj",
+      "frameworks": [
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ApiTestSpark",
+      "project": "src/ApiTestSpark/ApiTestSpark.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ]
+    }
+  ]
+}

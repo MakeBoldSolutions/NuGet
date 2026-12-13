@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ApiTestSpark</RootNamespace>
+    <AssemblyName>ApiTestSpark</AssemblyName>
+    <PackageId>ApiTestSpark</PackageId>
+    <Copyright>Copyright © Make Bold Solutions 2026</Copyright>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <Title>API Test Spark — Make Bold Spark API Testing Workbench for .NET 10 and .NET 11</Title>
+    <Description>API Test Spark is a Make Bold Spark developer workbench from Make Bold Solutions.
+      Embed its branded React SPA into any .NET 10 or .NET 11 Minimal API project with a single MapApiTestSpark()
+      call. It autodiscovers OpenAPI v3 endpoints and renders an interactive test harness at
+      /api-test-spark/. Features include collapsible accordion endpoint groups, Remote API Explorer
+      for multiple named REST APIs, credential-safe server-side profile proxies, browser-manageable
+      remote profiles, OAuth2 client_credentials/password grant token acquisition (browser-side per
+      Environment, or server-side via RemoteApiProfile.OAuth with the client secret never reaching the
+      browser), full response code documentation with expandable schemas, operationId display,
+      schema constraint and default-value surfacing, markdown rendering of OpenAPI descriptions,
+      sortable response tables, editable object forms, curl command generation, API Doc Builder,
+      draggable debug panel, and Azure Application Insights integration. Zero configuration required —
+      just add MapApiTestSpark().</Description>
+    <PackageTags>
+      api;test;spark;make-bold;make-bold-spark;make-bold-solutions;openapi;openapi-v3;minimal-api;aspnetcore;dotnet;net10;net11;react;spa;developer-tools;debugging;api-testing;embedded-ui;nuget-middleware;rest-api;http;interactive;developer-experience;local-development;api-documentation;markdown;curl;swagger-ui-alternative</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ApiTestSparkBuildDateUtc" Value="$([System.DateTime]::UtcNow.ToString('O'))" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <RepoRoot>$(SuiteRoot)ui/ApiTestSpark</RepoRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="icon.png" Pack="true" PackagePath="/" />
+    <None Include="$(SuiteRoot)LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <PropertyGroup>
+    <_SpaSentinel>$(MSBuildProjectDirectory)/obj/$(Configuration)/spa-built.sentinel</_SpaSentinel>
+  </PropertyGroup>
+  <ItemGroup>
+    <_SpaSources Include="$(RepoRoot)/src/**/*" />
+    <_SpaSources Include="$(RepoRoot)/index.html" />
+    <_SpaSources Include="$(RepoRoot)/vite.config.ts" />
+    <_SpaSources Include="$(RepoRoot)/tsconfig*.json" />
+    <_SpaSources Include="$(RepoRoot)/package.json" />
+  </ItemGroup>
+  <Target Name="BuildReactSpa" Inputs="@(_SpaSources)" Outputs="$(_SpaSentinel);$(RepoRoot)/build/index.html">
+    <Message Text="ApiTestSpark: building React SPA (base=/api-test-spark/)..." Importance="high" />
+    <Exec Command="npm run build" WorkingDirectory="$(RepoRoot)" />
+    <Touch Files="$(_SpaSentinel)" AlwaysCreate="true" />
+  </Target>
+  <Target Name="EmbedReactSpa" BeforeTargets="AssignTargetPaths" Condition="'$(TargetFramework)' != ''">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="BuildReactSpa" RemoveProperties="TargetFramework" Condition="'$(DesignTimeBuild)' != 'true'" />
+    <ItemGroup>
+      <_SpaAsset Include="$(RepoRoot)/build/**" />
+      <EmbeddedResource Include="@(_SpaAsset)" Link="build/%(_SpaAsset.RecursiveDir)%(_SpaAsset.Filename)%(_SpaAsset.Extension)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ValidateSpaAssets" BeforeTargets="Pack">
+    <ItemGroup>
+      <_SpaFiles Include="$(RepoRoot)/build/**/*.*" />
+    </ItemGroup>
+    <Error Condition="'@(_SpaFiles)' == ''" Text="ApiTestSpark: build/ directory is empty. Run pack.ps1 which builds the React SPA before dotnet pack. Packing with no assets would silently produce a broken NuGet package." />
+  </Target>
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageReleaseNotes>5.0.0: Consolidated package source and synchronized releases under MakeBoldSolutions. See https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md for source-version compatibility changes.</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <_SpaSources Include="$(RepoRoot)/package-lock.json" />
+  </ItemGroup>
+</Project>

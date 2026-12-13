@@ -1,0 +1,98 @@
+@using WebSpark.Bootswatch.Model
+@using WebSpark.Bootswatch.Services
+@inject StyleCache StyleCache
+
+@{
+    var themeName = Context.Request.Cookies["bootswatch-theme"] ?? "default";
+    var colorMode = Context.Request.Cookies["bootswatch-color-mode"] ?? "light";
+    var themeUrl = themeName == "default" ?
+    "/lib/bootstrap/dist/css/bootstrap.min.css" :
+    StyleCache.GetStyle(themeName)?.cssCdn ?? "/lib/bootstrap/dist/css/bootstrap.min.css";
+}
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="@colorMode">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link id="bootswatch-theme-stylesheet" rel="stylesheet" href="@themeUrl" />
+
+    <!-- Add additional stylesheets here -->
+    @RenderSection("Styles", required: false)
+
+    <!-- Add Bootswatch theme switcher script -->
+    <script src="/_content/WebSpark.Bootswatch/js/bootswatch-theme-switcher.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">WebSpark.Bootswatch</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area=""
+                                asp-page="/WebSparkBootswatch">WebSpark.Bootswatch</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/ThemeSwitcherExample">Theme
+                                Switcher</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Docs
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="https://bootswatch.com/docs/">
+                                        Bootswatch Docs
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="https://getbootstrap.com/docs/5.1/getting-started/introduction/">
+                                        Bootstrap Docs
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="navbar-text">
+                        <!-- Preferred: Use the Tag Helper for the theme switcher -->
+                        <bootswatch-theme-switcher />
+                        <!-- Or, for manual usage: -->
+                        <!-- @Html.Raw(BootswatchThemeHelper.GetThemeSwitcherHtml(StyleCache, Context)) -->
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2023 - WebSpark.Bootswatch -
+            <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Add any additional scripts here -->
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

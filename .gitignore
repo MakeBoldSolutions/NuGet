@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/TestResults/
+artifacts/
+ui/ApiTestSpark/build/
+ui/ApiTestSpark/src/public/build-info.json
+ui/ApiTestSpark/src/public/staticwebapp.config.json
+**/*.tsbuildinfo
+.vs/
+.vscode/
+*.user
+*.suo
+.env
+*.pfx
+*.p12

@@ -1,0 +1,169 @@
+# WebSpark.HttpClientUtility
+
+**HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
+
+[![NuGet Version](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Build Status](https://github.com/markhazleton/WebSpark.HttpClientUtility/actions/workflows/publish-nuget.yml/badge.svg)](https://github.com/markhazleton/WebSpark.HttpClientUtility/actions/workflows/publish-nuget.yml)
+[![.NET 10 and 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet)
+
+[Documentation](https://httpclientutility.makeboldspark.com/) · [Live demo](https://httpclientdecorator.makeboldspark.com/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/CHANGELOG.md)
+
+## Quick start
+
+```bash
+dotnet add package WebSpark.HttpClientUtility
+```
+
+```csharp
+using WebSpark.HttpClientUtility;
+using WebSpark.HttpClientUtility.RequestResult;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddHttpClientUtility(options =>
+{
+    options.EnableResilience = true;
+    options.EnableCaching = true;
+});
+var app = builder.Build();
+
+app.MapGet("/weather/{city}", async (string city, IHttpRequestResultService http, CancellationToken ct) =>
+{
+    var result = await http.HttpSendRequestResultAsync(new HttpRequestResult<WeatherData>
+    {
+        RequestPath = $"https://api.example.com/weather/{Uri.EscapeDataString(city)}",
+        CacheDurationMinutes = 10
+    }, ct: ct);
+
+    return result.IsSuccessStatusCode
+        ? Results.Ok(result.ResponseResults)
+        : Results.Problem($"The weather service failed: {result.FailureKind}");
+});
+
+app.Run();
+
+public record WeatherData(string City, double Temperature);
+```
+
+## Packages
+
+Use the same version of each.
+
+| Package | Use it for |
+|---|---|
+| [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility/) | Requests, resilience, caching, authentication, batch runs |
+| WebSpark.HttpClientUtility.OpenTelemetry | Tracing and exporters (its own package since 4.0) |
+| [WebSpark.HttpClientUtility.Testing](https://www.nuget.org/packages/WebSpark.HttpClientUtility.Testing/) | A fake network, so your tests run the real pipeline |
+| [WebSpark.HttpClientUtility.Crawler](https://www.nuget.org/packages/WebSpark.HttpClientUtility.Crawler/) | Crawling sites, with robots.txt and live progress |
+
+## What it does for you
+
+- **Retries only what is safe.** GET, HEAD, OPTIONS and TRACE are retried with backoff and jitter. Writes are sent once unless you opt in.
+- **Contains outages.** Each host has its own circuit breaker.
+- **Covers the whole call with the timeout**, including reading the body, and can time out one slow attempt and try again.
+- **Says what went wrong.** `FailureKind` tells a timeout from a cancellation, an open circuit or a server error. Nothing is thrown for a failed request.
+- **Keeps private responses private.** Requests with credentials aren't cached unless you say whose they are.
+- **Keeps secrets out of logs.** URLs are redacted in logs, errors and traces.
+- **Sends current credentials** on every retry.
+
+### When something else fits better
+
+- You want typed interfaces generated from your API: use [Refit](https://github.com/reactiveui/refit).
+- You only need retries: `AddHttpClient().AddStandardResilienceHandler()` may be enough. Our [HttpClient guidance](https://httpclientutility.makeboldspark.com/guidance/) shows how to set it up safely.
+- You are on .NET 8 or 9: use version 3.0.1. Microsoft's support for both ended on November 10, 2026.
+
+## How a request flows
+
+```text
+IHttpRequestResultService
+  Telemetry -> Cache (HybridCache) -> Base service
+                                        |
+                                        v  HttpClient "WebSparkHttpClient"
+                             Resilience (per host)
+                               -> your handlers
+                                 -> Authentication
+                                   -> network
+```
+
+## Common tasks
+
+### Configure resilience
+
+```csharp
+builder.Services.AddHttpClientUtility(options =>
+{
+    options.EnableResilience = true;
+    options.ResilienceOptions.MaxRetryAttempts = 3;
+    options.ResilienceOptions.RetryDelay = TimeSpan.FromSeconds(1);
+    options.ResilienceOptions.AttemptTimeout = TimeSpan.FromSeconds(5);
+});
+```
+
+Or set the same names in the `HttpRequestResultPollyOptions` configuration section. Call `options.UseStandardResilience()` to use Microsoft's standard handler instead.
+
+### Cache one user's data
+
+```csharp
+var request = new HttpRequestResult<Order[]>
+{
+    RequestPath = "https://api.example.com/me/orders",
+    AuthenticationProvider = userAuthentication,
+    CacheDurationMinutes = 5,
+    CachePartitionKey = userId
+};
+```
+
+### Set the timeout or add a handler
+
+```csharp
+builder.Services.AddTransient<TenantHandler>();
+builder.Services.AddHttpClientUtility(
+    options => options.EnableResilience = true,
+    client => client
+        .ConfigureHttpClient(c => c.Timeout = TimeSpan.FromSeconds(30))
+        .AddHttpMessageHandler<TenantHandler>());
+```
+
+### Use it with trimming or Native AOT
+
+```csharp
+var result = await http.HttpSendRequestResultAsync(request, AppJsonContext.Default.Product);
+
+[JsonSerializable(typeof(Product))]
+internal partial class AppJsonContext : JsonSerializerContext;
+```
+
+More in the [examples](https://httpclientutility.makeboldspark.com/examples/) and [API reference](https://httpclientutility.makeboldspark.com/api-reference/).
+
+## Upgrade from v3
+
+1. Move to .NET 10 or .NET 11, and update every package to 4.0.0.
+2. If you use tracing, run `dotnet add package WebSpark.HttpClientUtility.OpenTelemetry`. Your code compiles as it is.
+3. Check these changes:
+
+| Change | What to do |
+|---|---|
+| Writes are not retried | Set `RetryUnsafeHttpMethods = true` only if repeating them is safe |
+| Requests with credentials are not cached | Set `CachePartitionKey` |
+| Timeout is 504 (was 408); open circuit and failed connection are 503 (were 500) | Compare `FailureKind` instead |
+| The timeout includes reading the body | Raise it for large downloads |
+| Your handlers run before authentication | Don't read `Authorization` in them |
+| `Retries` and the argument of `AddHttpClientUtilityWithCaching` are gone; neither did anything | Remove them |
+
+The [full upgrade guide](https://httpclientutility.makeboldspark.com/whats-new/) covers the rest. **If you are staying on 3.x, update to 3.0.1**, which fixes cached responses being shared between users and API keys being logged.
+
+## Contributing
+
+See the [contributing guide](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/.github/CONTRIBUTING.md). Report security problems [privately](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/.github/SECURITY.md), not in an issue.
+
+```bash
+dotnet build --configuration Release
+dotnet test --configuration Release
+```
+
+You need the .NET 11 SDK, the .NET 10 runtime and Node.js 20 or later.
+
+## License
+
+[MIT](https://github.com/markhazleton/WebSpark.HttpClientUtility/blob/main/LICENSE). Built by [Mark Hazleton](https://markhazleton.com), part of the [Make Bold Spark](https://makeboldspark.com) portfolio.

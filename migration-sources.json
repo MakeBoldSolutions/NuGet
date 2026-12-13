@@ -1,0 +1,2740 @@
+{
+  "created": "2026-12-13T00:13:20.398745+00:00",
+  "imports": [
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/ApiTestSpark.csproj",
+      "destination": "src/ApiTestSpark/ApiTestSpark.csproj",
+      "source_sha256": "cf6bc181bc522e27ecf14c010d19b4fa93dda4bda47c375fbcbe69f2dc67d81f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/ApiTestSparkExtensions.cs",
+      "destination": "src/ApiTestSpark/ApiTestSparkExtensions.cs",
+      "source_sha256": "03e7e7efe5d570cc6731d6e3593bc8bdbfad54df26f95ae166cc03e23859cf39"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/ApiTestSparkOptions.cs",
+      "destination": "src/ApiTestSpark/ApiTestSparkOptions.cs",
+      "source_sha256": "75ca350993618ebb56156f35b20849bb6ad2f9183e9582605819cda4680a16e0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/PublicAPI.Shipped.txt",
+      "destination": "src/ApiTestSpark/PublicAPI.Shipped.txt",
+      "source_sha256": "e3ee321104582100410be7da1626e7a0c2211a5ba8b1e35afa52dc7e44a2302e"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/PublicAPI.Unshipped.txt",
+      "destination": "src/ApiTestSpark/PublicAPI.Unshipped.txt",
+      "source_sha256": "0570cf88ef7ba0638a95f61e904c349c0c00bd34f76241b5ea968ce31482606a"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/README.md",
+      "destination": "src/ApiTestSpark/README.md",
+      "source_sha256": "2f10da10ff6affdffb0f6d8b082c28064fd2080690f9e9029dd10b9ac3a6d1af"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/icon.png",
+      "destination": "src/ApiTestSpark/icon.png",
+      "source_sha256": "0136c1e7e85e0f16d65f6401a1314a63d3856e459aa8c45f21f708970ad1820c"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark/spa-built.sentinel",
+      "destination": "src/ApiTestSpark/spa-built.sentinel",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark.Tests/ApiTestSpark.Tests.csproj",
+      "destination": "tests/ApiTestSpark.Tests/ApiTestSpark.Tests.csproj",
+      "source_sha256": "055aae89a7aa839d27bf8b6c359cabeeffeb1dcefb9c4a19610dd55ae31d28b3"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark.Tests/HarnessIntegrationTests.cs",
+      "destination": "tests/ApiTestSpark.Tests/HarnessIntegrationTests.cs",
+      "source_sha256": "84e8c26764037fbbe0ab4dde8bd8dc28542eca98805fbef7233c8f7d664ce625"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "ApiTestSpark.Tests/RemoteProxyTransportTests.cs",
+      "destination": "tests/ApiTestSpark.Tests/RemoteProxyTransportTests.cs",
+      "source_sha256": "89528846dedcb6109ea22fd9b4f019a24e366fae87263d0223b1eaf2f7aa0918"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/App.tsx",
+      "destination": "ui/ApiTestSpark/src/App.tsx",
+      "source_sha256": "0a10ddd144b7576029875365f42f7cc50f15f9e143fa07f4f9649fdd91a934ff"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/client.ts",
+      "destination": "ui/ApiTestSpark/src/api/client.ts",
+      "source_sha256": "ee8da7b14efe40701a3d29a4fe16b0e30693249a20f8c2473062088d3648a3d5"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/hostApiClient.ts",
+      "destination": "ui/ApiTestSpark/src/api/hostApiClient.ts",
+      "source_sha256": "800f30ceb49b25dbc644f9849b650f13ff411ca5756a231656c41d603e14706b"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/index.ts",
+      "destination": "ui/ApiTestSpark/src/api/index.ts",
+      "source_sha256": "4582caa98e4b6508363146f623cb86696d2e48d221b00cfdcb402bdfc1a6feb5"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/jokeApiClient.ts",
+      "destination": "ui/ApiTestSpark/src/api/jokeApiClient.ts",
+      "source_sha256": "98202f563dbf8b40f3e40fa3ac8e2744ba97a56c8842c6467e30378b8e87f4e6"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/jsonPlaceholderClient.ts",
+      "destination": "ui/ApiTestSpark/src/api/jsonPlaceholderClient.ts",
+      "source_sha256": "9e32bc6410b31bf0d8dad4f7639c515efde087322b059d611690910a1e501535"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/oauthTokenClient.ts",
+      "destination": "ui/ApiTestSpark/src/api/oauthTokenClient.ts",
+      "source_sha256": "6306bcc6cf0ede14d28f8b6a6468409a2d6f0e2d81c4fcd18aeecc3ef70b7f1e"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/remoteCallProxy.ts",
+      "destination": "ui/ApiTestSpark/src/api/remoteCallProxy.ts",
+      "source_sha256": "4e4c5d199ae37827ec8fef8028f656f9a72e53d89ab824881961b44d2a591de0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/api/remoteOpenApiClient.ts",
+      "destination": "ui/ApiTestSpark/src/api/remoteOpenApiClient.ts",
+      "source_sha256": "ccc32a830fcc778bb83c3a79740fb1345347f3c14ab0bd0f7c9b3eb4ca8d5b9f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/brand/InterTight-VariableFont_wght.ttf",
+      "destination": "ui/ApiTestSpark/src/assets/brand/InterTight-VariableFont_wght.ttf",
+      "source_sha256": "4b8ef9ed255ebe7341aa566554c0f3e87ee10ce06d2085f07ccf66f41ef96c28"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/brand/make-bold-mark.svg",
+      "destination": "ui/ApiTestSpark/src/assets/brand/make-bold-mark.svg",
+      "source_sha256": "c27f7f35abca9eb49faeb9da23c059990856970c83e0d1541b17eb23324a4cfb"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/brand/make-bold-solutions-logo.svg",
+      "destination": "ui/ApiTestSpark/src/assets/brand/make-bold-solutions-logo.svg",
+      "source_sha256": "308721452d30929cc2eef130abd99a26527012b9b5b3b4e9a1ab20a0729ee0bc"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/brand/make-bold-spark-icon.png",
+      "destination": "ui/ApiTestSpark/src/assets/brand/make-bold-spark-icon.png",
+      "source_sha256": "8012e1429d2e62d5bbb2cb055873f02cd0fe549825fb4216556e29ec04001856"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/favicon-16x16.png",
+      "destination": "ui/ApiTestSpark/src/assets/favicon-16x16.png",
+      "source_sha256": "acd252bf16b7916b4291512a49540f842c0bf1a25048b9e323e8e055241329d4"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/favicon-32x32.png",
+      "destination": "ui/ApiTestSpark/src/assets/favicon-32x32.png",
+      "source_sha256": "5bb142a6b347325bc5e02fbd9be991c193bd5104cf772dc61abf81ced746d4ff"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/assets/favicon.ico",
+      "destination": "ui/ApiTestSpark/src/assets/favicon.ico",
+      "source_sha256": "131e484d33d137a2d1f7d58b7850d7fe7e55d8ecd9ae1eeeb1cab44493695199"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/AboutModal.tsx",
+      "destination": "ui/ApiTestSpark/src/components/AboutModal.tsx",
+      "source_sha256": "94939ba3ed965079960db0df41e94df4f2b87d9c1ceedcf05b0551d749e548a0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/AboutScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/AboutScreen.tsx",
+      "source_sha256": "67b6ac080ee410aadeda22aa928572c887146c7fb342222ecaf51f26cd1433cb"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/ConfigScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/ConfigScreen.tsx",
+      "source_sha256": "8205ddd52160e78eefd86b99ef50e5d1a62a2b9026541044370ce82a979e251a"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/DebugPanel.tsx",
+      "destination": "ui/ApiTestSpark/src/components/DebugPanel.tsx",
+      "source_sha256": "8b9ecc37d0289199c7d1e66cdeb903fe2846e0fc333c9268ea9e3e86090aaa8b"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/ErrorBoundary.tsx",
+      "destination": "ui/ApiTestSpark/src/components/ErrorBoundary.tsx",
+      "source_sha256": "cbba8577a25d2581f1aa13a9bf79c1a1ba3142f48d31e1a9f7b0e8c67ed52aa0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/Footer.tsx",
+      "destination": "ui/ApiTestSpark/src/components/Footer.tsx",
+      "source_sha256": "9d966ac9159115e9f92010bede95869c1f6a4460b95b727927f3a20491f63cf0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/Header.tsx",
+      "destination": "ui/ApiTestSpark/src/components/Header.tsx",
+      "source_sha256": "42ec39d690a2e2e785de02863055cf296504eab9442c0bd438844d529cf33941"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/HomeScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/HomeScreen.tsx",
+      "source_sha256": "6cd20194082f0b26ddf9269bbed25995e5b4ea9c5af7d900d2c281f96e7f7f84"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/HowToUseScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/HowToUseScreen.tsx",
+      "source_sha256": "d6b4f8fe155c3560eb135e00c472a866a78bd3719a794350fc84c7836b85c6f4"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/StorageWarningBanner.tsx",
+      "destination": "ui/ApiTestSpark/src/components/StorageWarningBanner.tsx",
+      "source_sha256": "b42e0c1e59960c19148ff46a8073eef76ed0e5ce98ecb6065c683ce0061e7fff"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/VersionMismatchBanner.tsx",
+      "destination": "ui/ApiTestSpark/src/components/VersionMismatchBanner.tsx",
+      "source_sha256": "59db86f1f4bb7d8efefff9e5457ab78e528ee2202359f7aa5380719f568d01f9"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/api-doc/ApiDocScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/api-doc/ApiDocScreen.tsx",
+      "source_sha256": "01bd41df67e06c1ec4f62282c4381a1b274852553bb7f0e6c155dd9dc80c4585"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/api-doc/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/api-doc/index.ts",
+      "source_sha256": "c17889a7171eca4cc81cf06b48fbe6f09dc0cbc8ec2059d2c0142993610c1ad7"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/debug-panel/DebugPanelUtils.tsx",
+      "destination": "ui/ApiTestSpark/src/components/debug-panel/DebugPanelUtils.tsx",
+      "source_sha256": "14fcdc9d265bd77c36df9117407b7f1854c71f830ddb58e77716c8e317ca0304"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/harness-config/OAuthConfigPanel.tsx",
+      "destination": "ui/ApiTestSpark/src/components/harness-config/OAuthConfigPanel.tsx",
+      "source_sha256": "24071cbf6baf2b12d3e8510ba6640e89049de7ce71b736e7b1cad408d0974cec"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/harness-config/RemoteOpenApiConfig.tsx",
+      "destination": "ui/ApiTestSpark/src/components/harness-config/RemoteOpenApiConfig.tsx",
+      "source_sha256": "65f70b30671ca6c6d919009b9554d7614cf02eb8c7ac822f8cb2bd999d3608a2"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/harness-config/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/harness-config/index.ts",
+      "source_sha256": "2b82c95b0e3428bfcae4422552ff4d0ed5d99b824b52d52981b7d606cb2a4a80"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/EndpointList.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/EndpointList.tsx",
+      "source_sha256": "ab2929ca114f90ddf1d629f11534d7723aed01572463799dc3943d3de601cdc5"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/EndpointTester.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/EndpointTester.tsx",
+      "source_sha256": "4c21170b8bace82ff6f2945d27117419d9a583eed655533b7a5eef447ff162f9"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/EndpointTesterRequestEditor.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/EndpointTesterRequestEditor.tsx",
+      "source_sha256": "9fcec2a9244ab1bdd494b4ea5550a95bdfca3e86768bde56684c197bf5125fc6"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/EndpointTesterResponse.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/EndpointTesterResponse.tsx",
+      "source_sha256": "496457171aeebb1988c1cf623101f4a5d00ae727fbfbd133f1f2b61803204035"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/EndpointTesterSchemaTable.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/EndpointTesterSchemaTable.tsx",
+      "source_sha256": "d90f59e85b5d08309cc699c2c4289e4c8a8fefbba08a08f6eecff88fd0201743"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/HostApiScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/host-api/HostApiScreen.tsx",
+      "source_sha256": "c5779668fa67974427fb9793fea77e11007cecd3ff66cc1202758d03fe87c091"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/host-api/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/host-api/index.ts",
+      "source_sha256": "20a1eff7b4193df23faf58db59d48522ad04f68a1cc66d86cc78c97c7a3153aa"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/index.ts",
+      "source_sha256": "c47b0ebe41a56ccf64e1d0f7953ac5c1c2a2d8d409ee78f76a66ca049409dadd"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/joke-api/JokeApiScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/joke-api/JokeApiScreen.tsx",
+      "source_sha256": "76eb37eea4880e3ec33055f52faf768d3f94b3f85169945967032ac046822764"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/joke-api/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/joke-api/index.ts",
+      "source_sha256": "edb1b48b3404fd0e55efd1b98e2723e1ef709c1488ca424a534afa8d3e9d6e33"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/json-placeholder/JsonPlaceholderScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/json-placeholder/JsonPlaceholderScreen.tsx",
+      "source_sha256": "235de0aae36975acffec1fea83376c8f0388b23986ebb1116e4100e9e9585317"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/json-placeholder/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/json-placeholder/index.ts",
+      "source_sha256": "a7028f78e391bd132eed22565b98f2cb3fd5fa06cb23a40ca652e3f5a1aa4afa"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/remote-api/RemoteApiDocScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/remote-api/RemoteApiDocScreen.tsx",
+      "source_sha256": "e6ce9ba3f208a9c05eaf9fab0de7c082057492629a6529c7b41e222a3f923429"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/remote-api/RemoteApiScreen.tsx",
+      "destination": "ui/ApiTestSpark/src/components/remote-api/RemoteApiScreen.tsx",
+      "source_sha256": "c8745cdf9736949545bfed0d233fb47f625d749e70915789d30349a78b8dd2a8"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/remote-api/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/remote-api/index.ts",
+      "source_sha256": "50777bc8066d01f61fe38c73e5aca17705e08cd5a4aaa102c7e5edaf5abe3a73"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/ApiHero.tsx",
+      "destination": "ui/ApiTestSpark/src/components/shared/ApiHero.tsx",
+      "source_sha256": "172db2c8e090c165d70b3890b703e820cb5263788743f2320e611c3ca3479fe0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/ErrorAlert.tsx",
+      "destination": "ui/ApiTestSpark/src/components/shared/ErrorAlert.tsx",
+      "source_sha256": "9f771b66d23c0154b779832a022c0e821edcbcfd75f575f83a589d8a4d73cba3"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/FormBodyFields.tsx",
+      "destination": "ui/ApiTestSpark/src/components/shared/FormBodyFields.tsx",
+      "source_sha256": "cf9f56a3aa384aa4b9c65acc02d8c96e7c214f20ecd53397da7e2b759d5c836e"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/JsonDisplay.tsx",
+      "destination": "ui/ApiTestSpark/src/components/shared/JsonDisplay.tsx",
+      "source_sha256": "b12d8f18337d76b3bcdbf9e718dfdc91e4948a4b1f6bbd8a4e85e8b337c3da85"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/SectionConfigPanel.tsx",
+      "destination": "ui/ApiTestSpark/src/components/shared/SectionConfigPanel.tsx",
+      "source_sha256": "6786cbddc348a42bb05d88961d16e3478997bac413f275299d827f6176e8342f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/components/shared/index.ts",
+      "destination": "ui/ApiTestSpark/src/components/shared/index.ts",
+      "source_sha256": "806eef853901e276f4d6eacfcc66e1f47b2f88939ea2a5d917f3ef085e9c9f4f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/config/index.ts",
+      "destination": "ui/ApiTestSpark/src/config/index.ts",
+      "source_sha256": "387825fd92f35ec7bff2cd603ad10f5f1df063892562e06c605fd5078dbfdace"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/config/sections.ts",
+      "destination": "ui/ApiTestSpark/src/config/sections.ts",
+      "source_sha256": "fe2d260b7ac733251142c5da34cbd8377827fa15acdc6f9983c7377d8a45bf3a"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/hookUtils.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/hookUtils.ts",
+      "source_sha256": "00f2807fefdbbf3012f24825a4f896055abd6de0e768f632fba9a1e1633b9a45"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/index.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/index.ts",
+      "source_sha256": "b04ec0f7e2337911e606864de33fc492444645f375dc99994ceab37019225b35"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useHarnessConfig.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useHarnessConfig.ts",
+      "source_sha256": "6a5a44d33b0f4d463ba6b9f62abff0a221ab2bc55a527ca698d98d81a461a156"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useHostApi.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useHostApi.ts",
+      "source_sha256": "a6cd23c02f1e2c87bd3bb4ac3b0903f230de5bd7f6cff09a754ef2221ea3d9ea"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useJokeApi.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useJokeApi.ts",
+      "source_sha256": "a591b05dbc01073ffdb1a42ecddc42e87c95eb4bd4e127f96617295be705c1e3"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useJsonPlaceholder.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useJsonPlaceholder.ts",
+      "source_sha256": "5549fde3cb7887c6f0ff04a68c12fba03d4ced418b0851b431aa4b4f5fdff377"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useOAuthToken.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useOAuthToken.ts",
+      "source_sha256": "9452cbfe6cc8c1d9cff8f47f96d6c1160bb5ae655c36c18687b1951ecc58d4ab"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/hooks/useRemoteOpenApi.ts",
+      "destination": "ui/ApiTestSpark/src/hooks/useRemoteOpenApi.ts",
+      "source_sha256": "6c703ec6ee41af43d143cd78810dc58f117efd60bc5e1ab3673e4a71f88ff8f5"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/index.css",
+      "destination": "ui/ApiTestSpark/src/index.css",
+      "source_sha256": "bdb5a18ae171e144f15b38204ce22c00b252c0b52a35a4e97450223d6ab31196"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/main.tsx",
+      "destination": "ui/ApiTestSpark/src/main.tsx",
+      "source_sha256": "0d24c8e66336c5c06e4ae3b8fbf251e89f75acc6c7155143aebc126626959884"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/favicon-16x16.png",
+      "destination": "ui/ApiTestSpark/src/public/favicon-16x16.png",
+      "source_sha256": "acd252bf16b7916b4291512a49540f842c0bf1a25048b9e323e8e055241329d4"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/favicon-32x32.png",
+      "destination": "ui/ApiTestSpark/src/public/favicon-32x32.png",
+      "source_sha256": "5bb142a6b347325bc5e02fbd9be991c193bd5104cf772dc61abf81ced746d4ff"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/favicon.ico",
+      "destination": "ui/ApiTestSpark/src/public/favicon.ico",
+      "source_sha256": "131e484d33d137a2d1f7d58b7850d7fe7e55d8ecd9ae1eeeb1cab44493695199"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/favicon.svg",
+      "destination": "ui/ApiTestSpark/src/public/favicon.svg",
+      "source_sha256": "c27f7f35abca9eb49faeb9da23c059990856970c83e0d1541b17eb23324a4cfb"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/og-image.svg",
+      "destination": "ui/ApiTestSpark/src/public/og-image.svg",
+      "source_sha256": "335fddf50d5ec0f9326d285cfa52e3e3beb162d8eed3462ba02ffaff6bfafdda"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/robots.txt",
+      "destination": "ui/ApiTestSpark/src/public/robots.txt",
+      "source_sha256": "c05943854c8092207e7b4a8e04d37448a074eeb31ecdd1a942714a33820bb14d"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/public/vite.svg",
+      "destination": "ui/ApiTestSpark/src/public/vite.svg",
+      "source_sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/authStore.ts",
+      "destination": "ui/ApiTestSpark/src/store/authStore.ts",
+      "source_sha256": "e9aa8629ea60ed6b0801ed71fab5d33bdbe6e07707560efde68e5c6fc22b6d31"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/debugStore.ts",
+      "destination": "ui/ApiTestSpark/src/store/debugStore.ts",
+      "source_sha256": "0a76f37edf443a2e68907695a57d89ed8542b9acc0c8d1f794d7a3f0842ccde5"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/harnessConfigStore.ts",
+      "destination": "ui/ApiTestSpark/src/store/harnessConfigStore.ts",
+      "source_sha256": "a6fba3f90e08b820a667d1efadad5eed6cec8e73f320ff622020be36a52d3972"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/index.ts",
+      "destination": "ui/ApiTestSpark/src/store/index.ts",
+      "source_sha256": "aee97aa7e87a9b47594d19420a84641041ad22d5e5e161f8cda51d429b15a417"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/migrations/configMigration.ts",
+      "destination": "ui/ApiTestSpark/src/store/migrations/configMigration.ts",
+      "source_sha256": "b653a32a068542f7f7ddb12884954f5c5713e7230f45380a55d9774eb27a86b1"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/remoteConfigStore.ts",
+      "destination": "ui/ApiTestSpark/src/store/remoteConfigStore.ts",
+      "source_sha256": "3fe65bb1bbab8d4d87f18964ff78fad4c201568ec038b5cbfd6543b30e060eba"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/store/unifiedConfigStore.ts",
+      "destination": "ui/ApiTestSpark/src/store/unifiedConfigStore.ts",
+      "source_sha256": "cc9661b53dfb134d6a7354a4f5e4e4c91ddd633eb2851fd0e284e6a0e8fa1bbf"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/api-doc.ts",
+      "destination": "ui/ApiTestSpark/src/types/api-doc.ts",
+      "source_sha256": "dbcaf8452c7e71126a5dc73d7a21d0b8a8768d4642c93876b7d0e8c18497339b"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/api.ts",
+      "destination": "ui/ApiTestSpark/src/types/api.ts",
+      "source_sha256": "565d1fe9f6a0ee04b403281c6cd7397ee10c15e80b2b4228bd3aedbb6331e9bb"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/auth.ts",
+      "destination": "ui/ApiTestSpark/src/types/auth.ts",
+      "source_sha256": "94a88eb147bafc8d3823e50938f8a96e54da03741a91f6946b854bb168d31162"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/host-api.ts",
+      "destination": "ui/ApiTestSpark/src/types/host-api.ts",
+      "source_sha256": "67e818a9b5615554dc66a4a69c1ff14b40551b79fd93b6d98898b1d56fb4fcc8"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/index.ts",
+      "destination": "ui/ApiTestSpark/src/types/index.ts",
+      "source_sha256": "97925b31e2229e6410b8fa8c1a44e98b201c3848339383b0bbe93db7178df2af"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/joke-api.ts",
+      "destination": "ui/ApiTestSpark/src/types/joke-api.ts",
+      "source_sha256": "08092ead0d1d66b84a993365b051de9fb33ef2fa0c4ecbe7ba4e3ff38a132caa"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/json-placeholder.ts",
+      "destination": "ui/ApiTestSpark/src/types/json-placeholder.ts",
+      "source_sha256": "73107623f30c0b09a591bd259243301c0b8466695e9c4ea0c8563936aa5f5768"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/types/state.ts",
+      "destination": "ui/ApiTestSpark/src/types/state.ts",
+      "source_sha256": "a65d800888499d8cf763f7939a3800143d996874d7a4a2491a1cbb735ffd2db0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/appInsights.ts",
+      "destination": "ui/ApiTestSpark/src/utils/appInsights.ts",
+      "source_sha256": "d1c76f818290b3456f628a1a4628a6789ed4f0ee91092b8afcff0bb338ad7f6b"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/branding.ts",
+      "destination": "ui/ApiTestSpark/src/utils/branding.ts",
+      "source_sha256": "d910cfb2f96e8b9d3556de531be861852836b7e386fbca27d3188a66645f9054"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/curlBuilder.ts",
+      "destination": "ui/ApiTestSpark/src/utils/curlBuilder.ts",
+      "source_sha256": "be4090bbdce9400512daf1077bd666299f70b09a8c13df5fe115df717f09802e"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/endpointParameters.ts",
+      "destination": "ui/ApiTestSpark/src/utils/endpointParameters.ts",
+      "source_sha256": "73fbb8d11bd0c21e35b3f25e5a419f1a206ef1432565eb35316c185dde67f107"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/errorMessages.ts",
+      "destination": "ui/ApiTestSpark/src/utils/errorMessages.ts",
+      "source_sha256": "d2caedc8f5bf7b149f32563150c0ec3f0ccebb93bf174873a37ef6e7cf75512c"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/generateMarkdown.ts",
+      "destination": "ui/ApiTestSpark/src/utils/generateMarkdown.ts",
+      "source_sha256": "e0dec726b140e73f74b42fdff3d3661ce074ea9ff7d7fdf9329e5620e591b58f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/index.ts",
+      "destination": "ui/ApiTestSpark/src/utils/index.ts",
+      "source_sha256": "fed797539b671d66d793065ac8a75b925e8c9418eed6e2ff562051eeeca20f6d"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/json.ts",
+      "destination": "ui/ApiTestSpark/src/utils/json.ts",
+      "source_sha256": "b91db046403eca34ae51cb40239d191191f4884625671d86cbabdf710c511b9c"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/openApiParser.ts",
+      "destination": "ui/ApiTestSpark/src/utils/openApiParser.ts",
+      "source_sha256": "ef6e28267c1a034ff82b49d0ee03ff236b37c8af3d2bcbacc99bf4bdce704191"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/renderMarkdown.tsx",
+      "destination": "ui/ApiTestSpark/src/utils/renderMarkdown.tsx",
+      "source_sha256": "69bc214a113451c5be7a8675f854cd08a34fd9d47baec829d65696141fc952c7"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/requestBody.ts",
+      "destination": "ui/ApiTestSpark/src/utils/requestBody.ts",
+      "source_sha256": "1c68b59d82d9515002043f394cb31887165e8f90bddddbe7dacc91d75e840940"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/session.ts",
+      "destination": "ui/ApiTestSpark/src/utils/session.ts",
+      "source_sha256": "1f5dcc9fba613e6f467e2f16dffca2f234a998f34ef6b27f62383e87d42bc941"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/storage.ts",
+      "destination": "ui/ApiTestSpark/src/utils/storage.ts",
+      "source_sha256": "dfdf467c9dc65fcb75a106d9345f49f158c0321108b87f72b13525e1cfb2749d"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "src/utils/urlUtils.ts",
+      "destination": "ui/ApiTestSpark/src/utils/urlUtils.ts",
+      "source_sha256": "e7695165aa6152676a4aa35d8646cb7c0f6097999253dc135f75aede5d31a915"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/build.ps1",
+      "destination": "ui/ApiTestSpark/scripts/build/build.ps1",
+      "source_sha256": "6a11e314d3500938919710dde34eda610d4a70303c539beb009670de53082e06"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/clean.ps1",
+      "destination": "ui/ApiTestSpark/scripts/build/clean.ps1",
+      "source_sha256": "013caf9366b112d4763be930474452f0c14013c55da664734fc255f0a634dcdf"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/dev.ps1",
+      "destination": "ui/ApiTestSpark/scripts/build/dev.ps1",
+      "source_sha256": "5635671caaebdf09fa6f74d5899431eb5bda2e180880d5aae1c8af00cbe64528"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/increment-version.mjs",
+      "destination": "ui/ApiTestSpark/scripts/build/increment-version.mjs",
+      "source_sha256": "eb669ab40a4f23b520fe3419d22d375c20e8de593901298199deb484b5a88624"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/increment-version.ps1",
+      "destination": "ui/ApiTestSpark/scripts/build/increment-version.ps1",
+      "source_sha256": "bcbbfba6accecd1b410ef2d769e79ec6e231d0efa54f7471f50e8d6bec692c76"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "scripts/build/pack.ps1",
+      "destination": "ui/ApiTestSpark/scripts/build/pack.ps1",
+      "source_sha256": "72d91160fc73bfeaf91fdaee7fe2ad3e07770df85b663f4e3ab8b9dd712a0e49"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "package.json",
+      "destination": "ui/ApiTestSpark/package.json",
+      "source_sha256": "2277f0c0c6bc51a1bcc92e1ec50bec146438a9a180b89deda84dabea2d6e4eac"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "package-lock.json",
+      "destination": "ui/ApiTestSpark/package-lock.json",
+      "source_sha256": "a1a4e4dd28f47514d78b802db7e4b8586812180d1e30defc0ee47af97af37b3f"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "index.html",
+      "destination": "ui/ApiTestSpark/index.html",
+      "source_sha256": "655daa8233771a6d28d1760dd07dacc02d3035370e9960108b53908f4c92f94a"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "eslint.config.js",
+      "destination": "ui/ApiTestSpark/eslint.config.js",
+      "source_sha256": "3cda1fb237b3ce29bc8153dbe3adb500a39f4fc487f195513bed251e0b4739e4"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "postcss.config.js",
+      "destination": "ui/ApiTestSpark/postcss.config.js",
+      "source_sha256": "3bae3b38a671927bd3e5c1dba32c1cac708d1d9d4b12fdbccc4b6b4184611273"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "vite.config.ts",
+      "destination": "ui/ApiTestSpark/vite.config.ts",
+      "source_sha256": "223c684fee9225c1fb535d2ef07ba057e58ffb4bdd9c8e7b7a82e3616814517c"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "tsconfig.json",
+      "destination": "ui/ApiTestSpark/tsconfig.json",
+      "source_sha256": "ad28d132ee48d6e23917cf5827cace785d0fc01a44ca68b0dda51cc8c3fd3f52"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "tsconfig.app.json",
+      "destination": "ui/ApiTestSpark/tsconfig.app.json",
+      "source_sha256": "185c585aa92b2cbe0df1918e999d9a6bc4fec6762a6d80de7d2d155d56369aed"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "tsconfig.node.json",
+      "destination": "ui/ApiTestSpark/tsconfig.node.json",
+      "source_sha256": "a6d49d645590cac21c235a0548605d867321b2e1750e99176d2153d702dfa842"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "staticwebapp.config.json",
+      "destination": "ui/ApiTestSpark/staticwebapp.config.json",
+      "source_sha256": "4263e2aedfc581186708bba947f4e5387a9ed0ac9d886edf03bc2d5979ba6d42"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/ApiKeyAuthenticationProvider.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/ApiKeyAuthenticationProvider.cs",
+      "source_sha256": "ea65109283fe303a2714b8ea1a4a1b9e9cfc94148fdc396afef10822d393ff7a"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/AuthenticationHandler.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/AuthenticationHandler.cs",
+      "source_sha256": "e1a362052a69a38e5cd64d45f1a384d6115680b77ad70953e03ac75266807a5e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/BasicAuthenticationProvider.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/BasicAuthenticationProvider.cs",
+      "source_sha256": "2a783ba2338d54d2f2adf5d121e6170b6fff115994aa0d6b900b56e2499a44bc"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/BearerTokenAuthenticationProvider.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/BearerTokenAuthenticationProvider.cs",
+      "source_sha256": "3d6f7a1c5c001af5f69814d7f26a34cd121635664b80d949f9c131ac22d93639"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/IAuthenticationProvider.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/IAuthenticationProvider.cs",
+      "source_sha256": "e203f0a5c959100310b2b323c96533ad5ddd2ee393107254731424e4e6ac238a"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Authentication/NoAuthenticationProvider.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Authentication/NoAuthenticationProvider.cs",
+      "source_sha256": "543d8044a656fa278fef1a3a3582da0bd42acb5f30437fe403afa6362d445901"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchEnvironment.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchEnvironment.cs",
+      "source_sha256": "37b658443084c80477b94bf55f7119fb06a7a5f81f22a223acd8c99a6c0a0b0d"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchExecutionConfiguration.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchExecutionConfiguration.cs",
+      "source_sha256": "0d85cf51b68fe5154a433b204abddadc20e34b7589f6323ba8494022706e9c48"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchExecutionItemResult.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchExecutionItemResult.cs",
+      "source_sha256": "10894c3f267ac9aa3fc2d31be7f3b3e1317788d73438b07eaf2fde5caada8a3c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchExecutionResult.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchExecutionResult.cs",
+      "source_sha256": "6f98da414dcdd03cb128042e316f79f482637fd50da10031e779bb63df046524"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchExecutionService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchExecutionService.cs",
+      "source_sha256": "fb88b57dd8b4578299a9c329ee7fb575e5adc2883127f06d0dcbdaaf68c7bcb8"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchExecutionStatistics.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchExecutionStatistics.cs",
+      "source_sha256": "021baa517751b3c17f03c3b3bd9d3b499ce1fe2c6f7d588d5555988f662bcb47"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchProgress.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchProgress.cs",
+      "source_sha256": "a161b07835454e17faa6b449e26c9428de70e9ea9ea100273b049be4c8f53a15"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchRequestDefinition.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchRequestDefinition.cs",
+      "source_sha256": "c13b80c8a3d65f4953b4ca02cb20499c09c03c5a91ebe7b1728951a1b3bd2a8e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchStatisticsCollector.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchStatisticsCollector.cs",
+      "source_sha256": "d74f21b9c9e9cbeb4fe03b8f3c6d0f183514f32013eb05e2343b692825358b02"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/BatchUserContext.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/BatchUserContext.cs",
+      "source_sha256": "4706776cc0d74868b8a181106b6a50987576247d1d2bb429acc873fac22ef28a"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/IBatchExecutionResultSink.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/IBatchExecutionResultSink.cs",
+      "source_sha256": "9c6bf1e9c3f4f85725e3dcf9d7ddb21e077c5350f3568d4b40e5f5d37d648e78"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/IBatchExecutionService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/IBatchExecutionService.cs",
+      "source_sha256": "db9344665280b891402bbc4088fd69909076bddad21724e1d4ede7b21714437f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/ITemplateSubstitutionService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/ITemplateSubstitutionService.cs",
+      "source_sha256": "caa996600444fcfa06079748ca4f6d59028f68d037e5e2e009e8442b5471073b"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/BatchExecution/TemplateSubstitutionService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/BatchExecution/TemplateSubstitutionService.cs",
+      "source_sha256": "69ecd501cbb0ce50500cc1e9a5fdf6c649d0db08cf1fb90aa92c889016378cc4"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/ClientService/HttpClientService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/ClientService/HttpClientService.cs",
+      "source_sha256": "9783ce7afcbf70904c61905cb6471f8f41da9b658a0fb77bef9b4a154eca2f6e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/ClientService/HttpClientServiceTelemetry.cs",
+      "destination": "src/WebSpark.HttpClientUtility/ClientService/HttpClientServiceTelemetry.cs",
+      "source_sha256": "0fd675eaf0b6d3c6e673fa350649932b3219cabe03df24d3f635d086f5c672ad"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/ClientService/IHttpClientService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/ClientService/IHttpClientService.cs",
+      "source_sha256": "0997c5be8f096323262e0f836948dae6163cd79d88b825d38f994661cdeb8820"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/CompatibilitySuppressions.xml",
+      "destination": "src/WebSpark.HttpClientUtility/CompatibilitySuppressions.xml",
+      "source_sha256": "831714dcd80bfa66e376f04348eebfa1ee276bf2bdf42b1bed95be95d4b1206f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/BuildVersion.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/BuildVersion.cs",
+      "source_sha256": "889dced5ee3196f90ecab3f8fff4bd7856007fb9e60217d5eb2283fe215a3c50"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/ConcurrentProcessorModel.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/ConcurrentProcessorModel.cs",
+      "source_sha256": "bd01148afeb325efc243f111aa65fcb64d25689cf486df1a1efc701814de895e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/ConcurrentProcessorT.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/ConcurrentProcessorT.cs",
+      "source_sha256": "06edde7af3001421a3af12300a2b08b1d6fcbdbf3e7ecfdab6116e70447da369"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/Features.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/Features.cs",
+      "source_sha256": "b04008355de9bd0c6a46d57c40f826526bcecb12a3dec0fc1d26a1c8812911da"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/HttpClientConcurrentModel.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/HttpClientConcurrentModel.cs",
+      "source_sha256": "42770171297e989fc3acea5415f65fa8ce4a61343641eff3777b45cd6dce8ff3"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/HttpClientConcurrentProcessor.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/HttpClientConcurrentProcessor.cs",
+      "source_sha256": "076671474d6cc295783dceda4cf04121bcdae9cb837ab52b8f147cb59a73746d"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/SiteStatus.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/SiteStatus.cs",
+      "source_sha256": "92b3b84e1a30e9ad0b0fe4d536f414c861031f34f42860b60d42359662cf557e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Concurrent/Tests.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Concurrent/Tests.cs",
+      "source_sha256": "c23cb7c438ec13262250736a24a258791a3cadccbc9c2d48a9ebcb052a781f92"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/CurlService/CurlCommandSaver.cs",
+      "destination": "src/WebSpark.HttpClientUtility/CurlService/CurlCommandSaver.cs",
+      "source_sha256": "602ac0eb93007e7ffdb5c5f1e2c8c9471b84f095c2504ee49e7b64325498a4a2"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Documentation/ErrorHandlingStrategy.md",
+      "destination": "src/WebSpark.HttpClientUtility/Documentation/ErrorHandlingStrategy.md",
+      "source_sha256": "7b6a503461a064c11d53191ee0965b16e99225170be68799e318f7389810e484"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/FireAndForget/FireAndForgetUtility.cs",
+      "destination": "src/WebSpark.HttpClientUtility/FireAndForget/FireAndForgetUtility.cs",
+      "source_sha256": "5fd6533e434b9fe09e25d6938b5ee3ddebc3827c5d86c0aa431cbb8c2bebc911"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/HttpResponse.cs",
+      "destination": "src/WebSpark.HttpClientUtility/HttpResponse.cs",
+      "source_sha256": "8200764dd13fd145672a811e04ec173dbb2e089640f66ed9d70ddfbd6d2da212"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MemoryCache/IMemoryCacheManager.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MemoryCache/IMemoryCacheManager.cs",
+      "source_sha256": "7aaf2f168a71231f87ebff6e95cab63e1693c3c3c4c4d412b96b776374c2647d"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MemoryCache/MemoryCacheManager.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MemoryCache/MemoryCacheManager.cs",
+      "source_sha256": "9cf195422a940f341ec34cfe3a20ea31b9cb5e98a539b6f3754db290a13712ad"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MockService/AsyncMockService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MockService/AsyncMockService.cs",
+      "source_sha256": "626b32ab560d5181b078c31dc72145f41b0080ca8a963067f65f478c15731b73"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MockService/ConsoleLogger.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MockService/ConsoleLogger.cs",
+      "source_sha256": "eae75e8590c58b4c9dac6d9f40027d949fc1aafaa6c38f81cd66f9c2f0d1c225"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MockService/IAsyncMockService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MockService/IAsyncMockService.cs",
+      "source_sha256": "399651b395652cecc731900559d3d4ec95a323e60203f9cde5e6ab5e053487e0"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MockService/ICommonLogger.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MockService/ICommonLogger.cs",
+      "source_sha256": "133b734b0bf76a574f8685435f353b8bbadaca6393c3e317e95ea5c3173bbd69"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/MockService/MockResults.cs",
+      "destination": "src/WebSpark.HttpClientUtility/MockService/MockResults.cs",
+      "source_sha256": "d7391bbb53d8161de79da815fe611cf1ff22f275f66fcec3f764d5b353c97292"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/QueryStringParametersList.cs",
+      "destination": "src/WebSpark.HttpClientUtility/QueryStringParametersList.cs",
+      "source_sha256": "d32e78a828a59fa49fc630fca09a5f2736e1aacd0eea01f7ec21f3035b41e9c7"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpFailureKind.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpFailureKind.cs",
+      "source_sha256": "7ae6fc84d5611c7722ade6fba0d0efb7c6b7c7781d0642b3c34c5c0ff1976156"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultBase.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultBase.cs",
+      "source_sha256": "49c41a3beff79c61b779aeecf6f82e62d8d0402550eea825ee159095a54810b4"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultPollyOptions.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultPollyOptions.cs",
+      "source_sha256": "f0f3e72e05bf07061fba78d42f11a18f6f5a4f777c8144a1e41a2d784aba7ac1"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultService.cs",
+      "source_sha256": "bdbd3efc404e07941eb72420269b40bdd4b6f22e0cc6d09381030964e8c9d1bb"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceCache.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceCache.cs",
+      "source_sha256": "1a7c51b1f2831a249fe197e08669ca02bca2787dfcbd149138a9a890877f9ac5"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceJsonExtensions.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceJsonExtensions.cs",
+      "source_sha256": "671ad9780f76b996185ee8c30a29dd06897e5fe4a0a641957ff26d5d014819bc"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceTelemetry.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResultServiceTelemetry.cs",
+      "source_sha256": "87b448e2fb8b2fe17758540a3c9b3ee09ac3c9d026e82abbab9dd25034fa0d71"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/HttpRequestResult`1.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/HttpRequestResult`1.cs",
+      "source_sha256": "0ecf471dc79f02c0e657da3fedc4531c8dafb6ec3ddbae52e27d3778f1680e30"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/IErrorInfo.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/IErrorInfo.cs",
+      "source_sha256": "b698d4d21106d1c95cda48c1c2a55498eda0f605159424ae9cba7ff89048bbd7"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/IHttpRequestResultService.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/IHttpRequestResultService.cs",
+      "source_sha256": "e02d6b8e18572ce156210714a4ea370729c7d507ed39e599b254ae42da42cbfc"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/IRequestInfo.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/IRequestInfo.cs",
+      "source_sha256": "23fa08ee385e9dc29cf894b2384a20baf112bd78dd00ad4c9ea1144a7d33c7c7"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/IResultInfo.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/IResultInfo.cs",
+      "source_sha256": "7c4d224cd9f60cf42507bc9e000e5befd5c6d477d8a3b1a67f2a4dfb28964893"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/RequestResult/RetryTracking.cs",
+      "destination": "src/WebSpark.HttpClientUtility/RequestResult/RetryTracking.cs",
+      "source_sha256": "567c91a92b32e3bcb37baa8559d7a3e643d7173b5f399007dfc92c487704371b"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/ServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.HttpClientUtility/ServiceCollectionExtensions.cs",
+      "source_sha256": "628df888edd46dcc7373e4ee500ea1f4375110f485b1788f76567966b5c07036"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Streaming/StreamingHelper.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Streaming/StreamingHelper.cs",
+      "source_sha256": "b1833e97ed77bccc15ecae6b78f8a1ea9e3dff50567de583f20923c04d0a8a78"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/StringConverter/IStringConverter.cs",
+      "destination": "src/WebSpark.HttpClientUtility/StringConverter/IStringConverter.cs",
+      "source_sha256": "abcc8002d9720a8ca930e9c7d4646e045e035c0f09de3e8407efcb51f35bc2b7"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/StringConverter/NewtonsoftJsonStringConverter.cs",
+      "destination": "src/WebSpark.HttpClientUtility/StringConverter/NewtonsoftJsonStringConverter.cs",
+      "source_sha256": "2ec07e4660375198d725fcd3dfe1f12e7815c9b50ad03d7ba354c9033cde28da"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/StringConverter/SystemJsonStringConverter.cs",
+      "destination": "src/WebSpark.HttpClientUtility/StringConverter/SystemJsonStringConverter.cs",
+      "source_sha256": "db9845598d519d24a7b4b5f93dec84f67a35a1ade72ab824bd591605a06b14cc"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Utilities/Logging/ErrorHandlingUtility.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Utilities/Logging/ErrorHandlingUtility.cs",
+      "source_sha256": "d10d6921c7f2d3f464adfe1b7b110d2f050f314334f668efcb9a5dc550287518"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/Utilities/Logging/LoggingUtility.cs",
+      "destination": "src/WebSpark.HttpClientUtility/Utilities/Logging/LoggingUtility.cs",
+      "source_sha256": "9e734e1713235a155839f5b5a54c28f7b1f932fece947080eb554a093028ef9e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj",
+      "destination": "src/WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.csproj",
+      "source_sha256": "e8cabeaf10dfebf6bde0102da9fc721dc955cd28d3d96d9558410108f751e806"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.snk",
+      "destination": "src/WebSpark.HttpClientUtility/WebSpark.HttpClientUtility.snk",
+      "source_sha256": "92a28fba256c82bcc15f954cf008fcddbe0aa2e6344944932649a4623208a4ac"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility/images/icon.png",
+      "destination": "src/WebSpark.HttpClientUtility/images/icon.png",
+      "source_sha256": "68ea3c1a2f80c64b4ee7527cca2df73d3b25e7d0335f5f8eabdc5fdab1290680"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/CrawlException.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/CrawlException.cs",
+      "source_sha256": "4194fec29a4e02fa3b478c3f4f58065132bacc9596cb75475263b53d3b83ea60"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/CrawlHub.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/CrawlHub.cs",
+      "source_sha256": "1fcd10d60f6cfaae24b94c82b402148d2a2a3adcc953fdf512166acf09577001"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/CrawlResult.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/CrawlResult.cs",
+      "source_sha256": "2b494835cf5ef3439a082b83e635586a3de35e0bc058b7e23f8244bd6ac072f2"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/CrawlerOptions.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/CrawlerOptions.cs",
+      "source_sha256": "314d6c14d64d7463c02f83d53fe3f3bfbd08e98eb5a29969b1a588aff823a504"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/CrawlerPerformanceTracker.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/CrawlerPerformanceTracker.cs",
+      "source_sha256": "dcf4a6da0d6a578325a4f92b250b34b6ba2b5d14a1d48f2effc0856169fd3435"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/ISiteCrawler.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/ISiteCrawler.cs",
+      "source_sha256": "ea9642e4d755cc7184dd21bb8dc0e8d7bdcb6b790aee7fe61c9f556ba0d6ccea"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/Lock.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/Lock.cs",
+      "source_sha256": "7927d9e42a139d2ef04d5a3f4b0772024c14a76973c460500e0ff21fdd7f1b58"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/README-Crawler.md",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/README-Crawler.md",
+      "source_sha256": "62f2c8883feeee733a6c3be4863ea7bb4877d1c8751fdc135f7dc457538be086"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/RobotsTxtParser.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/RobotsTxtParser.cs",
+      "source_sha256": "9ae1eae6696af62bd329dd8a527003a3296751b1bed34d887b63393a1adb6c82"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/ServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/ServiceCollectionExtensions.cs",
+      "source_sha256": "02f65c6a41bf836ff8fc07aade540f0e849e24b60dc2f76ad3c873b0856b5c81"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/SimpleSiteCrawler.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/SimpleSiteCrawler.cs",
+      "source_sha256": "2e3e2fa199c58b6e634140c57143a49a049c5fac77b23d7be32fb04fd932c65b"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/SiteCrawler.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/SiteCrawler.cs",
+      "source_sha256": "8cba8117ac44246d8e3820fecaf44ae4c162253011944f244550c8b6f8a95f2a"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/SiteCrawlerHelpers.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/SiteCrawlerHelpers.cs",
+      "source_sha256": "a64917d689fd6e4077879d5746297c3bea2584c854d4b78cb6aa90ad0c2486ed"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler/WebSpark.HttpClientUtility.Crawler.csproj",
+      "destination": "src/WebSpark.HttpClientUtility.Crawler/WebSpark.HttpClientUtility.Crawler.csproj",
+      "source_sha256": "343d31abd8df381adc6f85517e162c02fa4cadc05ca14b05ba5e0b1b8a917b66"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/HttpActivityTags.cs",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/HttpActivityTags.cs",
+      "source_sha256": "cf4cbd9ecba7b0dec1c2ea869eddb39c0997f5f500e8ac63d9804b674fab3f9f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryHttpClientService.cs",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryHttpClientService.cs",
+      "source_sha256": "4642c51801d121dc9212a3aaa0d210f61ac902946dda7f687b3f764e1e0fa3c8"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryHttpRequestResultService.cs",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryHttpRequestResultService.cs",
+      "source_sha256": "055dd4f0347cb0885b181da2040de21cea548af72973210b5ffc468fc4c1e299"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/OpenTelemetryServiceCollectionExtensions.cs",
+      "source_sha256": "f8216b849fa495f0eba7341280e41d189054e2ad690f30b7da83b107d888a511"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/README-OpenTelemetry.md",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/README-OpenTelemetry.md",
+      "source_sha256": "938dc70c324e20c9b56375065935fce6355d100869594a0e0a502e068c90bd9a"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj",
+      "destination": "src/WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj",
+      "source_sha256": "75287b9fc432d8953713d6ccc1fa2a0283ade5f01749f0101c411a9264233246"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Testing/FakeHttpClientServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Testing/FakeHttpClientServiceCollectionExtensions.cs",
+      "source_sha256": "e8785be52dc5164d26083eea480d026bee3055875ea49970bceb0cc3bfb313c2"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Testing/Fakes/FakeHttpResponseHandler.cs",
+      "destination": "src/WebSpark.HttpClientUtility.Testing/Fakes/FakeHttpResponseHandler.cs",
+      "source_sha256": "9eb8a03536e473d5f986ed11964658453c5daa84370def670e4dea36f29d3f40"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Testing/README-Testing.md",
+      "destination": "src/WebSpark.HttpClientUtility.Testing/README-Testing.md",
+      "source_sha256": "86843d5947549534f4298494d174279b560cc7966370557854866c2045038764"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj",
+      "destination": "src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj",
+      "source_sha256": "21a69c709dedb1f8045997bd2328f2820306173e386ba26341e73b04d92b909e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Authentication/AuthenticationProviderTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Authentication/AuthenticationProviderTests.cs",
+      "source_sha256": "525da1eedd5016860dd29e23fe5b847c60d77754fc55abfabf3032f2b43b2160"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionExecutionTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionExecutionTests.cs",
+      "source_sha256": "7c3c9e41e35aa78be7a8b07e01785d32a8e2efdcb409f92a2d28d2bdbc43adfe"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionExpansionTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionExpansionTests.cs",
+      "source_sha256": "8fe0b9f5bfcdffdea80249a19517617d5581b84cb34a47a00d623a9abb82d2a6"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionHashingTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionHashingTests.cs",
+      "source_sha256": "22e3c1237dbac0901dde4a50bc52b1e7e741d52e14ca3cc0f006adf40cc3e2b3"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionPipelineIntegrationTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionPipelineIntegrationTests.cs",
+      "source_sha256": "7d205a55424c41ebc9527d64ab783aeeee26fa8d9c7a469b705432309757bd34"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionStreamingTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchExecutionStreamingTests.cs",
+      "source_sha256": "80e2706dde0f138bd5ef88c5bcefdeea52245c8a12fdd4534cfdd807f84c5b15"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchProgressTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchProgressTests.cs",
+      "source_sha256": "78aa9dd54590de997819339b38773be6eccd56e477b5ce76fc738ace32f2ca6f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/BatchStatisticsCollectorTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/BatchStatisticsCollectorTests.cs",
+      "source_sha256": "275e1e7bf3769949e8f209a51b4fd8ca41ad13eefb6ba302a323a272eaaf3e5e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/ServiceCollectionExtensionsBatchExecutionTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/ServiceCollectionExtensionsBatchExecutionTests.cs",
+      "source_sha256": "f256539cb7ce82cd65fc3036cfc8867c69cafbe50ddc4d0513d3da0369e9a564"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/BatchExecution/TemplateSubstitutionServiceTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/BatchExecution/TemplateSubstitutionServiceTests.cs",
+      "source_sha256": "cb02577aa53ee1a9b7bc57d7e2ea804d18888a583e71d2b8c5aa0546b42d8838"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/ClientService/HttpClientServiceTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/ClientService/HttpClientServiceTests.cs",
+      "source_sha256": "d3a094ddb8ceba60ee473994158652b41a12219baeac6ad6894ab90e7f079715"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Concurrent/HttpClientConcurrentProcessorTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Concurrent/HttpClientConcurrentProcessorTests.cs",
+      "source_sha256": "34d4e762087d1b56a30f96939047b68f9e4c1042c9ff3dc59219bb9ba21000a2"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/CurlService/CurlCommandSaverTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/CurlService/CurlCommandSaverTests.cs",
+      "source_sha256": "f3ce1804db56a57096257b38588e57165691b05b40c7bb8d140e638f1f6e5054"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/FireAndForget/FireAndForgetUtilityTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/FireAndForget/FireAndForgetUtilityTests.cs",
+      "source_sha256": "151f6d9ac44d584da649e90514387ba7ab70c05bc29ff27bf245dced4a32fa0f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/GlobalSuppressions.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/GlobalSuppressions.cs",
+      "source_sha256": "b3132d254a66f4aaaa23f972a154ed07ab3095a3e4fb4c35c87a5fdfae301665"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/GlobalUsings.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/GlobalUsings.cs",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/HttpGetCallServiceTelemetryTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/HttpGetCallServiceTelemetryTests.cs",
+      "source_sha256": "e15f1bf59d1ff0a4e37bff7bd6e72b26dc84b8b21fb95479b694ab43ec7b25a8"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/HttpResponse/HttpResponseContentTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/HttpResponse/HttpResponseContentTests.cs",
+      "source_sha256": "396a2e8f1f1397873d53c07a64aa37504d9cb8b88a99302291c5237455ea060d"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/MemoryCache/MemoryCacheManagerTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/MemoryCache/MemoryCacheManagerTests.cs",
+      "source_sha256": "2c9755f2fa2cdde7b80e8b93eb22a711e04eec5d7d9bc1cb446fd5bf296a619c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/MockService/AsyncMockServiceTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/MockService/AsyncMockServiceTests.cs",
+      "source_sha256": "f8e249bf0037a7a8074e28bd2f748c9870b2248c8800fc680c06b9dff670acb0"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/MockService/MockServiceUtilityTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/MockService/MockServiceUtilityTests.cs",
+      "source_sha256": "8bc502408dcc43688b08dc320f064ffd42c2615f6f1d7ea42355e90fd11e4d45"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Models/HttpGetCallResultsTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Models/HttpGetCallResultsTests.cs",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/OpenTelemetry/OpenTelemetryIntegrationTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/OpenTelemetry/OpenTelemetryIntegrationTests.cs",
+      "source_sha256": "425b08550b5c8f72369b999810d8230e9e23b16461d9b4d5f4b78e256c82c33c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/OpenTelemetry/OpenTelemetryServiceCollectionExtensionsTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/OpenTelemetry/OpenTelemetryServiceCollectionExtensionsTests.cs",
+      "source_sha256": "275e9c8de4119564277adb5bbbcbc7a3ed33eb3c72910c1f27d623799ef0224f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Pipeline/DataProtectionTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Pipeline/DataProtectionTests.cs",
+      "source_sha256": "5cd7ea7d4e7ed49272c08deb06336231bd8ad6ade920a25a1eb886d0bbf4f452"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Pipeline/HttpPipelineBehaviorTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Pipeline/HttpPipelineBehaviorTests.cs",
+      "source_sha256": "5b6f870cf7ecea55c715981e4d54bf2c85b2a5c1e3435b1b56d34040818454ed"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Pipeline/JsonTypeInfoPipelineTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Pipeline/JsonTypeInfoPipelineTests.cs",
+      "source_sha256": "e74cd7d0dfca2da9e74de96f03ce7ef0e59e3c5757fda5d10ff6e1184aa7ae3f"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Pipeline/ResiliencePipelineTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Pipeline/ResiliencePipelineTests.cs",
+      "source_sha256": "813c7d9c4520d2a10adaa027318526336d9963937811f2e3731f2796247683aa"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Pipeline/StubPrimaryHandler.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Pipeline/StubPrimaryHandler.cs",
+      "source_sha256": "2636bec7153c3ff126bece3cdf3e89a320dc9eeb376d5f3d55c5a1c0b3522685"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/QueryString/QueryStringParametersListTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/QueryString/QueryStringParametersListTests.cs",
+      "source_sha256": "68e529f7168059355b5ae2fd36eb03caeaed6c0de413bdfcdd42cd187282f350"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceCacheTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceCacheTests.cs",
+      "source_sha256": "2434ce9078b718edc5e5cde3ea954d91d48e3e1205621cee84634a1c78d49763"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceDisposalTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceDisposalTests.cs",
+      "source_sha256": "ceebd9e6dd964424e4d8a1f0cdd20a6e068bc90e17f0503a68c0fce41ccac256"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultServiceTests.cs",
+      "source_sha256": "7b0b6377a6cb36fe34a0ac6e88c68c8f7837ad5d107da91147b64c1dd9185b94"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/RequestResult/HttpRequestResultTests.cs",
+      "source_sha256": "6502aeb3247265679f9a92a2276a37de28a5c8c53389c1eafdd8b4f6e017a92b"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/ServiceCollectionExtensionsTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/ServiceCollectionExtensionsTests.cs",
+      "source_sha256": "fc8cd7aea838674e69e236b985942a2ebed7b696a3c78e39def720fdee322f4c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Streaming/StreamingHelperTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Streaming/StreamingHelperTests.cs",
+      "source_sha256": "5f0efd79e77a4a27024768e96c55969ae95e2cce28d9d70bb06f7d3b5ace96de"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/StringConverter/NewtonsoftJsonStringConverterTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/StringConverter/NewtonsoftJsonStringConverterTests.cs",
+      "source_sha256": "afca58c6a4451271c60e2b9666fdc708c0c4cc4c50ba188798024aa7e3f20fac"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/StringConverter/SystemJsonStringConverterTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/StringConverter/SystemJsonStringConverterTests.cs",
+      "source_sha256": "2104e9b1d8a99cfeab7f98a6540da2dab80b5c926473e8d94f9c8fc59a28121c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Testing/FakeHttpResponseHandlerTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Testing/FakeHttpResponseHandlerTests.cs",
+      "source_sha256": "81b8a0037d248bc483c0d8fa73653301a5451c9e1abb8c8aa08485259af6dd49"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/Usings.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/Usings.cs",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Test/WebSpark.HttpClientUtility.Test.csproj",
+      "destination": "tests/WebSpark.HttpClientUtility.Test/WebSpark.HttpClientUtility.Test.csproj",
+      "source_sha256": "fc2d80deaf28906ae19610b8243b02fa43986491bd7e383534d483cf6560762c"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/AssemblyInfo.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/AssemblyInfo.cs",
+      "source_sha256": "98f9f64709047168245a94660a7844dd2f1a642c552977b81548f2c66048d0cc"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/CrawlerServiceCollectionExtensionsTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/CrawlerServiceCollectionExtensionsTests.cs",
+      "source_sha256": "7f4a52fe6e77bd1b0e164334ec7387543194919e93721b036496e056145a0185"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/CrawlerUtilityTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/CrawlerUtilityTests.cs",
+      "source_sha256": "2ff35872647ea5af936c4615cc8f57966605fbed0060e8a41c87228de59b08f2"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/GlobalSuppressions.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/GlobalSuppressions.cs",
+      "source_sha256": "1f787e443151a0f2952c6710d1aa4d22ad6e8e13e7c1266c99b4e466fa04c7d9"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/GlobalUsings.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/GlobalUsings.cs",
+      "source_sha256": "359f7205d347efd85ba0bb5b3f4a71a2a68115e9c3fb745869924dcc61b0b7ec"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/LockTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/LockTests.cs",
+      "source_sha256": "e33cb7a9d20fcdd8b9d7dfbe156b9bcd1ae245fe8e382453ad400dc13d03cf04"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/RobotsTxtParserTests.cs",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/RobotsTxtParserTests.cs",
+      "source_sha256": "2eaaeb894704576299966d81f9db474e476dd144a5916b720d975644bf44569e"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "WebSpark.HttpClientUtility.Crawler.Test/WebSpark.HttpClientUtility.Crawler.Test.csproj",
+      "destination": "tests/WebSpark.HttpClientUtility.Crawler.Test/WebSpark.HttpClientUtility.Crawler.Test.csproj",
+      "source_sha256": "90531d27a0c941edaec9eb66cd8ef0f356f83ba9296a788a40c777997b6d2291"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "HttpClientUtility.snk",
+      "destination": "eng/keys/HttpClientUtility.snk",
+      "source_sha256": "29bb70e1c25183d5ae1a345cf8c12742c0f7fe055f4b128ef7e1cc6ff8197eba"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "README.md",
+      "destination": "src/WebSpark.HttpClientUtility/README.md",
+      "source_sha256": "28554cc56bafc7a29105d51e14333ed9b0b6c6743c7fffd5a20987fc355d354f"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/BootswatchExtensions.cs",
+      "destination": "src/WebSpark.Bootswatch/BootswatchExtensions.cs",
+      "source_sha256": "e253e672731e4a6ae67461b81836335e19628e49b8e8d1bf0c2fd22c544fa5f8"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Components/BootswatchLayout.cshtml",
+      "destination": "src/WebSpark.Bootswatch/Components/BootswatchLayout.cshtml",
+      "source_sha256": "5748ee1bb092e893343823d0429ed192d1d8f28a5c1c6d6c544d60d77211aea1"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Components/ThemeSwitcher.cshtml",
+      "destination": "src/WebSpark.Bootswatch/Components/ThemeSwitcher.cshtml",
+      "source_sha256": "beb019df65dcc8a384d02051574e4c6a70027dd8d2daa9f168386dc07da394f7"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/GlobalUsings.cs",
+      "destination": "src/WebSpark.Bootswatch/GlobalUsings.cs",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Helpers/BootswatchThemeHelper.cs",
+      "destination": "src/WebSpark.Bootswatch/Helpers/BootswatchThemeHelper.cs",
+      "source_sha256": "b12c6b44113cd7a63eea205bd60aecfb4252201a6ae5958a748fc0e26f5cc920"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Model/Bootswatch.cs",
+      "destination": "src/WebSpark.Bootswatch/Model/Bootswatch.cs",
+      "source_sha256": "4214ea84be4bcd4ae5cb70c672ec481a74db461530b5e275fa302742a69c6a47"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Model/BootswatchStyle.cs",
+      "destination": "src/WebSpark.Bootswatch/Model/BootswatchStyle.cs",
+      "source_sha256": "c16cd6d1bc5703bedd54afa4a5a0695bfb3b6a777693243077c394bcef707a14"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Model/IStyleProvider.cs",
+      "destination": "src/WebSpark.Bootswatch/Model/IStyleProvider.cs",
+      "source_sha256": "cf5dcd66c9a19bdf0fc1e8c2c9d886ddca9c3658ffcacb2e0463874e8d229260"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Model/StyleModel.cs",
+      "destination": "src/WebSpark.Bootswatch/Model/StyleModel.cs",
+      "source_sha256": "889c19cc64a12c7a702df78b4bd99264051c0199762fb26e4eae15ecb2d48f55"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Provider/BootswatchStyleProvider.cs",
+      "destination": "src/WebSpark.Bootswatch/Provider/BootswatchStyleProvider.cs",
+      "source_sha256": "bf388c54caa1fa5c4111bf924f024a1ac367770bcfef41976dadb8f4061bd8dc"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Provider/ThemeAliases.cs",
+      "destination": "src/WebSpark.Bootswatch/Provider/ThemeAliases.cs",
+      "source_sha256": "d9ed8ddfc600fed507db11c9f352346dcbe921a47aae7ecf36c05f77e3b5ab98"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Services/BootswatchStartupValidation.cs",
+      "destination": "src/WebSpark.Bootswatch/Services/BootswatchStartupValidation.cs",
+      "source_sha256": "8f333327e3de57c8001b033f104dd4c568920caf7881761d0ad4ed0751660de0"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/Services/StyleCache.cs",
+      "destination": "src/WebSpark.Bootswatch/Services/StyleCache.cs",
+      "source_sha256": "d6222ca7e8ba2d546df9c9812e803e900424ccc3b0d2bcb76158fde3a6802e0d"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/TagHelpers/BootswatchThemeSwitcherTagHelper.cs",
+      "destination": "src/WebSpark.Bootswatch/TagHelpers/BootswatchThemeSwitcherTagHelper.cs",
+      "source_sha256": "005419785e25d1c5cb8e004825c8e10eb3046708e84798e4a19b6679b9535630"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/WebSpark.Bootswatch.csproj",
+      "destination": "src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj",
+      "source_sha256": "2647838451371ca052dac8450066f557a85763fe0b3e585c28393bd16fdb6777"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/WebSpark.png",
+      "destination": "src/WebSpark.Bootswatch/WebSpark.png",
+      "source_sha256": "68ea3c1a2f80c64b4ee7527cca2df73d3b25e7d0335f5f8eabdc5fdab1290680"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/favicon.ico",
+      "destination": "src/WebSpark.Bootswatch/favicon.ico",
+      "source_sha256": "e1a98c8f844c97ea9beb83832f7a2226f07594870055a29d2bea62550fa527c8"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/wwwroot/content/BootswatchLayoutExample.cshtml",
+      "destination": "src/WebSpark.Bootswatch/wwwroot/content/BootswatchLayoutExample.cshtml",
+      "source_sha256": "3bf18b3c65e2dc961009057eb65c9ccfaef2b13f933b82d997857da428524880"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/wwwroot/favicon.ico",
+      "destination": "src/WebSpark.Bootswatch/wwwroot/favicon.ico",
+      "source_sha256": "e1a98c8f844c97ea9beb83832f7a2226f07594870055a29d2bea62550fa527c8"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch/wwwroot/js/bootswatch-theme-switcher.js",
+      "destination": "src/WebSpark.Bootswatch/wwwroot/js/bootswatch-theme-switcher.js",
+      "source_sha256": "008b6917d5582a6a97455b4773d6207a08c54e16b7569aacb1988cbb96912121"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/BootswatchStyleProviderTests.cs",
+      "destination": "tests/WebSpark.Bootswatch.Tests/BootswatchStyleProviderTests.cs",
+      "source_sha256": "6bf59ebb84b9272e9f12bfcd778067d45d1d7de0d6c4fbce57a442a8a0fe8c04"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/FrameworkCompatibilityTests.cs",
+      "destination": "tests/WebSpark.Bootswatch.Tests/FrameworkCompatibilityTests.cs",
+      "source_sha256": "74fa8c5d3127d6948c4b4b32b8728e37ff0fcbcd7511b294a26bc40a7972b5a3"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/README.md",
+      "destination": "tests/WebSpark.Bootswatch.Tests/README.md",
+      "source_sha256": "c377eda5ed4cf25a7765306b37a7eb5427c025ac568aa1580aa713c98a6f7d04"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/StyleCacheTests.cs",
+      "destination": "tests/WebSpark.Bootswatch.Tests/StyleCacheTests.cs",
+      "source_sha256": "a758b1d1edd047518b6d8f3837ddbf474defe1c2b8af2eea9530ceb52bcbe335"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/StyleModelTests.cs",
+      "destination": "tests/WebSpark.Bootswatch.Tests/StyleModelTests.cs",
+      "source_sha256": "f3ca2b435ea6541984023d4b2abb713e51298ed9c74505d1062d5c9435ff2bb2"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.Bootswatch.Tests/WebSpark.Bootswatch.Tests.csproj",
+      "destination": "tests/WebSpark.Bootswatch.Tests/WebSpark.Bootswatch.Tests.csproj",
+      "source_sha256": "b71fcdee855c7d895a7355f30d296442ef73b358ed5c0da5777882d18ee31a73"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.snk",
+      "destination": "eng/keys/WebSpark.snk",
+      "source_sha256": "e76146745c1da96ce20e0e48952ca3cc15bbcfbc7d42448b214b239312f619c3"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "WebSpark.png",
+      "destination": "src/WebSpark.Bootswatch/package-icon.png",
+      "source_sha256": "68ea3c1a2f80c64b4ee7527cca2df73d3b25e7d0335f5f8eabdc5fdab1290680"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "README.md",
+      "destination": "src/WebSpark.Bootswatch/README.md",
+      "source_sha256": "10e423f00dbab41eaa08d6f44d7a91f01e24d352cff978492f9a4b7970e5b4df"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "NOTICE.txt",
+      "destination": "src/WebSpark.Bootswatch/NOTICE.txt",
+      "source_sha256": "96f7f44aef502f02f7b7f0c23d2e4d409527ab8ce446c44d8877ace2850fccee"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "Samples/BootswatchLayout.cshtml",
+      "destination": "src/WebSpark.Bootswatch/Samples/BootswatchLayout.cshtml",
+      "source_sha256": "d9c118687e63ead817868565e96f7f840f6d3155b7cbb006244278e0893db2e4"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/CircuitBreaker/CircuitBreaker.cs",
+      "destination": "src/WebSpark.TaskListProcessor/CircuitBreaker/CircuitBreaker.cs",
+      "source_sha256": "45358b7a98125c95ecd48b769d1e5993924077d95f0f400f012f5a07c33e5db2"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/CircuitBreaker/CircuitBreakerOptions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/CircuitBreaker/CircuitBreakerOptions.cs",
+      "source_sha256": "d0d05e55efc284b2bad10af78f4d558bf5866369905ce9968762d005abf014cb"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/CircuitBreaker/CircuitBreakerState.cs",
+      "destination": "src/WebSpark.TaskListProcessor/CircuitBreaker/CircuitBreakerState.cs",
+      "source_sha256": "a8a39b4ba1b7f0c84704801865395ba3ffa9e92ca1f16f555c8f90b47715777e"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/CircuitBreaker/CircuitBreakerStats.cs",
+      "destination": "src/WebSpark.TaskListProcessor/CircuitBreaker/CircuitBreakerStats.cs",
+      "source_sha256": "4d5331d32b8204f08afad3ecd2fae08892a7d18f02c510facb32e1a11abee13e"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Context/ContextRestorer.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Context/ContextRestorer.cs",
+      "source_sha256": "20135bced8a7d8dc1b1b9a6b8cebcf2969ae0191144272c9a7a0da1dd16280f5"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Context/ExecutionContextPropagationHandler.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Context/ExecutionContextPropagationHandler.cs",
+      "source_sha256": "83c536a34316255aef64a7b42c9732a609f36432dfc19b1fd2bc0cabb85ab07a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Context/SynchronizationContextPropagationHandler.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Context/SynchronizationContextPropagationHandler.cs",
+      "source_sha256": "541b9c623df26bdc98cab33c835436cd115a46290fe8785d01503a36acbedff3"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskBatchProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskBatchProcessor.cs",
+      "source_sha256": "2644bdbc876b375650747917c5373d336e249ff42d64f3186a315169368f8380"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskListProcessorBuilder.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskListProcessorBuilder.cs",
+      "source_sha256": "5c45c2a56364fb2627d60b3f78ed1f83fa90a0eda662e83fd74c4bdb194b8f31"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskListProcessorEnhanced.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskListProcessorEnhanced.cs",
+      "source_sha256": "d920e719bd20e0a5ebacbe5f66f0138b5251649548aabd2cbc79097736bd18e0"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskOrchestrationFactory.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskOrchestrationFactory.cs",
+      "source_sha256": "00835a90dd5d26812850602e9afa103d84016c6bda316c30beebbd18130d0828"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskProcessor.cs",
+      "source_sha256": "c4f16a475a9dd4744ae71d4b990cff9b7f5a3a84ea05278f7929b17b2a6a4fa2"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskStreamProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskStreamProcessor.cs",
+      "source_sha256": "f5c0a5d7283ab5256f2686a9b138faf31bf8c4e7724c7793eaea54b7042bf712"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Core/TaskTelemetryProvider.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Core/TaskTelemetryProvider.cs",
+      "source_sha256": "9504ad7f3db1b17c73b90df90cc32e3996c7eada5756334bf3896917f58a221c"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/CircuitBreakerTaskBatchProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/CircuitBreakerTaskBatchProcessorDecorator.cs",
+      "source_sha256": "788b53dcb18f4c5128888b91b81b9c4190287d00009df79535a45fa3e693b63a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/CircuitBreakerTaskProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/CircuitBreakerTaskProcessorDecorator.cs",
+      "source_sha256": "b074a9099a692709c51a7e177b2fa38c89a7954dfed0d798b041a4f0926d9327"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/LoggingTaskBatchProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/LoggingTaskBatchProcessorDecorator.cs",
+      "source_sha256": "edea562579faf93522978f232e60e3f240a65794b6d4f2d6c8bfe1a4027f78d5"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/LoggingTaskProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/LoggingTaskProcessorDecorator.cs",
+      "source_sha256": "1a0f1abf8a7e2ed911b7150acc3295a8c3d6f5df1b754118cfacfd5f6289eda3"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/LoggingTaskStreamProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/LoggingTaskStreamProcessorDecorator.cs",
+      "source_sha256": "7355ec343d3f5bfed4450be715683b2b4d8cb8d82c7d9ba613850a2d0053d495"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/LoggingTaskTelemetryProviderDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/LoggingTaskTelemetryProviderDecorator.cs",
+      "source_sha256": "2f5f4cd78ae0788f05eee8ee63091a65ff12ad13c2c1a5d34afb2bff526b4ca9"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/MetricsTaskBatchProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/MetricsTaskBatchProcessorDecorator.cs",
+      "source_sha256": "a49d858b7ea58c977151c42163742818a2184c20416b19d1326b2e14248daeca"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/MetricsTaskProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/MetricsTaskProcessorDecorator.cs",
+      "source_sha256": "2fcde2992e481b11f04f0c8227917c5009f0e93c69e224e1196960477060b240"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/MetricsTaskStreamProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/MetricsTaskStreamProcessorDecorator.cs",
+      "source_sha256": "3a602a37fceb8262b4799f50dd80964000b773fb00ba3c41f3a0bdf5665fd929"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/MetricsTaskTelemetryProviderDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/MetricsTaskTelemetryProviderDecorator.cs",
+      "source_sha256": "bf600120419377b7bbb44c3621fc142748c29a7216a9404b5f92f891927c14c5"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/RetryTaskBatchProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/RetryTaskBatchProcessorDecorator.cs",
+      "source_sha256": "f41ea25fbda75735b28175c89aa96169507c9119ea61b2c8649747d726e11ca2"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/RetryTaskProcessorDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/RetryTaskProcessorDecorator.cs",
+      "source_sha256": "dfd9457ecbd1c7eeccafa73dce71a8490a5fde46bbaac6f169e304b3ed23111a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Decorators/TelemetryExportDecorator.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Decorators/TelemetryExportDecorator.cs",
+      "source_sha256": "ef22b3c9127fdbc80895e361754a9a0c37cefd809ccfe0104f3dbdcdf579eb1b"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Examples/TaskProcessorExample.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Examples/TaskProcessorExample.cs",
+      "source_sha256": "6c796df8fbeac168762b2baa1b49472086a21f65481683e3c788dca92cbaf10f"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Extensions/ITaskProcessorBuilder.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Extensions/ITaskProcessorBuilder.cs",
+      "source_sha256": "8737d4502ae032404489fd218c518d53a912ae53740989ddd4bbdb7ea63be79b"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Extensions/ServiceCollectionExtensions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Extensions/ServiceCollectionExtensions.cs",
+      "source_sha256": "21cf75b1e5af9b71284d49b55363e7b587c38afb41c61a97ff4e8fd3b9c14397"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Extensions/TaskExtensions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Extensions/TaskExtensions.cs",
+      "source_sha256": "e0ec51bfc2f3ffd73ef05646b2b5a4df45419063fe87c41ab43753d9a206bb8c"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Extensions/TaskProcessorBuilder.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Extensions/TaskProcessorBuilder.cs",
+      "source_sha256": "40064a87a0a3ed73369a4a46eecc308892f17d2198416e6a839855b8e80fa1d7"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/IContextPropagationHandler.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/IContextPropagationHandler.cs",
+      "source_sha256": "f9f18d8f389014a1b8c5eafe940d0e778642b8c17e5e1d0275cb569eec146ca7"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/IPooledTaskResult.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/IPooledTaskResult.cs",
+      "source_sha256": "33c5332ef95be6a41ded6279934715331ddd25e6461f6d3c2aa056c7b369349f"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskBatchProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskBatchProcessor.cs",
+      "source_sha256": "a32fc1998899d91f7f8ae5a487327c449af9657c8dc9427607714bbdb1c950c2"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskDependencyResolver.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskDependencyResolver.cs",
+      "source_sha256": "18e59ce595f83d26f3f22ad4f259329991b47a9a04478c3f04d3f06f5697efe8"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskProcessor.cs",
+      "source_sha256": "a378ca76fb892e4f1747ac95ffabd439c6d0864499fa3e45402bf6669fa9d116"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskResult.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskResult.cs",
+      "source_sha256": "216f3e733cc3351fda0aada147149224b8f01d4c97cd7b00a4ed36365e7fb20d"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskStreamProcessor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskStreamProcessor.cs",
+      "source_sha256": "f4c567bab63d5e633c1846a3d95ee6b64ee81ae0b9724372c7ecaa673460ec5b"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITaskTelemetryProvider.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITaskTelemetryProvider.cs",
+      "source_sha256": "cd6ca5c87d23163d1ebf7b38ecd6f372fd893ffbb7321111371c99ee8ce762aa"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Interfaces/ITelemetryExporter.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Interfaces/ITelemetryExporter.cs",
+      "source_sha256": "9882317575284407add27a3e6a6e842aae6ac83aca0d56d2123999d23fec61e3"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/LoadBalancing/LoadBalancingStrategy.cs",
+      "destination": "src/WebSpark.TaskListProcessor/LoadBalancing/LoadBalancingStrategy.cs",
+      "source_sha256": "472b46f3c82f44cdb8eac4acbf1b75d41b87dfe462689e7deead665d20acb2ce"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/LoadBalancing/LoadBalancingTaskDistributor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/LoadBalancing/LoadBalancingTaskDistributor.cs",
+      "source_sha256": "46e313081408988cd865a48b3ef3b5ffd09a9adc9b2f71cd322b2bbeef1d61e3"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/HealthCheckResult.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/HealthCheckResult.cs",
+      "source_sha256": "ceabe1a763830a91030c83d55ee993e0eb7a40995e367859e87f9b4cab21dec2"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/PooledTaskResult.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/PooledTaskResult.cs",
+      "source_sha256": "daeb2f1a91db3ed1f41d677502dee307ba65b13bf7c803eecaf562e398632fda"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/ScheduledTask.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/ScheduledTask.cs",
+      "source_sha256": "458ac8dd6963d5697620bab876c3db112b8bee8831b1ad84569bf7571a0e5381"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/TaskDefinition.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/TaskDefinition.cs",
+      "source_sha256": "2dc5c43f83f80a5dbf943ed20fb3a9c55eb7d62a948e1c3b99a6bb0f59ebe886"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/TaskErrorCategory.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/TaskErrorCategory.cs",
+      "source_sha256": "6dc23d03951738a6167b46f3e6a62a6d54f636b7e40d82ebed68d9be92fdc24a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/TaskExecutionSlot.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/TaskExecutionSlot.cs",
+      "source_sha256": "aa14d0b6a2ee4964043beaa92af813a8eab7ae82fe2748eb1eb304a2f73c30d6"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/TaskProgress.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/TaskProgress.cs",
+      "source_sha256": "11438868cb11e8708a3bd0ec3a1d0b8b7cbce210af26ae29a00ac823e5578e7d"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Models/TaskResult`1.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Models/TaskResult`1.cs",
+      "source_sha256": "38a45560972d96c3108d9730aea3af1e5e9d4389b2fab23736a8f2b852ddc3be"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Options/HealthCheckOptions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Options/HealthCheckOptions.cs",
+      "source_sha256": "26a40256e4eb8c843d748f541ed6d381039852d46597a5ce250c658899137715"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Options/MemoryPoolOptions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Options/MemoryPoolOptions.cs",
+      "source_sha256": "ced8cd6d97649f2c25d4c5c25e2598f540d874c99fda1ddbafa204e078ca11ac"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Options/TaskExecutionContextOptions.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Options/TaskExecutionContextOptions.cs",
+      "source_sha256": "8e6b9d7b919251147710cb9e319e2bd91e2dd9af5af2ed843e124b00636add08"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Options/enhanced_options.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Options/enhanced_options.cs",
+      "source_sha256": "de7aa2f77e6c5e2e057d87b7ace1da9f2ba84894d63fddd664443aa1ad2fb446"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Scheduling/AdvancedTaskScheduler.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Scheduling/AdvancedTaskScheduler.cs",
+      "source_sha256": "0e8ec1484e5cb2ef0e3808c2c0a6b524978fc5b8880bc956f89575cebf7a1aa6"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Scheduling/BackoffStrategy.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Scheduling/BackoffStrategy.cs",
+      "source_sha256": "62ed0dd8ff509fcf56652fe2ab1606c032d0f8e4645d5cc725e815d8ed11721a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Scheduling/TaskSchedulingStrategy.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Scheduling/TaskSchedulingStrategy.cs",
+      "source_sha256": "d5dc724e40e24ffddb8b38429bd3fc87a05e11f64533704419aa57625c6f6e35"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Scheduling/TopologicalTaskDependencyResolver.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Scheduling/TopologicalTaskDependencyResolver.cs",
+      "source_sha256": "99bc319a3d30d212bde4ae694b3666d3b0ed0b5b26fd716a940e200d86fe3df5"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Telemetry/ConsoleTelemetryExporter.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Telemetry/ConsoleTelemetryExporter.cs",
+      "source_sha256": "3c3b4df54566e0ad42ca7ab86dc2bc4c4be513666f8137855e02b7b6d8c324e6"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Telemetry/ProcessorUtilization.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Telemetry/ProcessorUtilization.cs",
+      "source_sha256": "ecdd364e7d77899f99511440fda8f9b2c4374e60cdd12a531209f46e58524f9f"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Telemetry/SchedulerStats.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Telemetry/SchedulerStats.cs",
+      "source_sha256": "c7e473c4acafe9c236f4e111607652b0931fe30d9c40bd01485f1eee3a58b61c"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Telemetry/TaskTelemetry.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Telemetry/TaskTelemetry.cs",
+      "source_sha256": "e292913e7fdf0d62c23798c1a84d717d2b4b9bb8f57dbd6b30fba9f46341430a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Telemetry/TelemetrySummary.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Telemetry/TelemetrySummary.cs",
+      "source_sha256": "7101eee5cb11f93ac3e333955a2c0e404b88063d46b9fc2351699bdb0ab2c15e"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Testing/TaskListProcessorTestHelpers.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Testing/TaskListProcessorTestHelpers.cs",
+      "source_sha256": "2421faac316a2284d3a7fff1242f18f9ae74f8d72cdedab48f2bb462d2ebf9ac"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Utilities/ConcurrentResultCollection.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Utilities/ConcurrentResultCollection.cs",
+      "source_sha256": "58fd63ea2e5ac9c9a34b2236ce890086140467dbc21ad3c72e72faf93b36bb72"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Utilities/MemoryPressureMonitor.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Utilities/MemoryPressureMonitor.cs",
+      "source_sha256": "b722c931aa1cb8271c664b311c380bde2d4ceb82e4670f6a8e9aaa5d570ac136"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Utilities/PooledTaskResultPolicy.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Utilities/PooledTaskResultPolicy.cs",
+      "source_sha256": "89ecd409729c371986ccd9c9fcc98bdad2e353751d971981198a21f4fe436b02"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/Utilities/UsageExample.cs",
+      "destination": "src/WebSpark.TaskListProcessor/Utilities/UsageExample.cs",
+      "source_sha256": "63d7ea060d73515817c423b11f8894b9e5f7e8737442c262c82e5a43c6f62903"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "src/TaskListProcessing/WebSpark.TaskListProcessor.csproj",
+      "destination": "src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj",
+      "source_sha256": "4b88853666ea61f967391e975d9ef126235d535d0aed64739e9f4b82d0393397"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/GlobalUsings.cs",
+      "destination": "tests/TaskListProcessing.Tests/GlobalUsings.cs",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/InterfaceSegregationTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/InterfaceSegregationTests.cs",
+      "source_sha256": "3fcbdb6d37611c53b12862bb4d9b5beb2fb3c49da57f509357f8dc1de42f4fd5"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/ProgressReportingDebugTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/ProgressReportingDebugTests.cs",
+      "source_sha256": "fc9169057c2236a3381587a5bfb1b4f856ba0422b26d07af958bfa9e8666d104"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskDefinitionTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/TaskDefinitionTests.cs",
+      "source_sha256": "fea9b494a3103a25096bba74f46998f4a87f36659455b5d343a87d52887c0a71"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskListProcessing.Tests.csproj",
+      "destination": "tests/TaskListProcessing.Tests/TaskListProcessing.Tests.csproj",
+      "source_sha256": "31918f08158aa7bb1ed1af6068ed07a0c650eb66958c09d83e79f485c13da6d9"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskListProcessorEnhancedErrorTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/TaskListProcessorEnhancedErrorTests.cs",
+      "source_sha256": "e93639ec6f4a33deacea8a9e9ca90048b7e8f774d52cab259ef1dc8376b1238a"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskListProcessorEnhancedTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/TaskListProcessorEnhancedTests.cs",
+      "source_sha256": "51f6f3bed89bd6cc50ddddfee63d4a65fd7e1085af3ada89bcea340f389eb421"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskProgressTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/TaskProgressTests.cs",
+      "source_sha256": "5b5be40f88e18e5f3de5b67dd3a0ee49b4d4feb455ba3a82a49aae465edf426e"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "tests/TaskListProcessing.Tests/TaskTelemetryTests.cs",
+      "destination": "tests/TaskListProcessing.Tests/TaskTelemetryTests.cs",
+      "source_sha256": "1e5c8c762e6347e01389c56faea73c24ecf6daec6238ffde99964f79d3af6030"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "README.md",
+      "destination": "src/WebSpark.TaskListProcessor/README.md",
+      "source_sha256": "6f5521560523a2dbeb99bd752656ccefd28ed1ca74c1369792dabe5b1cf5e929"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "LICENSE",
+      "destination": "LICENSES/ApiTestSpark-LICENSE",
+      "source_sha256": "1ee9ab69eb716d176af96a44302ace99c1e9dd7616ecd302ed3dc86e461af0a0"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "CHANGELOG.md",
+      "destination": "docs/history/ApiTestSpark-CHANGELOG.md",
+      "source_sha256": "87da11895765feb146a6354e36e4a8509ce4f5f86975d937cc58eb643f359c48"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "LICENSE",
+      "destination": "LICENSES/WebSpark.HttpClientUtility-LICENSE",
+      "source_sha256": "e7f493b4828f3f57517406a5443a25f6f2ebcf33567f1d356f870df3b86cf158"
+    },
+    {
+      "repository": "WebSpark.HttpClientUtility",
+      "commit": "b4b02e4a703289104ba342fb7e6f0696b8f38e70",
+      "source": "CHANGELOG.md",
+      "destination": "docs/history/WebSpark.HttpClientUtility-CHANGELOG.md",
+      "source_sha256": "089eb1b5c048d6d6990d6d073ef23760b7e05ebd9baebc42972e65b38e1f9e80"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "LICENSE",
+      "destination": "LICENSES/WebSpark.Bootswatch-LICENSE",
+      "source_sha256": "33fa4f1199b96353cb5c9f671234df7fe5b8df68fbfcf2b0105d5100fc9f75d6"
+    },
+    {
+      "repository": "WebSpark.Bootswatch",
+      "commit": "e2ad8444eb8e1eb1b3c88eb7aea901723eb04f50",
+      "source": "CHANGELOG.md",
+      "destination": "docs/history/WebSpark.Bootswatch-CHANGELOG.md",
+      "source_sha256": "5397a4ba4415755048a6cdbca0050cb6d0622d806f4a3a71e1d6b5cddf259424"
+    },
+    {
+      "repository": "TaskListProcessor",
+      "commit": "18fd737d2ecdf6c111aec3d9b55a43643642c43d",
+      "source": "LICENSE",
+      "destination": "LICENSES/TaskListProcessor-LICENSE",
+      "source_sha256": "66ae292cca6777b7c7570ba9fe69302f778dd55473632210194c58ce0e178572"
+    },
+    {
+      "repository": "ApiTestSpark",
+      "commit": "1764956229b21fc216bc42fb59c1d2a63640d98d",
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "source_sha256": "1ee9ab69eb716d176af96a44302ace99c1e9dd7616ecd302ed3dc86e461af0a0"
+    }
+  ],
+  "excluded": [
+    "Dedicated demo applications and application-only tests; the maintained site is MakeBoldSolutions/demo.",
+    "Human-only archives, DevSpark framework state, credentials, runtime data and build outputs.",
+    "The organization ApiTestSpark fork has no commits ahead of the selected personal source and is 44 commits behind."
+  ]
+}

@@ -1,0 +1,100 @@
+# WebSpark.HttpClientUtility.Crawler
+
+A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
+
+Supports .NET 10 and .NET 11. Use the same version as the base package.
+
+## Install
+
+```bash
+dotnet add package WebSpark.HttpClientUtility.Crawler
+```
+
+## Register
+
+```csharp
+using WebSpark.HttpClientUtility;
+using WebSpark.HttpClientUtility.Crawler;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddHttpClientUtility();
+builder.Services.AddHttpClientCrawler();
+
+var app = builder.Build();
+app.MapHub<CrawlHub>("/crawlHub"); // Only if you want live progress
+app.Run();
+```
+
+The crawler has its own HTTP client, which follows redirects and keeps cookies. It does not change the `IHttpRequestResultService` your app uses.
+
+## Crawl
+
+```csharp
+public class SiteChecker(ISiteCrawler crawler)
+{
+    public async Task<List<string>> FindBrokenPagesAsync(string url, CancellationToken ct)
+    {
+        var options = new CrawlerOptions
+        {
+            MaxDepth = 3,
+            MaxPages = 100,
+            UserAgent = "ContosoLinkChecker/1.0 (+https://contoso.com/bot)"
+        };
+
+        CrawlDomainViewModel site = await crawler.CrawlAsync(url, options, ct);
+
+        return site.CrawlResults
+            .Where(page => !page.IsSuccessStatusCode)
+            .Select(page => $"{(int)page.StatusCode} {page.RequestPath}")
+            .ToList();
+    }
+}
+```
+
+Each `CrawlResult` has the page's `StatusCode`, `Depth`, `FoundUrl` (the page that linked to it), `CrawlLinks`, `Errors` and the parsed `ResponseHtmlDocument`.
+
+`SimpleSiteCrawler` has the same `CrawlAsync` method without SignalR progress.
+
+## Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `MaxPages` | 500 | Stop after this many pages |
+| `MaxDepth` | 3 | 1 is the start page only |
+| `RequestDelayMs` | 200 | Pause between requests |
+| `MaxConcurrentRequests` | 3 | Requests in flight |
+| `TimeoutSeconds` | 30 | Per request |
+| `UserAgent` | `HttpClientCrawler/1.0` | Sent to the site and matched against robots.txt |
+| `RespectRobotsTxt` | `true` | |
+| `DiscoverFromSitemapAndRss` | `true` | Also start from sitemap and feed entries |
+| `FollowExternalLinks` | `false` | |
+| `IncludePatterns`, `ExcludePatterns` | none | Limit which URLs are crawled |
+| `GenerateSitemap` | | Build a sitemap from the pages found |
+
+## Live progress
+
+The crawler sends text updates to every client connected to `CrawlHub`:
+
+```javascript
+const connection = new signalR.HubConnectionBuilder().withUrl("/crawlHub").build();
+connection.on("UrlFound", message => console.log(message));
+await connection.start();
+```
+
+## Save results
+
+```csharp
+SiteCrawlerHelpers.WriteToCsv(site.CrawlResults.Select(page => new { page.RequestPath, page.StatusCode }), "crawl.csv");
+```
+
+## If users choose the address
+
+The crawler follows links and redirects from your server, inside your network. If visitors can enter the URL, limit it to public addresses, or it can be pointed at internal services. The check has to happen when the connection opens, because a public page can redirect to a private address. [See how](https://httpclientutility.makeboldspark.com/examples/crawler-harvested-scenarios/).
+
+## Links
+
+- [Documentation](https://httpclientutility.makeboldspark.com/examples/crawler-harvested-scenarios/)
+- [Upgrade to 4.0](https://httpclientutility.makeboldspark.com/whats-new/)
+- [Issues](https://github.com/markhazleton/WebSpark.HttpClientUtility/issues)
+
+MIT license.
