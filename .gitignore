@@ -15,3 +15,6 @@ ui/ApiTestSpark/src/public/staticwebapp.config.json
 .env
 *.pfx
 *.p12
+
+# DevSpark — personal overrides (never commit)
+.devspark.work/*/commands/

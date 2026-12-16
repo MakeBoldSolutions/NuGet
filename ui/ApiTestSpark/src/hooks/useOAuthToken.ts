@@ -4,8 +4,7 @@
  * Owns all OAuth token-acquisition orchestration (Constitution III/IV — hooks own API
  * orchestration; `authStore` owns state only, no I/O).
  *
- * Exposes two distinct entry points that MUST NOT be conflated (see
- * .documentation/specs/001-oauth-token-config/gates/analyze.md finding A1):
+ * Exposes two distinct entry points that MUST NOT be conflated:
  *
  * - `ensureOAuthToken(environment, grantType)` — returns the cached token immediately if it is
  *   still valid, otherwise acquires a fresh one. Used ONLY by automatic pre-fire callers (e.g.
