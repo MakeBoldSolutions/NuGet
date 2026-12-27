@@ -1,5 +1,16 @@
 # Make Bold Solutions package releases
 
+## 5.3.0 — Bootswatch themes in the package
+
+- `WebSpark.Bootswatch` now includes 26 Bootswatch 5.3.8 themes and the fonts they use. Register them with the new `AddBootswatchBundledThemes()`. Your site serves every file, with no requests to Bootswatch, a CDN or Google Fonts, and `AddHttpClientUtility()` is not needed.
+- Add your own themes to the switcher with `options.AddTheme(name, url, description)`.
+- `AddBootswatchThemeSwitcher()` still loads themes from the CDN, so existing sites need no changes.
+- The switcher now lists themes in a stable order. Previously the order could change when a site restarted.
+- The Bootswatch README now includes `app.UseBootswatchAll()` in the CDN setup. Without it, the switcher is empty.
+- Published sites that use the package grow by about 7 MB, whether or not they use the bundled themes.
+- The Bootswatch theme list includes Versa, but Versa is missing from the Bootswatch 5.3.8 npm package. It is not bundled, and its CDN link returned 404 when this release was prepared.
+- The other eight packages have no functional changes.
+
 ## 5.2.0 — PrismSpark joins the suite
 
 - Add `WebSpark.PrismSpark` as the ninth coordinated package, targeting .NET 10 and .NET 11.

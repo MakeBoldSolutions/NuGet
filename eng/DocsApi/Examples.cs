@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using WebSpark.Bootswatch;
 using WebSpark.Bootswatch.Provider;
+using WebSpark.Bootswatch.Services;
 using WebSpark.HttpClientUtility;
 using WebSpark.HttpClientUtility.Crawler;
 using WebSpark.HttpClientUtility.OpenTelemetry;
@@ -28,6 +29,7 @@ static class DocumentationExamples
         await WorkbenchAsync();
         await HttpPipelineAsync();
         await ThemesAsync();
+        BundledThemes();
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
@@ -110,6 +112,19 @@ static class DocumentationExamples
             .GetSiteStylesAsync();
         #endregion
         Require(styles.Any(style => style.name == "Yeti"), "Offline Yeti fallback");
+    }
+
+    static void BundledThemes()
+    {
+        #region bundled-themes
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddBootswatchBundledThemes(options =>
+            options.AddTheme("Acme", "/css/acme.min.css", "Our brand theme"));
+        using var provider = services.BuildServiceProvider();
+        var themes = provider.GetRequiredService<StyleCache>().GetAllStyles();
+        #endregion
+        Require(themes.Count == 27 && themes.Exists(theme => theme.name == "Acme"), "Bundled and added themes");
     }
 
     static async Task TasksAsync()

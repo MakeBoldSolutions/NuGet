@@ -32,7 +32,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: ui/ApiTestSpark/package-lock.json
+          cache-dependency-path: |
+            ui/ApiTestSpark/package-lock.json
+            eng/themes/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

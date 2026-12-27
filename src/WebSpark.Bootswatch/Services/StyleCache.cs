@@ -12,7 +12,7 @@ namespace WebSpark.Bootswatch.Services;
 /// </summary>
 public class StyleCache : IDisposable
 {
-    private volatile FrozenSet<StyleModel>? _stylesSet;
+    private volatile StyleModel[]? _styles;
     private volatile FrozenDictionary<string, StyleModel>? _stylesDictionary;
     private readonly IServiceProvider _serviceProvider;
     private volatile bool _isInitialized = false;
@@ -60,9 +60,8 @@ public class StyleCache : IDisposable
             }
         }
 
-        // Return frozen collection for better performance and thread safety
-        var stylesSet = _stylesSet;
-        return stylesSet?.ToList() ?? new List<StyleModel>();
+        // Return a copy, in the order the provider supplied
+        return _styles?.ToList() ?? new List<StyleModel>();
     }
 
     /// <summary>
@@ -78,10 +77,11 @@ public class StyleCache : IDisposable
         if (string.IsNullOrEmpty(name))
             return new StyleModel();
 
-        name = ThemeAliases.Resolve(name);
-
-        // Use dictionary lookup for O(1) performance instead of LINQ
+        // A theme that really has this name wins over the replacement for a removed theme
         var stylesDictionary = _stylesDictionary;
+        if (stylesDictionary?.ContainsKey(name) != true)
+            name = ThemeAliases.Resolve(name);
+
         if (stylesDictionary != null && stylesDictionary.TryGetValue(name, out var style))
         {
             return style;
@@ -146,7 +146,7 @@ public class StyleCache : IDisposable
         {
             await LoadStyles().ConfigureAwait(false);
             _isInitialized = true;
-            _logger?.LogInformation("StyleCache successfully initialized with {Count} styles", _stylesSet?.Count ?? 0);
+            _logger?.LogInformation("StyleCache successfully initialized with {Count} styles", _styles?.Length ?? 0);
         }
         catch (Exception ex)
         {
@@ -170,7 +170,7 @@ public class StyleCache : IDisposable
         var stylesList = styles.ToList();
 
         // Create frozen collections for better performance and memory efficiency
-        _stylesSet = stylesList.ToFrozenSet();
+        _styles = stylesList.ToArray();
         
         // Create dictionary with case-insensitive comparison for better usability
         var dictionary = new Dictionary<string, StyleModel>(StringComparer.OrdinalIgnoreCase);

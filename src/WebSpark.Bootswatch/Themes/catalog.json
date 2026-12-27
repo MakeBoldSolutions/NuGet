@@ -1,0 +1,184 @@
+[
+  {
+    "slug": "brite",
+    "name": "Brite",
+    "description": "Neobrutalist form",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/brite/"
+  },
+  {
+    "slug": "cerulean",
+    "name": "Cerulean",
+    "description": "A calm blue sky",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/cerulean/"
+  },
+  {
+    "slug": "cosmo",
+    "name": "Cosmo",
+    "description": "An ode to Metro",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/cosmo/"
+  },
+  {
+    "slug": "cyborg",
+    "name": "Cyborg",
+    "description": "Jet black and electric blue",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/cyborg/"
+  },
+  {
+    "slug": "darkly",
+    "name": "Darkly",
+    "description": "Flatly in night mode",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/darkly/"
+  },
+  {
+    "slug": "flatly",
+    "name": "Flatly",
+    "description": "Flat and modern",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/flatly/"
+  },
+  {
+    "slug": "journal",
+    "name": "Journal",
+    "description": "Crisp like a new sheet of paper",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/journal/"
+  },
+  {
+    "slug": "litera",
+    "name": "Litera",
+    "description": "The medium is the message",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/litera/"
+  },
+  {
+    "slug": "lumen",
+    "name": "Lumen",
+    "description": "Light and shadow",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/lumen/"
+  },
+  {
+    "slug": "lux",
+    "name": "Lux",
+    "description": "A touch of class",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/lux/"
+  },
+  {
+    "slug": "materia",
+    "name": "Materia",
+    "description": "Material is the metaphor",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/materia/"
+  },
+  {
+    "slug": "minty",
+    "name": "Minty",
+    "description": "A fresh feel",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/minty/"
+  },
+  {
+    "slug": "morph",
+    "name": "Morph",
+    "description": "A neumorphic layer",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/morph/"
+  },
+  {
+    "slug": "pulse",
+    "name": "Pulse",
+    "description": "A trace of purple",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/pulse/"
+  },
+  {
+    "slug": "quartz",
+    "name": "Quartz",
+    "description": "A glassmorphic layer",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/quartz/"
+  },
+  {
+    "slug": "sandstone",
+    "name": "Sandstone",
+    "description": "A touch of warmth",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/sandstone/"
+  },
+  {
+    "slug": "simplex",
+    "name": "Simplex",
+    "description": "Mini and minimalist",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/simplex/"
+  },
+  {
+    "slug": "sketchy",
+    "name": "Sketchy",
+    "description": "A hand-drawn look for mockups and mirth",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/sketchy/"
+  },
+  {
+    "slug": "slate",
+    "name": "Slate",
+    "description": "Shades of gunmetal gray",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/slate/"
+  },
+  {
+    "slug": "solar",
+    "name": "Solar",
+    "description": "A spin on Solarized",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/solar/"
+  },
+  {
+    "slug": "spacelab",
+    "name": "Spacelab",
+    "description": "Silvery and sleek",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/spacelab/"
+  },
+  {
+    "slug": "superhero",
+    "name": "Superhero",
+    "description": "The brave and the blue",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/superhero/"
+  },
+  {
+    "slug": "united",
+    "name": "United",
+    "description": "Ubuntu orange and unique font",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/united/"
+  },
+  {
+    "slug": "vapor",
+    "name": "Vapor",
+    "description": "A cyberpunk aesthetic",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/vapor/"
+  },
+  {
+    "slug": "yeti",
+    "name": "Yeti",
+    "description": "A friendly foundation",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/yeti/"
+  },
+  {
+    "slug": "zephyr",
+    "name": "Zephyr",
+    "description": "Breezy and beautiful",
+    "source": "Bootswatch 5.3.8",
+    "preview": "https://bootswatch.com/zephyr/"
+  }
+]

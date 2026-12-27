@@ -1,0 +1,27 @@
+{
+  "name": "webspark-bootswatch-themes",
+  "private": true,
+  "description": "Builds the themes bundled in the WebSpark.Bootswatch package.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "@fontsource/cabin-sketch": "6.0.0",
+    "@fontsource/inter": "6.0.1",
+    "@fontsource/lato": "6.0.1",
+    "@fontsource/montserrat": "6.0.1",
+    "@fontsource/neucha": "6.0.0",
+    "@fontsource/news-cycle": "6.0.2",
+    "@fontsource/nunito": "6.0.1",
+    "@fontsource/nunito-sans": "6.0.1",
+    "@fontsource/open-sans": "6.0.1",
+    "@fontsource/roboto": "6.0.1",
+    "@fontsource/source-sans-pro": "6.0.2",
+    "@fontsource/ubuntu": "6.0.0",
+    "bootstrap": "5.3.8",
+    "bootswatch": "5.3.8",
+    "sass": "1.109.0"
+  }
+}

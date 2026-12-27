@@ -11,7 +11,7 @@
   <PropertyGroup>
     <PackageId>WebSpark.Bootswatch</PackageId>
     <Title>WebSpark.Bootswatch - Bootstrap Themes for ASP.NET Core</Title>
-    <Description>Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher, light/dark modes, caching and a Yeti fallback. Targets .NET 10 and supports .NET 11 hosts. Register AddHttpClientUtility() before AddBootswatchThemeSwitcher().</Description>
+    <Description>Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher, light/dark modes and caching. Serve the bundled themes with no external requests, or use the Bootswatch CDN. Targets .NET 10 and supports .NET 11 hosts.</Description>
     <PackageTags>
       bootswatch;bootstrap;bootstrap5;themes;razor;aspnetcore;css;styling;theme-switcher;net10;dark-mode;light-mode</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -41,7 +41,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
-    <EmbeddedResource Include="wwwroot\**\*" />
+    <!-- The bundled themes are static web assets only. Embedding them as well would double the package size. -->
+    <EmbeddedResource Include="wwwroot\**\*" Exclude="wwwroot\themes\**" />
+    <EmbeddedResource Include="Themes\catalog.json" LogicalName="WebSpark.Bootswatch.Themes.catalog.json" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Components\**\*.cshtml">

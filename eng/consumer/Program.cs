@@ -4,7 +4,9 @@ using System.Text.Json;
 using ApiTestSpark;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WebSpark.Bootswatch;
 using WebSpark.Bootswatch.Provider;
+using WebSpark.Bootswatch.Services;
 using WebSpark.HttpClientUtility;
 using WebSpark.HttpClientUtility.Crawler;
 using WebSpark.HttpClientUtility.OpenTelemetry;
@@ -64,6 +66,8 @@ Check(response.StatusCode == HttpStatusCode.OK && response.ResponseResults?.Valu
 Check(scope.ServiceProvider.GetRequiredService<ISiteCrawler>() is not null, "Crawler services resolve alongside the HTTP pipeline");
 var themes = await ActivatorUtilities.CreateInstance<BootswatchStyleProvider>(scope.ServiceProvider).GetSiteStylesAsync();
 Check(themes.Any(theme => theme.name == "Yeti"), "Bootswatch works with the suite HTTP client and retains its offline fallback");
+using var bundled = new ServiceCollection().AddLogging().AddBootswatchBundledThemes().BuildServiceProvider();
+Check(bundled.GetRequiredService<StyleCache>().GetStyle("Darkly").cssCdn?.StartsWith("/_content/WebSpark.Bootswatch/themes/darkly/") == true, "Bundled Bootswatch themes resolve to local files without HTTP services");
 dynamic extracted = new WebSpark.Slurper.SlurperFactory().CreateJsonExtractor().Extract("{\"name\":\"Slurper\"}").First();
 Check(extracted.name.ToString() == "Slurper", "The packed Slurper extracts dynamic JSON");
 await using var processor = new TaskListProcessorEnhanced("package-consumer");

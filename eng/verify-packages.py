@@ -112,6 +112,13 @@ def verify(directory: Path) -> dict:
                     assert "Mark Hazleton" in layout and "Make Bold Solutions" in layout, f"Missing layout credits: {name}"
                     assert "https://nuget.makeboldspark.com/packages/bootswatch/" in layout, name
                     assert "WebSpark.Bootswatch.Demo" not in layout and "v1.20.0" not in layout, name
+                themes = json.loads((ROOT / "src/WebSpark.Bootswatch/Themes/catalog.json").read_text(encoding="utf-8"))
+                source = ROOT / "src/WebSpark.Bootswatch/wwwroot/themes"
+                expected_files = {f"staticwebassets/themes/{path.relative_to(source).as_posix()}": path for path in source.rglob("*") if path.is_file()}
+                assert all(f"staticwebassets/themes/{theme['slug']}/bootstrap.min.css" in expected_files for theme in themes), "A catalog theme has no stylesheet."
+                assert {name for name in names if "/themes/" in name} == set(expected_files), "Bundled theme files are missing, unexpected or packed twice."
+                assert all(archive.read(name) == path.read_bytes() for name, path in expected_files.items()), "Packed themes differ from their source."
+                assert archive.getinfo("lib/net10.0/WebSpark.Bootswatch.dll").file_size < 512 * 1024, "Themes must not be embedded in the assembly."
                 notices = archive.read("NOTICE.txt").decode("utf-8-sig")
                 assert "Mark Hazleton and Make Bold Solutions" in notices and "Thomas Park" in notices and "The Bootstrap Authors" in notices, "Missing original or current attribution."
             if package["id"] == "WebSpark.HttpClientUtility":

@@ -122,6 +122,52 @@ public static class BootswatchExtensions
     }
 
     /// <summary>
+    /// Adds the theme switcher with the themes that ship inside this package. Themes and their fonts are
+    /// served by the site itself, so there are no requests to Bootswatch, a CDN or Google Fonts.
+    /// </summary>
+    /// <param name="services">The service collection</param>
+    /// <param name="configure">Optional settings, including themes to add</param>
+    /// <returns>The service collection</returns>
+    /// <example>
+    /// <code>
+    /// builder.Services.AddBootswatchBundledThemes(options =&gt;
+    ///     options.AddTheme("Acme", "/css/acme.min.css", "Our brand theme"));
+    ///
+    /// var app = builder.Build();
+    /// app.UseStaticFiles();
+    /// </code>
+    /// </example>
+    /// <remarks>
+    /// Use this instead of <see cref="AddBootswatchThemeSwitcher"/>. It does not need
+    /// AddHttpClientUtility() or any configuration.
+    /// </remarks>
+    public static IServiceCollection AddBootswatchBundledThemes(
+        this IServiceCollection services,
+        Action<Model.BundledThemeOptions>? configure = null)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        services.AddOptions<Model.BundledThemeOptions>();
+        if (configure is not null)
+        {
+            services.Configure(configure);
+        }
+
+        services.AddHttpContextAccessor(); // Used by the theme switcher tag helper
+        services.AddSingleton<Model.IStyleProvider, BundledStyleProvider>();
+        services.AddSingleton(provider =>
+        {
+            // The catalog is in memory, so it can load here rather than in the background.
+            var cache = ActivatorUtilities.CreateInstance<StyleCache>(provider);
+            cache.StartInitialization();
+            return cache;
+        });
+        services.AddMvcCore().ConfigureApplicationPartManager(apm =>
+            apm.ApplicationParts.Add(new AssemblyPart(typeof(BootswatchExtensions).Assembly)));
+
+        return services;
+    }
+
+    /// <summary>
     /// Validates that WebSpark.HttpClientUtility services are registered.
     /// </summary>
     /// <param name="services">The service collection to validate</param>

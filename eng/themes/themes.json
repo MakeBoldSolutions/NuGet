@@ -1,0 +1,30 @@
+{
+  "bootswatch": [
+    {"name": "Brite", "description": "Neobrutalist form"},
+    {"name": "Cerulean", "description": "A calm blue sky"},
+    {"name": "Cosmo", "description": "An ode to Metro"},
+    {"name": "Cyborg", "description": "Jet black and electric blue"},
+    {"name": "Darkly", "description": "Flatly in night mode"},
+    {"name": "Flatly", "description": "Flat and modern"},
+    {"name": "Journal", "description": "Crisp like a new sheet of paper"},
+    {"name": "Litera", "description": "The medium is the message"},
+    {"name": "Lumen", "description": "Light and shadow"},
+    {"name": "Lux", "description": "A touch of class"},
+    {"name": "Materia", "description": "Material is the metaphor"},
+    {"name": "Minty", "description": "A fresh feel"},
+    {"name": "Morph", "description": "A neumorphic layer"},
+    {"name": "Pulse", "description": "A trace of purple"},
+    {"name": "Quartz", "description": "A glassmorphic layer"},
+    {"name": "Sandstone", "description": "A touch of warmth"},
+    {"name": "Simplex", "description": "Mini and minimalist"},
+    {"name": "Sketchy", "description": "A hand-drawn look for mockups and mirth"},
+    {"name": "Slate", "description": "Shades of gunmetal gray"},
+    {"name": "Solar", "description": "A spin on Solarized"},
+    {"name": "Spacelab", "description": "Silvery and sleek"},
+    {"name": "Superhero", "description": "The brave and the blue"},
+    {"name": "United", "description": "Ubuntu orange and unique font"},
+    {"name": "Vapor", "description": "A cyberpunk aesthetic"},
+    {"name": "Yeti", "description": "A friendly foundation"},
+    {"name": "Zephyr", "description": "Breezy and beautiful"}
+  ]
+}
