@@ -6,8 +6,9 @@
 - Add your own themes to the switcher with `options.AddTheme(name, url, description)`.
 - `AddBootswatchThemeSwitcher()` still loads themes from the CDN, so existing sites need no changes.
 - The switcher now lists themes in a stable order. Previously the order could change when a site restarted.
+- The switcher now remembers themes whose names contain spaces, such as "Make Bold".
 - The Bootswatch README now includes `app.UseBootswatchAll()` in the CDN setup. Without it, the switcher is empty.
-- Published sites that use the package grow by about 7 MB, whether or not they use the bundled themes.
+- Published sites that use the package grow by about 11 MB, including compressed copies of the themes, whether or not they use the bundled themes.
 - The Bootswatch theme list includes Versa, but Versa is missing from the Bootswatch 5.3.8 npm package. It is not bundled, and its CDN link returned 404 when this release was prepared.
 - The other eight packages have no functional changes.
 

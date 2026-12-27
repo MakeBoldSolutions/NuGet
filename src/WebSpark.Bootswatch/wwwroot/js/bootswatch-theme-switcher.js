@@ -81,7 +81,7 @@ function initThemeSwitcher() {
     function getCookie(name) {
         const value = `; ${document.cookie}`;
         const parts = value.split(`; ${name}=`);
-        if (parts.length === 2) return parts.pop().split(';').shift();
+        if (parts.length === 2) return decodeURIComponent(parts.pop().split(';').shift());
         return null;
     }
 
@@ -146,7 +146,8 @@ function setThemeCookie(themeName, expirationDays) {
     const date = new Date();
     date.setTime(date.getTime() + (expirationDays * 24 * 60 * 60 * 1000));
     const expires = "expires=" + date.toUTCString();
-    document.cookie = "bootswatch-theme=" + themeName + ";" + expires + ";path=/;samesite=strict";
+    // The server ignores cookie values that contain spaces, so names like "Make Bold" need encoding
+    document.cookie = "bootswatch-theme=" + encodeURIComponent(themeName) + ";" + expires + ";path=/;samesite=strict";
 }
 
 /**

@@ -70,6 +70,15 @@ public class BundledThemeTests
     }
 
     [TestMethod]
+    public void ThemeCookie_NameWithASpace_IsReadBack()
+    {
+        var context = new DefaultHttpContext();
+        context.Request.Headers.Cookie = "bootswatch-theme=Make%20Bold"; // As the switcher script writes it
+
+        BootswatchThemeHelper.GetCurrentThemeName(context).Should().Be("Make Bold");
+    }
+
+    [TestMethod]
     public void AddTheme_BundledName_ReplacesTheBundledTheme()
     {
         var cache = CreateCache(options => options.AddTheme("yeti", "/css/yeti.css"));
