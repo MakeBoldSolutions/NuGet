@@ -1,5 +1,4 @@
 using System.Net;
-using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using WebSpark.Bootswatch.Model;
@@ -25,10 +24,10 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal("Cerulean", "Darkly", "Yeti");
-        styles[0].cssCdn.Should().Be("https://cdn.example/Cerulean.min.css");
-        styles[2].cssCdn.Should().Be("https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/yeti/bootstrap.min.css");
-        service.RequestedPath.Should().Be("https://bootswatch.com/api/5.json");
+        CollectionAssert.AreEqual(new[] { "Cerulean", "Darkly", "Yeti" }, styles.Select(s => s.name).ToArray());
+        Assert.AreEqual("https://cdn.example/Cerulean.min.css", styles[0].cssCdn);
+        Assert.AreEqual("https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/yeti/bootstrap.min.css", styles[2].cssCdn);
+        Assert.AreEqual("https://bootswatch.com/api/5.json", service.RequestedPath);
     }
 
     [TestMethod]
@@ -38,8 +37,8 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal("Darkly", "Yeti");
-        styles[1].cssCdn.Should().Be("https://cdn.example/Yeti.min.css");
+        CollectionAssert.AreEqual(new[] { "Darkly", "Yeti" }, styles.Select(s => s.name).ToArray());
+        Assert.AreEqual("https://cdn.example/Yeti.min.css", styles[1].cssCdn);
     }
 
     [TestMethod]
@@ -49,7 +48,7 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal(FallbackThemeNames);
+        CollectionAssert.AreEqual(FallbackThemeNames, styles.Select(s => s.name).ToArray());
     }
 
     [TestMethod]
@@ -59,7 +58,7 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal(FallbackThemeNames);
+        CollectionAssert.AreEqual(FallbackThemeNames, styles.Select(s => s.name).ToArray());
     }
 
     [TestMethod]
@@ -69,7 +68,7 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal(FallbackThemeNames);
+        CollectionAssert.AreEqual(FallbackThemeNames, styles.Select(s => s.name).ToArray());
     }
 
     [TestMethod]
@@ -79,7 +78,7 @@ public class BootswatchStyleProviderTests
 
         var styles = await provider.GetSiteStylesAsync();
 
-        styles.Select(s => s.name).Should().Equal(FallbackThemeNames);
+        CollectionAssert.AreEqual(FallbackThemeNames, styles.Select(s => s.name).ToArray());
     }
 
     [TestMethod]
@@ -89,7 +88,7 @@ public class BootswatchStyleProviderTests
 
         var style = await provider.GetAsync("DARKLY");
 
-        style.name.Should().Be("Darkly");
+        Assert.AreEqual("Darkly", style.name);
     }
 
     [TestMethod]
@@ -101,7 +100,7 @@ public class BootswatchStyleProviderTests
 
         var style = await provider.GetAsync(name);
 
-        style.name.Should().Be("Yeti");
+        Assert.AreEqual("Yeti", style.name);
     }
 
     [TestMethod]
@@ -111,8 +110,8 @@ public class BootswatchStyleProviderTests
 
         var style = await provider.GetAsync("mom");
 
-        style.name.Should().Be("Yeti");
-        style.cssCdn.Should().Be("https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/yeti/bootstrap.min.css");
+        Assert.AreEqual("Yeti", style.name);
+        Assert.AreEqual("https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/yeti/bootstrap.min.css", style.cssCdn);
     }
 
     [TestMethod]
@@ -125,7 +124,7 @@ public class BootswatchStyleProviderTests
 
         var style = await provider.GetAsync(name!);
 
-        style.name.Should().BeNull();
+        Assert.IsNull(style.name);
     }
 
     private static BootswatchStyleProvider CreateProvider(IHttpRequestResultService service) =>

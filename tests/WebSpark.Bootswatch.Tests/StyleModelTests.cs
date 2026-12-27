@@ -1,4 +1,3 @@
-using FluentAssertions;
 using WebSpark.Bootswatch.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -17,7 +16,7 @@ public class StyleModelTests
         var styleModel = new StyleModel();
 
         // Assert
-        styleModel.Should().NotBeNull();
+        Assert.IsNotNull(styleModel);
     }
 
     [TestMethod]
@@ -35,7 +34,7 @@ public class StyleModelTests
         };
 
         // Assert
-        styleModel.name.Should().Be(themeName);
-        styleModel.description.Should().Be(displayName);
+        Assert.AreEqual(themeName, styleModel.name);
+        Assert.AreEqual(displayName, styleModel.description);
     }
 }

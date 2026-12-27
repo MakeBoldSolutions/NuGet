@@ -1,4 +1,3 @@
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Runtime.InteropServices;
@@ -25,11 +24,11 @@ public class FrameworkCompatibilityTests
         TestContext?.WriteLine($"Runtime: {Environment.Version}");
 
         // Assert
-        runtimeVersion.Should().NotBeNullOrEmpty();
+        Assert.IsFalse(string.IsNullOrEmpty(runtimeVersion));
 
         // .NET 8, 9, or 10 will have version 8.0+, 9.0+, or 10.0+
         var version = Environment.Version;
-        version.Major.Should().BeOneOf(8, 9, 10);
+        CollectionAssert.Contains(new[] { 8, 9, 10 }, version.Major);
     }
 
     [TestMethod]
@@ -42,7 +41,7 @@ public class FrameworkCompatibilityTests
         var styleCache = new StyleCache(serviceProvider);
 
         // Assert
-        styleCache.Should().NotBeNull();
+        Assert.IsNotNull(styleCache);
         TestContext?.WriteLine($"StyleCache initialized successfully on {RuntimeInformation.FrameworkDescription}");
     }
 
@@ -54,7 +53,7 @@ public class FrameworkCompatibilityTests
             typeof(FrameworkCompatibilityTests).Assembly);
 
         // Assert
-        embeddedProvider.Should().NotBeNull();
+        Assert.IsNotNull(embeddedProvider);
         TestContext?.WriteLine($"EmbeddedFileProvider works on {RuntimeInformation.FrameworkDescription}");
     }
 

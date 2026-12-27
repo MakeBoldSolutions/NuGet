@@ -1,6 +1,5 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
-using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -24,10 +23,16 @@ public class BundledThemeTests
     {
         var styles = CreateCache().GetAllStyles();
 
-        styles.Should().HaveCount(26);
-        styles.Select(style => style.name).Should().BeInAscendingOrder(StringComparer.OrdinalIgnoreCase)
-            .And.OnlyHaveUniqueItems().And.Contain(["Darkly", "Yeti"]);
-        styles.Should().OnlyContain(style => style.cssCdn!.StartsWith(UrlPrefix) && style.description != null);
+        var names = styles.Select(style => style.name).ToArray();
+        Assert.HasCount(26, styles);
+        CollectionAssert.AreEqual(names.Order(StringComparer.OrdinalIgnoreCase).ToArray(), names);
+        CollectionAssert.AllItemsAreUnique(names);
+        CollectionAssert.IsSubsetOf(new[] { "Darkly", "Yeti" }, names);
+        foreach (var style in styles)
+        {
+            Assert.StartsWith(UrlPrefix, style.cssCdn!);
+            Assert.IsNotNull(style.description, style.name);
+        }
     }
 
     [TestMethod]
@@ -36,15 +41,18 @@ public class BundledThemeTests
         foreach (var style in CreateCache().GetAllStyles())
         {
             var file = Path.Combine(ThemesFolder(), style.cssCdn![UrlPrefix.Length..].Split('?')[0]);
-            File.Exists(file).Should().BeTrue(file);
+            Assert.IsTrue(File.Exists(file), file);
             var css = File.ReadAllText(file);
 
-            css.Should().NotContain("@import").And.NotContain("sourceMappingURL").And.NotContain("fonts.googleapis.com");
+            foreach (var remote in new[] { "@import", "sourceMappingURL", "fonts.googleapis.com" })
+            {
+                Assert.IsFalse(css.Contains(remote, StringComparison.Ordinal), $"{style.name} contains {remote}");
+            }
             foreach (Match match in Regex.Matches(css, @"url\([""']?(?!data:)([^)""']+)"))
             {
                 var target = match.Groups[1].Value;
                 if (target.StartsWith('#')) continue;
-                File.Exists(Path.Combine(Path.GetDirectoryName(file)!, target)).Should().BeTrue($"{style.name} uses {target}");
+                Assert.IsTrue(File.Exists(Path.Combine(Path.GetDirectoryName(file)!, target)), $"{style.name} uses {target}");
             }
         }
     }
@@ -54,8 +62,8 @@ public class BundledThemeTests
     {
         var resources = typeof(StyleCache).Assembly.GetManifestResourceNames();
 
-        resources.Should().Contain("WebSpark.Bootswatch.Themes.catalog.json");
-        resources.Should().NotContain(name => name.EndsWith(".css") || name.EndsWith(".woff2"));
+        CollectionAssert.Contains(resources, "WebSpark.Bootswatch.Themes.catalog.json");
+        Assert.IsFalse(resources.Any(name => name.EndsWith(".css") || name.EndsWith(".woff2")));
     }
 
     [TestMethod]
@@ -63,10 +71,11 @@ public class BundledThemeTests
     {
         var cache = CreateCache(options => options.AddTheme("Make Bold", "/css/make-bold.css", "Brand"));
 
-        cache.GetAllStyles().Should().HaveCount(27);
-        BootswatchThemeHelper.GetThemeUrl(cache, "make bold").Should().Be("/css/make-bold.css");
-        BootswatchThemeHelper.GetThemeSwitcherHtml(cache, new DefaultHttpContext())
-            .Should().Contain("data-theme=\"Make Bold\" data-theme-url=\"/css/make-bold.css\"");
+        Assert.HasCount(27, cache.GetAllStyles());
+        Assert.AreEqual("/css/make-bold.css", BootswatchThemeHelper.GetThemeUrl(cache, "make bold"));
+        Assert.Contains(
+            "data-theme=\"Make Bold\" data-theme-url=\"/css/make-bold.css\"",
+            BootswatchThemeHelper.GetThemeSwitcherHtml(cache, new DefaultHttpContext()));
     }
 
     [TestMethod]
@@ -75,7 +84,7 @@ public class BundledThemeTests
         var context = new DefaultHttpContext();
         context.Request.Headers.Cookie = "bootswatch-theme=Make%20Bold"; // As the switcher script writes it
 
-        BootswatchThemeHelper.GetCurrentThemeName(context).Should().Be("Make Bold");
+        Assert.AreEqual("Make Bold", BootswatchThemeHelper.GetCurrentThemeName(context));
     }
 
     [TestMethod]
@@ -83,8 +92,8 @@ public class BundledThemeTests
     {
         var cache = CreateCache(options => options.AddTheme("yeti", "/css/yeti.css"));
 
-        cache.GetAllStyles().Should().HaveCount(26);
-        cache.GetStyle("Yeti").cssCdn.Should().Be("/css/yeti.css");
+        Assert.HasCount(26, cache.GetAllStyles());
+        Assert.AreEqual("/css/yeti.css", cache.GetStyle("Yeti").cssCdn);
     }
 
     [TestMethod]
@@ -92,20 +101,20 @@ public class BundledThemeTests
     {
         var options = new BundledThemeOptions().AddTheme("Acme", "/a.css");
 
-        options.Invoking(o => o.AddTheme("ACME", "/b.css")).Should().Throw<ArgumentException>();
-        options.Invoking(o => o.AddTheme(" ", "/b.css")).Should().Throw<ArgumentException>();
+        Assert.Throws<ArgumentException>(() => options.AddTheme("ACME", "/b.css"));
+        Assert.Throws<ArgumentException>(() => options.AddTheme(" ", "/b.css"));
     }
 
     [TestMethod]
     public async Task RemovedThemeName_ResolvesToYetiUnlessTheSiteAddsIt()
     {
-        CreateCache().GetStyle("mom").name.Should().Be("Yeti");
+        Assert.AreEqual("Yeti", CreateCache().GetStyle("mom").name);
 
         using var provider = CreateServices(options => options.AddTheme("mom", "/css/mom.css"));
-        provider.GetRequiredService<StyleCache>().GetStyle("mom").cssCdn.Should().Be("/css/mom.css");
-        (await provider.GetRequiredService<IStyleProvider>().GetAsync("MOM")).cssCdn.Should().Be("/css/mom.css");
-        (await provider.GetRequiredService<IStyleProvider>().GetAsync("texecon")).name.Should().Be("Yeti");
-        (await provider.GetRequiredService<IStyleProvider>().GetAsync("not-a-theme")).name.Should().BeNull();
+        Assert.AreEqual("/css/mom.css", provider.GetRequiredService<StyleCache>().GetStyle("mom").cssCdn);
+        Assert.AreEqual("/css/mom.css", (await provider.GetRequiredService<IStyleProvider>().GetAsync("MOM")).cssCdn);
+        Assert.AreEqual("Yeti", (await provider.GetRequiredService<IStyleProvider>().GetAsync("texecon")).name);
+        Assert.IsNull((await provider.GetRequiredService<IStyleProvider>().GetAsync("not-a-theme")).name);
     }
 
     [TestMethod]
@@ -113,7 +122,7 @@ public class BundledThemeTests
     {
         var cache = CreateCache(options => options.ThemesPath = "/app/_content/WebSpark.Bootswatch/themes/");
 
-        cache.GetStyle("Yeti").cssCdn.Should().StartWith("/app/_content/WebSpark.Bootswatch/themes/yeti/bootstrap.min.css?v=");
+        Assert.StartsWith("/app/_content/WebSpark.Bootswatch/themes/yeti/bootstrap.min.css?v=", cache.GetStyle("Yeti").cssCdn!);
     }
 
     private static StyleCache CreateCache(Action<BundledThemeOptions>? configure = null) =>

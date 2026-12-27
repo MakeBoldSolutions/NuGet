@@ -10,7 +10,8 @@
 - The Bootswatch README now includes `app.UseBootswatchAll()` in the CDN setup. Without it, the switcher is empty.
 - Published sites that use the package grow by about 11 MB, including compressed copies of the themes, whether or not they use the bundled themes.
 - The Bootswatch theme list includes Versa, but Versa is missing from the Bootswatch 5.3.8 npm package. It is not bundled, and its CDN link returned 404 when this release was prepared.
-- The other eight packages have no functional changes.
+- `WebSpark.HttpClientUtility.Crawler` now uses HtmlAgilityPack 1.13.2. `WebSpark.HttpClientUtility.OpenTelemetry` and `WebSpark.TaskListProcessor` now use OpenTelemetry 1.22.0.
+- The other eight packages have no code changes.
 
 ## 5.2.0 — PrismSpark joins the suite
 

@@ -1,4 +1,3 @@
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using WebSpark.Bootswatch.Model;
 using WebSpark.Bootswatch.Services;
@@ -22,7 +21,7 @@ public class StyleCacheTests
         var styleCache = new StyleCache(serviceProvider);
 
         // Assert
-        styleCache.Should().NotBeNull();
+        Assert.IsNotNull(styleCache);
     }
 
     [TestMethod]
@@ -36,8 +35,8 @@ public class StyleCacheTests
         var styles = styleCache.GetAllStyles();
 
         // Assert
-        styles.Should().NotBeNull();
-        styles.Should().BeOfType<List<Model.StyleModel>>();
+        Assert.IsNotNull(styles);
+        Assert.IsInstanceOfType<List<Model.StyleModel>>(styles);
     }
 
     [TestMethod]
@@ -51,7 +50,7 @@ public class StyleCacheTests
         var style = styleCache.GetStyle("nonexistent-theme");
 
         // Assert
-        style.Should().NotBeNull();
+        Assert.IsNotNull(style);
     }
 
     [TestMethod]
@@ -67,7 +66,7 @@ public class StyleCacheTests
 
         var style = styleCache.GetStyle(name);
 
-        style.name.Should().Be("Yeti");
+        Assert.AreEqual("Yeti", style.name);
     }
 
     private sealed class FixedStyleProvider(params string[] names) : IStyleProvider
