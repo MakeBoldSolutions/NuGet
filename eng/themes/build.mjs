@@ -1,5 +1,5 @@
 // Builds the themes bundled in WebSpark.Bootswatch: every Bootswatch theme in themes.json, plus
-// every custom theme in custom/. See README.md.
+// every custom theme in custom/. Each theme also gets a stylesheet for the spk- classes. See README.md.
 //
 //   node build.mjs                   write src/WebSpark.Bootswatch/wwwroot/themes and Themes/catalog.json
 //   node build.mjs --check           fail if the committed files differ from a fresh build
@@ -11,6 +11,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import * as sass from 'sass';
+import { compare, generate } from './spk/generate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const modules = join(here, 'node_modules');
@@ -23,6 +24,7 @@ const { values: args } = parseArgs({
 // Google serves more alphabets than these. Other scripts use the visitor's own fonts.
 const SUBSETS = ['latin', 'latin-ext'];
 const RESERVED = ['fonts', 'licenses'];
+const CONTRACT = 'spk-contract.json';
 const text = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
 function write(path, content) {
@@ -99,11 +101,24 @@ function build(themes, catalogPath, customRoot) {
   const { bootswatch } = JSON.parse(text(join(here, 'themes.json')));
   const version = require('bootswatch/package.json').version;
   const catalog = [];
+  const contract = text(join(here, 'spk/contract.json'));
+  const structure = text(join(here, 'spk/structure.css'));
+  write(join(themes, CONTRACT), contract);
+  const spk = (slug, name, css) => {
+    const fixes = join(here, 'spk/fixes', `${slug}.css`);
+    const result = sass.compileString(generate(css, existsSync(fixes) ? `${structure}\n${text(fixes)}` : structure), { syntax: 'css', style: 'compressed' }).css.trimEnd() + '\n';
+    const { missing, unknown } = compare(result, JSON.parse(contract));
+    if (missing.length) throw new Error(`The spk- stylesheet for ${name} does not define: ${missing.join(', ')}`);
+    if (unknown.length) throw new Error(`The spk- stylesheet for ${name} uses unknown classes: ${unknown.join(', ')}`);
+    return result;
+  };
   const add = (slug, entry, css) => {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || RESERVED.includes(slug)) throw new Error(`Invalid theme folder name: ${slug}`);
     if (!entry.name || !entry.description) throw new Error(`${slug} needs a name and a description.`);
     if (catalog.some(item => item.slug === slug || item.name.toLowerCase() === entry.name.toLowerCase())) throw new Error(`Duplicate theme: ${entry.name}`);
-    write(join(themes, slug, 'bootstrap.min.css'), selfContain(css, entry.name, themes));
+    const bootstrap = selfContain(css, entry.name, themes);
+    write(join(themes, slug, 'bootstrap.min.css'), bootstrap);
+    write(join(themes, slug, 'spk.min.css'), spk(slug, entry.name, bootstrap));
     catalog.push({ slug, ...entry });
   };
 

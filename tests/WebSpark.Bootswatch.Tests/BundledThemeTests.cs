@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,10 +25,10 @@ public class BundledThemeTests
         var styles = CreateCache().GetAllStyles();
 
         var names = styles.Select(style => style.name).ToArray();
-        Assert.HasCount(26, styles);
+        Assert.HasCount(27, styles);
         CollectionAssert.AreEqual(names.Order(StringComparer.OrdinalIgnoreCase).ToArray(), names);
         CollectionAssert.AllItemsAreUnique(names);
-        CollectionAssert.IsSubsetOf(new[] { "Darkly", "Yeti" }, names);
+        CollectionAssert.IsSubsetOf(new[] { "Darkly", "Make Bold", "Yeti" }, names);
         foreach (var style in styles)
         {
             Assert.StartsWith(UrlPrefix, style.cssCdn!);
@@ -38,22 +39,43 @@ public class BundledThemeTests
     [TestMethod]
     public void BundledThemes_EveryStylesheetAndFontExistsAndNothingIsRemote()
     {
-        foreach (var style in CreateCache().GetAllStyles())
+        foreach (var (name, url) in CreateCache().GetAllStyles().SelectMany(style => new[] { (style.name, style.cssCdn!), (style.name, style.spkCss!) }))
         {
-            var file = Path.Combine(ThemesFolder(), style.cssCdn![UrlPrefix.Length..].Split('?')[0]);
+            var file = Path.Combine(ThemesFolder(), url[UrlPrefix.Length..].Split('?')[0]);
             Assert.IsTrue(File.Exists(file), file);
             var css = File.ReadAllText(file);
 
             foreach (var remote in new[] { "@import", "sourceMappingURL", "fonts.googleapis.com" })
             {
-                Assert.IsFalse(css.Contains(remote, StringComparison.Ordinal), $"{style.name} contains {remote}");
+                Assert.IsFalse(css.Contains(remote, StringComparison.Ordinal), $"{name} contains {remote}");
             }
             foreach (Match match in Regex.Matches(css, @"url\([""']?(?!data:)([^)""']+)"))
             {
                 var target = match.Groups[1].Value;
                 if (target.StartsWith('#')) continue;
-                Assert.IsTrue(File.Exists(Path.Combine(Path.GetDirectoryName(file)!, target)), $"{style.name} uses {target}");
+                Assert.IsTrue(File.Exists(Path.Combine(Path.GetDirectoryName(file)!, target)), $"{name} uses {target}");
             }
+        }
+    }
+
+    [TestMethod]
+    public void SpkStylesheets_DefineEveryContractTokenAndOnlyContractClasses()
+    {
+        using var contract = JsonDocument.Parse(File.ReadAllText(Path.Combine(ThemesFolder(), "spk-contract.json")));
+        var tokens = contract.RootElement.GetProperty("tokens").EnumerateArray().Select(token => $"--spk-{token.GetString()}:").ToArray();
+        var classes = contract.RootElement.GetProperty("classes").EnumerateObject()
+            .SelectMany(group => group.Value.EnumerateArray()).Select(item => item.GetString()!).Order(StringComparer.Ordinal).ToArray();
+
+        foreach (var style in CreateCache().GetAllStyles())
+        {
+            var css = File.ReadAllText(Path.Combine(ThemesFolder(), style.spkCss![UrlPrefix.Length..].Split('?')[0]));
+            foreach (var token in tokens) Assert.Contains(token, css, style.name);
+
+            // Quoted and url() text can hold dots that are not class names.
+            var selectors = Regex.Replace(css, @"url\([^)]*\)|""[^""]*""|/\*.*?\*/", "", RegexOptions.Singleline);
+            var used = Regex.Matches(selectors, @"\.([a-zA-Z][\w-]*)").Select(match => match.Groups[1].Value)
+                .Distinct().Order(StringComparer.Ordinal).ToArray();
+            CollectionAssert.AreEqual(classes, used, style.name);
         }
     }
 
@@ -69,12 +91,13 @@ public class BundledThemeTests
     [TestMethod]
     public void AddTheme_NewName_AppearsInSwitcherAndResolves()
     {
-        var cache = CreateCache(options => options.AddTheme("Make Bold", "/css/make-bold.css", "Brand"));
+        var cache = CreateCache(options => options.AddTheme("Acme Brand", "/css/acme.css", "Brand"));
 
-        Assert.HasCount(27, cache.GetAllStyles());
-        Assert.AreEqual("/css/make-bold.css", BootswatchThemeHelper.GetThemeUrl(cache, "make bold"));
+        Assert.HasCount(28, cache.GetAllStyles());
+        Assert.AreEqual("/css/acme.css", BootswatchThemeHelper.GetThemeUrl(cache, "acme brand"));
+        Assert.IsNull(cache.GetStyle("Acme Brand").spkCss);
         Assert.Contains(
-            "data-theme=\"Make Bold\" data-theme-url=\"/css/make-bold.css\"",
+            "data-theme=\"Acme Brand\" data-theme-url=\"/css/acme.css\"",
             BootswatchThemeHelper.GetThemeSwitcherHtml(cache, new DefaultHttpContext()));
     }
 
@@ -92,7 +115,7 @@ public class BundledThemeTests
     {
         var cache = CreateCache(options => options.AddTheme("yeti", "/css/yeti.css"));
 
-        Assert.HasCount(26, cache.GetAllStyles());
+        Assert.HasCount(27, cache.GetAllStyles());
         Assert.AreEqual("/css/yeti.css", cache.GetStyle("Yeti").cssCdn);
     }
 

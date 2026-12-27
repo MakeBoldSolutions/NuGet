@@ -36,10 +36,24 @@ node eng/themes/build.mjs --custom <folder of themes> --out <output folder>
 
 Then build, update the theme counts in `BundledThemeTests.cs`, `eng/DocsApi/Examples.cs` and the package README, and add a release note.
 
+## Stylesheets for spk- classes
+
+Each theme also gets a `spk.min.css`. The files are in `spk/`:
+
+| File | Purpose |
+| --- | --- |
+| `contract.json` | Every class and `--spk-` variable. The build copies it into the package and stops if a stylesheet does not match it. |
+| `generate.mjs` | Copies a theme's Bootstrap rules to the matching `spk-` classes |
+| `structure.css` | Layout, and classes with no Bootstrap match. Use the theme's variables here, not fixed colors. |
+| `fixes/<slug>.css` | Optional corrections for one theme, such as contrast |
+
+Other repositories style the same classes, so treat a removed or renamed class as a breaking change.
+
 ## Update Bootswatch
 
 1. Change the `bootswatch` and `bootstrap` versions in `package.json` together, then run `npm install --prefix eng/themes`.
 2. Add new themes to `themes.json`. Use only themes that are in the npm package.
 3. Build, then update the version in the package README and guide.
+4. Check contrast again for the themes that the package README says have passed.
 
 Sass stays on 1.x: Bootstrap 5.3 does not compile with Sass 2.

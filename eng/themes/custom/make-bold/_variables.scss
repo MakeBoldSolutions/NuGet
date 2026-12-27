@@ -1,0 +1,66 @@
+// Make Bold: the Make Bold Solutions brand as Bootstrap variables. Light is cream, dark is ink.
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+$rust-600: #841e05;
+$rust-700: #6c1804;
+$ember-200: #f2b277;
+$ink-900: #1e1e1e;
+$ink-800: #2c2c2b;
+$ink-700: #3d3d3b;
+$ink-200: #ddd9d0;
+$cream: #f8f6f2;
+$cream-deep: #efece4;
+
+$primary: #982407;
+$secondary: #56544f;
+$success: #2f6f4c;
+$info: #2f5a8f;
+$warning: #e88f3d;
+$danger: #a8321a;
+$light: $cream-deep;
+$dark: $ink-900;
+
+$body-bg: $cream;
+$body-color: $ink-800;
+$body-emphasis-color: $ink-900;
+$body-secondary-color: #625e57;
+$body-secondary-bg: $cream-deep;
+$body-tertiary-bg: #f4f2ec;
+$border-color: $ink-200;
+$headings-color: var(--bs-emphasis-color);
+$link-color: $primary;
+$link-hover-color: $rust-600;
+
+$body-bg-dark: $ink-900;
+$body-color-dark: $ink-200;
+$body-emphasis-color-dark: $cream;
+$body-secondary-color-dark: #b5b1a7;
+$body-secondary-bg-dark: $ink-700;
+$body-tertiary-bg-dark: #262625;
+$border-color-dark: #56544f;
+$link-color-dark: $ember-200;
+$link-hover-color-dark: $cream;
+
+$font-family-sans-serif: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Be Vietnam Pro", "Inter Tight", system-ui, sans-serif;
+$headings-font-weight: 800;
+$headings-line-height: 1.15;
+$line-height-base: 1.55;
+$lead-font-weight: 400;
+
+$border-radius: 6px;
+$border-radius-sm: 4px;
+$border-radius-lg: 10px;
+$border-radius-xl: 16px;
+
+// Cards, dialogs and fields sit on their own surface: white on cream, or lighter ink on ink.
+$card-bg: var(--mb-panel);
+$modal-content-bg: var(--mb-panel);
+$input-bg: var(--mb-panel);
+$card-border-radius: 10px;
+$btn-font-weight: 600;
+$btn-padding-x: 1.1rem;
+$form-label-font-weight: 600;
+$input-border-color: var(--mb-field-border);
+$table-bg: transparent;
+$badge-font-weight: 600;

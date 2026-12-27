@@ -1,0 +1,2 @@
+/* Sketchy's grey links have a contrast of only 4.2 on its dark background. */
+[data-bs-theme="dark"] { --bs-link-color: #a6a6a6; --bs-link-color-rgb: 166, 166, 166; --bs-link-hover-color: #c4c4c4; --bs-link-hover-color-rgb: 196, 196, 196; }

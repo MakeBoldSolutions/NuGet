@@ -124,7 +124,7 @@ static class DocumentationExamples
         using var provider = services.BuildServiceProvider();
         var themes = provider.GetRequiredService<StyleCache>().GetAllStyles();
         #endregion
-        Require(themes.Count == 27 && themes.Exists(theme => theme.name == "Acme"), "Bundled and added themes");
+        Require(themes.Count == 28 && themes.Exists(theme => theme.name == "Acme"), "Bundled and added themes");
     }
 
     static async Task TasksAsync()

@@ -21,6 +21,8 @@ The package includes 26 Bootswatch 5.3.8 themes. This compiled example registers
 
 `AddTheme` accepts any complete Bootstrap stylesheet. A theme with the same name as a bundled theme replaces it. If the site runs under a sub-path, set `options.ThemesPath` to include it.
 
+Each bundled theme also has a stylesheet for `spk-` class names, which do not depend on Bootstrap. Its URL is `StyleModel.spkCss`. See the [package README](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.Bootswatch/README.md#one-set-of-html-for-every-theme).
+
 The bundled fonts cover Latin and extended Latin characters. Other scripts use the visitor's own fonts.
 
 ## Layout setup

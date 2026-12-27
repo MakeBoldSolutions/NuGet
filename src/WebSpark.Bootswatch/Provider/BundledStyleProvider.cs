@@ -63,7 +63,8 @@ public class BundledStyleProvider : IStyleProvider
 
     private static StyleModel Create(CatalogEntry theme, string path)
     {
-        var url = $"{path}/{theme.Slug}/bootstrap.min.css?v={Version}";
+        var folder = $"{path}/{theme.Slug}";
+        var url = $"{folder}/bootstrap.min.css?v={Version}";
         return new StyleModel
         {
             name = theme.Name,
@@ -72,6 +73,7 @@ public class BundledStyleProvider : IStyleProvider
             css = url,
             cssMin = url,
             cssCdn = url,
+            spkCss = $"{folder}/spk.min.css?v={Version}",
         };
     }
 

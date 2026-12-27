@@ -1,0 +1,31 @@
+:root,
+[data-bs-theme="light"] {
+  --mb-panel: #fff;
+  --mb-field-border: #8d897f;
+}
+
+[data-bs-theme="dark"] {
+  --mb-panel: #{$ink-800};
+  --mb-field-border: #87837a;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -.02em;
+}
+
+h3, h4, h5, h6,
+.h3, .h4, .h5, .h6 {
+  font-weight: 700;
+}
+
+.card {
+  box-shadow: 0 1px 3px rgba($ink-900, .08), 0 1px 2px rgba($ink-900, .05);
+}
+
+// Rust is too dark to read on ink, so brand-colored text turns to ember.
+[data-bs-theme="dark"] {
+  .text-primary { color: $ember-200 !important; }
+  .border-primary { border-color: $ember-200 !important; }
+  .btn-outline-primary { --bs-btn-color: #{$ember-200}; --bs-btn-border-color: #{$ember-200}; }
+}

@@ -50,6 +50,13 @@ public class StyleModel
     public string? cssCdn { get; set; }
 
     /// <summary>
+    /// Gets or sets the URL of the theme's stylesheet for <c>spk-</c> classes. It is a complete stylesheet, so
+    /// use it instead of the Bootstrap one. Only bundled themes have it.
+    /// </summary>
+    /// <value>The stylesheet URL, or null.</value>
+    public string? spkCss { get; set; }
+
+    /// <summary>
     /// Gets or sets the less.
     /// </summary>
     /// <value>The less.</value>

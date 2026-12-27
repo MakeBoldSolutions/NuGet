@@ -180,5 +180,12 @@
     "description": "Breezy and beautiful",
     "source": "Bootswatch 5.3.8",
     "preview": "https://bootswatch.com/zephyr/"
+  },
+  {
+    "slug": "make-bold",
+    "name": "Make Bold",
+    "description": "Rust and cream, with confident headings",
+    "source": "Make Bold Solutions",
+    "preview": "https://makeboldsolutions.com"
   }
 ]

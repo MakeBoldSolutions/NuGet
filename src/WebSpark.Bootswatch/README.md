@@ -13,10 +13,10 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.3.0**. Install only the packages your application needs.
+Release: **5.4.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
-Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher and light/dark modes. Your site can serve the 26 bundled themes itself, or load them from the Bootswatch CDN.
+Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher and light/dark modes. Your site can serve the 27 bundled themes itself, or load them from the Bootswatch CDN.
 
 ## Framework support
 
@@ -25,15 +25,15 @@ The library targets **.NET 10** and can also be used by **.NET 11** hosts. Both 
 ## Install
 
 ```bash
-dotnet add package WebSpark.Bootswatch --version 5.3.0
-dotnet add package WebSpark.HttpClientUtility --version 5.3.0
+dotnet add package WebSpark.Bootswatch --version 5.4.0
+dotnet add package WebSpark.HttpClientUtility --version 5.4.0
 ```
 
 WebSpark.HttpClientUtility is a package dependency. You only need to register it when you load themes from the CDN.
 
 ## Register the bundled themes
 
-New in 5.3.0. The themes, and the fonts they use, are served by your own site. Nothing is requested from Bootswatch, a CDN or Google Fonts.
+The themes, including Make Bold by Make Bold Solutions, and the fonts they use, are served by your own site. Nothing is requested from Bootswatch, a CDN or Google Fonts.
 
 ```csharp
 using WebSpark.Bootswatch;
@@ -60,6 +60,28 @@ builder.Services.AddBootswatchBundledThemes(options =>
 ```
 
 A theme with the same name as a bundled theme replaces it. If your site runs under a sub-path, set `options.ThemesPath` to include it, for example `/my-app/_content/WebSpark.Bootswatch/themes`.
+
+## One set of HTML for every theme
+
+New in 5.4.0. Each bundled theme also has a stylesheet for `spk-` class names, such as `spk-btn`, `spk-table` and `spk-card`. The names do not depend on Bootstrap, so the same HTML can also be styled by a theme built with another framework.
+
+```csharp
+var theme = styleCache.GetStyle("Make Bold");
+// theme.spkCss: /_content/WebSpark.Bootswatch/themes/make-bold/spk.min.css?v=5.4.0
+```
+
+```html
+<link rel="stylesheet" href="/_content/WebSpark.Bootswatch/themes/make-bold/spk.min.css" />
+<button type="button" class="spk-btn spk-btn--primary">Save</button>
+```
+
+- Link it **instead of** `bootstrap.min.css`. It has no Bootstrap classes, and it is about 40 KB instead of 230 KB.
+- It is made from the theme's own rules, so Sketchy still looks hand-drawn. Light and dark use `data-bs-theme`, as in Bootstrap.
+- State comes from HTML attributes: `aria-current`, `aria-invalid`, `disabled` and `open`.
+- The full list of classes and `--spk-` variables is in `/_content/WebSpark.Bootswatch/themes/spk-contract.json`.
+- `spkCss` is null for themes from the CDN and themes you add yourself.
+
+**Contrast:** Brite, Make Bold, Simplex, Sketchy and Zephyr passed automated WCAG 2.2 AA checks on a sample app, in light and dark. The other themes keep Bootswatch's own colors, and each has some text or buttons with too little contrast. Check them before you use them for text that matters.
 
 ## Or load themes from the CDN
 
@@ -104,7 +126,7 @@ The [sample layout](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/Web
 
 ## Themes and compatibility
 
-The bundled themes are from [Bootswatch](https://bootswatch.com/) 5.3.8. When themes load from the CDN, Yeti is the fallback if the theme list is unavailable. Legacy site-specific theme names `mom` and `texecon` resolve to Yeti. Bootstrap and Bootswatch retain their respective authorship and MIT notices in the packaged `NOTICE.txt`, which also lists the bundled fonts and their licenses.
+The bundled themes are from [Bootswatch](https://bootswatch.com/) 5.3.8, plus Make Bold. When themes load from the CDN, Yeti is the fallback if the theme list is unavailable. Legacy site-specific theme names `mom` and `texecon` resolve to Yeti. Bootstrap and Bootswatch retain their respective authorship and MIT notices in the packaged `NOTICE.txt`, which also lists the bundled fonts and their licenses.
 
 Public APIs are retained in the coordinated 5.0 suite. Review the [suite migration notes](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/MIGRATION-5.0.md) for HTTP-client behavior changes. The [historical changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.Bootswatch-CHANGELOG.md) records earlier releases.
 

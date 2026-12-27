@@ -17,8 +17,8 @@ This package includes software and themes developed by multiple authors:
    Copyright (c) 2025 Mark Hazleton
 
 4. Fonts used by the bundled themes
-   SIL Open Font License 1.1: Cabin Sketch, Inter, Lato, Montserrat, Neucha, News Cycle, Nunito,
-   Nunito Sans, Open Sans, Roboto and Source Sans Pro
+   SIL Open Font License 1.1: Be Vietnam Pro, Cabin Sketch, Inter, Inter Tight, Lato, Montserrat,
+   Neucha, News Cycle, Nunito, Nunito Sans, Open Sans, Roboto and Source Sans Pro
    Ubuntu Font Licence 1.0: Ubuntu
    Font files are from Fontsource (https://fontsource.org/). Each font folder contains its license.
 

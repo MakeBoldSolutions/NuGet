@@ -1,5 +1,14 @@
 # Make Bold Solutions package releases
 
+## 5.4.0 — Make Bold theme and framework-neutral class names
+
+- `WebSpark.Bootswatch` adds the Make Bold theme, with its Be Vietnam Pro and Inter Tight fonts. There are now 27 bundled themes.
+- Every bundled theme also has a stylesheet for `spk-` class names, so one set of HTML can work with Bootstrap themes and with themes built another way. Its URL is the new `StyleModel.spkCss`.
+- The list of `spk-` classes and variables is in the package as `themes/spk-contract.json`.
+- Brite, Make Bold, Simplex, Sketchy and Zephyr passed automated contrast checks with the new stylesheets, in light and dark. The README explains the limits of the others.
+- If your site already adds its own theme named "Make Bold", yours is used instead of the new one.
+- Existing Bootstrap stylesheets and APIs are unchanged. The other eight packages have no code changes.
+
 ## 5.3.0 — Bootswatch themes in the package
 
 - `WebSpark.Bootswatch` now includes 26 Bootswatch 5.3.8 themes and the fonts they use. Register them with the new `AddBootswatchBundledThemes()`. Your site serves every file, with no requests to Bootswatch, a CDN or Google Fonts, and `AddHttpClientUtility()` is not needed.
