@@ -39,11 +39,14 @@ if (typeof document !== "undefined") {
   menu.addEventListener("click", () => {
     const open = sidebar.classList.toggle("is-open");
     menu.setAttribute("aria-expanded", String(open));
+    // On phones the menu opens below the header, which sits lower while the family bar is in view.
+    sidebar.style.top = open ? document.querySelector(".site-header").getBoundingClientRect().bottom + "px" : "";
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       sidebar.classList.remove("is-open");
       menu.setAttribute("aria-expanded", "false");
+      sidebar.style.top = "";
     }
   });
   for (const pre of document.querySelectorAll("pre")) {
