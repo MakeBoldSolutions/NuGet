@@ -73,6 +73,25 @@ function findValue(root, wanted, property) {
 }
 
 /**
+ * Repeats every dark rule for pages that do not set data-bs-theme, so those follow the system setting without a
+ * script. Each copy sits right after its original with the same specificity, so the order of the rules still decides.
+ */
+function followSystem(css) {
+  const root = postcss.parse(css);
+  const dark = /^\[data-bs-theme="?dark"?\]/;
+  const rules = [];
+  root.walkRules(rule => { if (rule.selectors.some(selector => dark.test(selector))) rules.push(rule); });
+  for (const rule of rules) {
+    const selectors = rule.selectors.filter(selector => dark.test(selector))
+      .map(selector => selector.replace(dark, ':where(:root):not([data-bs-theme])'));
+    const block = postcss.atRule({ name: 'media', params: '(prefers-color-scheme: dark)', nodes: [] });
+    block.append(rule.clone({ selector: selectors.join(',') }));
+    rule.after(block);
+  }
+  return root.toString();
+}
+
+/**
  * @param {string} css a complete Bootstrap theme
  * @param {string} structure the shared layout rules, then any fixes for this theme
  */
@@ -117,7 +136,7 @@ export function generate(css, structure) {
     --spk-color-success:color-mix(in srgb,var(--bs-success) 45%,var(--bs-body-color));--spk-color-focus:var(--bs-link-color);
     --spk-font-body:var(--bs-body-font-family);--spk-font-heading:${headingFont};
     --spk-space:1rem;--spk-radius:var(--bs-border-radius);--spk-shadow:var(--bs-box-shadow)}`;
-  return `${output.toString()}\n${tokens}\n${structure}`;
+  return followSystem(`${output.toString()}\n${tokens}\n${structure}`);
 }
 
 /** Returns the contract entries a stylesheet lacks, and the classes it uses that are not in the contract. */

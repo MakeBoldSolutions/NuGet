@@ -54,3 +54,5 @@
 .spk-theme-picker .spk-label { margin: 0; }
 /* The repeated pseudo-class outranks Bootstrap's own rules, which remove the outline. */
 :is(a, button, input, select, textarea):focus-visible:focus-visible:focus-visible { outline: 3px solid var(--spk-color-focus); outline-offset: 2px; }
+/* Some themes set their own transitions after Bootstrap has turned them off. */
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; } }

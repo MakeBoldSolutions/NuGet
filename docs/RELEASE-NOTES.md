@@ -1,5 +1,12 @@
 # Make Bold Solutions package releases
 
+## 5.4.1 — Dark mode without JavaScript
+
+- In `WebSpark.Bootswatch`, the `spk-` stylesheets now follow the visitor's system setting when a page does not set `data-bs-theme`. Dark mode no longer needs JavaScript.
+- **Check your pages:** if you link an `spk-` stylesheet and do not set `data-bs-theme`, visitors whose system is dark now see dark colors. To keep light colors, set `data-bs-theme="light"` on `<html>`.
+- The `spk-` stylesheets no longer animate anything for visitors who ask for reduced motion. Previously some themes, such as Brite, still animated buttons.
+- Bootstrap stylesheets and APIs are unchanged. The other eight packages have no code changes.
+
 ## 5.4.0 — Make Bold theme and framework-neutral class names
 
 - `WebSpark.Bootswatch` adds the Make Bold theme, with its Be Vietnam Pro and Inter Tight fonts. There are now 27 bundled themes.

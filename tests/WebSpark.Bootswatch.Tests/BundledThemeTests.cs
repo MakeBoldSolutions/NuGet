@@ -80,6 +80,24 @@ public class BundledThemeTests
     }
 
     [TestMethod]
+    public void SpkStylesheets_FollowTheSystemWhenThePageSetsNoMode()
+    {
+        const string system = ":where(:root):not([data-bs-theme])";
+        foreach (var style in CreateCache().GetAllStyles())
+        {
+            var css = File.ReadAllText(Path.Combine(ThemesFolder(), style.spkCss![UrlPrefix.Length..].Split('?')[0]));
+
+            // Every rule that starts with the dark attribute has a copy for the system setting.
+            var dark = Regex.Matches(css, @"(?<=[{},])\[data-bs-theme=""?dark""?\]([^,{]*)").Select(match => match.Groups[1].Value).ToArray();
+            var copies = Regex.Matches(css, $@"(?<=[{{,]){Regex.Escape(system)}([^,{{]*)").Select(match => match.Groups[1].Value).ToArray();
+            Assert.IsNotEmpty(dark, style.name);
+            CollectionAssert.AreEqual(dark, copies, style.name);
+            Assert.Contains("@media(prefers-color-scheme: dark)", css, style.name);
+            Assert.Contains("@media(prefers-reduced-motion: reduce){*,::before,::after,::backdrop", css, style.name);
+        }
+    }
+
+    [TestMethod]
     public void BundledThemes_AreNotEmbeddedInTheAssembly()
     {
         var resources = typeof(StyleCache).Assembly.GetManifestResourceNames();
