@@ -1,5 +1,12 @@
 # Make Bold Solutions package releases
 
+## 5.5.0 — Tailwind CSS themes
+
+- Add `WebSpark.TailwindThemes` as the tenth package. It has three Tailwind CSS themes: Blueprint, Gazette and Make Bold Cards. Your site serves each one as a single stylesheet, with no Node.js build.
+- The themes style the same `spk-` class names as `WebSpark.Bootswatch`, so one set of HTML works with both. Both packages are built from one list of classes, and neither depends on the other.
+- `TailwindThemeCatalog` lists the themes and finds one by name.
+- The other nine packages have no code changes.
+
 ## 5.4.1 — Dark mode without JavaScript
 
 - In `WebSpark.Bootswatch`, the `spk-` stylesheets now follow the visitor's system setting when a page does not set `data-bs-theme`. Dark mode no longer needs JavaScript.

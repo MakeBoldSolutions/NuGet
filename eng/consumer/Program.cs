@@ -33,9 +33,10 @@ var assemblies = new[] {
     typeof(BootswatchStyleProvider).Assembly,
     typeof(WebSpark.Slurper.SlurperFactory).Assembly,
     typeof(TaskListProcessorEnhanced).Assembly,
-    typeof(WebSpark.PrismSpark.Prism).Assembly
+    typeof(WebSpark.PrismSpark.Prism).Assembly,
+    typeof(WebSpark.TailwindThemes.TailwindThemeCatalog).Assembly
 };
-Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 9, "Nine separate package assemblies load");
+Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 10, "Ten separate package assemblies load");
 Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
 Check(assemblies.All(a => a.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.EndsWith("+" + expectedCommit) == true), "Packed assemblies match the source commit in the release manifest");
 
@@ -68,6 +69,7 @@ var themes = await ActivatorUtilities.CreateInstance<BootswatchStyleProvider>(sc
 Check(themes.Any(theme => theme.name == "Yeti"), "Bootswatch works with the suite HTTP client and retains its offline fallback");
 using var bundled = new ServiceCollection().AddLogging().AddBootswatchBundledThemes().BuildServiceProvider();
 Check(bundled.GetRequiredService<StyleCache>().GetStyle("Darkly").cssCdn?.StartsWith("/_content/WebSpark.Bootswatch/themes/darkly/") == true, "Bundled Bootswatch themes resolve to local files without HTTP services");
+Check(WebSpark.TailwindThemes.TailwindThemeCatalog.Find("gazette")?.Url.StartsWith("/_content/WebSpark.TailwindThemes/themes/gazette/") == true, "Tailwind themes resolve to local files");
 dynamic extracted = new WebSpark.Slurper.SlurperFactory().CreateJsonExtractor().Extract("{\"name\":\"Slurper\"}").First();
 Check(extracted.name.ToString() == "Slurper", "The packed Slurper extracts dynamic JSON");
 await using var processor = new TaskListProcessorEnhanced("package-consumer");

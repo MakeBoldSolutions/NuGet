@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "blueprint",
+    "name": "Blueprint",
+    "description": "A dense drafting-sheet layout with a sidebar"
+  },
+  {
+    "slug": "gazette",
+    "name": "Gazette",
+    "description": "A printed newspaper with a masthead and two-column entries"
+  },
+  {
+    "slug": "make-bold-cards",
+    "name": "Make Bold Cards",
+    "description": "Rust and cream, with table rows shown as cards"
+  }
+]

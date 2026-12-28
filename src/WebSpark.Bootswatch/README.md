@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.4.1**. Install only the packages your application needs.
+Release: **5.5.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher and light/dark modes. Your site can serve the 27 bundled themes itself, or load them from the Bootswatch CDN.
@@ -25,8 +25,8 @@ The library targets **.NET 10** and can also be used by **.NET 11** hosts. Both 
 ## Install
 
 ```bash
-dotnet add package WebSpark.Bootswatch --version 5.4.1
-dotnet add package WebSpark.HttpClientUtility --version 5.4.1
+dotnet add package WebSpark.Bootswatch --version 5.5.0
+dotnet add package WebSpark.HttpClientUtility --version 5.5.0
 ```
 
 WebSpark.HttpClientUtility is a package dependency. You only need to register it when you load themes from the CDN.
@@ -63,11 +63,11 @@ A theme with the same name as a bundled theme replaces it. If your site runs und
 
 ## One set of HTML for every theme
 
-New in 5.4.0. Each bundled theme also has a stylesheet for `spk-` class names, such as `spk-btn`, `spk-table` and `spk-card`. The names do not depend on Bootstrap, so the same HTML can also be styled by a theme built with another framework.
+New in 5.4.0. Each bundled theme also has a stylesheet for `spk-` class names, such as `spk-btn`, `spk-table` and `spk-card`. The names do not depend on Bootstrap, so the same HTML also works with the Tailwind CSS themes in [WebSpark.TailwindThemes](https://www.nuget.org/packages/WebSpark.TailwindThemes/).
 
 ```csharp
 var theme = styleCache.GetStyle("Make Bold");
-// theme.spkCss: /_content/WebSpark.Bootswatch/themes/make-bold/spk.min.css?v=5.4.1
+// theme.spkCss: /_content/WebSpark.Bootswatch/themes/make-bold/spk.min.css?v=5.5.0
 ```
 
 ```html

@@ -14,6 +14,7 @@ using WebSpark.HttpClientUtility.OpenTelemetry;
 using WebSpark.HttpClientUtility.RequestResult;
 using WebSpark.HttpClientUtility.Testing;
 using WebSpark.HttpClientUtility.Testing.Fakes;
+using WebSpark.TailwindThemes;
 using WebSpark.TaskListProcessor.Core;
 using WebSpark.TaskListProcessor.Extensions;
 using WebSpark.TaskListProcessor.Models;
@@ -30,13 +31,14 @@ static class DocumentationExamples
         await HttpPipelineAsync();
         await ThemesAsync();
         BundledThemes();
+        TailwindThemes();
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
         Slurper();
         var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("var answer = 42;", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
         if (!highlighted.Contains("token")) throw new InvalidOperationException("PrismSpark highlighting failed.");
-        Console.WriteLine("Documentation examples passed for all nine packages without external network calls.");
+        Console.WriteLine("Documentation examples passed for all ten packages without external network calls.");
     }
 
     static void Slurper()
@@ -125,6 +127,19 @@ static class DocumentationExamples
         var themes = provider.GetRequiredService<StyleCache>().GetAllStyles();
         #endregion
         Require(themes.Count == 28 && themes.Exists(theme => theme.name == "Acme"), "Bundled and added themes");
+    }
+
+    static void TailwindThemes()
+    {
+        string? savedChoice = "gazette";
+        #region tailwind-themes
+        foreach (var theme in TailwindThemeCatalog.All)
+            Console.WriteLine($"{theme.Name}: {theme.Url}");
+
+        // Unknown names return null, so text from a cookie never reaches a URL.
+        var chosen = TailwindThemeCatalog.Find(savedChoice) ?? TailwindThemeCatalog.All[0];
+        #endregion
+        Require(chosen.Name == "Gazette", "Tailwind theme choice");
     }
 
     static async Task TasksAsync()

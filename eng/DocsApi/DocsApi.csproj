@@ -15,6 +15,7 @@
     <ProjectReference Include="../../src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj" />
     <ProjectReference Include="../../src/WebSpark.Bootswatch/WebSpark.Bootswatch.csproj" />
     <ProjectReference Include="../../src/WebSpark.Slurper/WebSpark.Slurper.csproj" />
+    <ProjectReference Include="../../src/WebSpark.TailwindThemes/WebSpark.TailwindThemes.csproj" />
     <ProjectReference Include="../../src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
     <ProjectReference Include="../../src/WebSpark.PrismSpark/WebSpark.PrismSpark.csproj" />
   </ItemGroup>

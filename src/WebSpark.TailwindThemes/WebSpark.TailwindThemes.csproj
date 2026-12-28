@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <StaticWebAssetBasePath>_content/WebSpark.TailwindThemes</StaticWebAssetBasePath>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(SuiteRoot)eng/keys/WebSpark.snk</AssemblyOriginatorKeyFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>WebSpark.TailwindThemes</PackageId>
+    <Title>WebSpark.TailwindThemes - Tailwind CSS Themes for ASP.NET Core</Title>
+    <Description>Ready-made Tailwind CSS themes for ASP.NET Core. Your site serves each theme as one stylesheet for a small set of spk- class names, with no Node.js build and no external requests. The same HTML also works with the themes in WebSpark.Bootswatch. Targets .NET 10 and supports .NET 11 hosts.</Description>
+    <PackageTags>tailwind;tailwindcss;themes;razor;aspnetcore;css;styling;net10;dark-mode;light-mode</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Themes/catalog.json" LogicalName="WebSpark.TailwindThemes.Themes.catalog.json" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="NOTICE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

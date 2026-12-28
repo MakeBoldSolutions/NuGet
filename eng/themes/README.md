@@ -1,6 +1,6 @@
-# Bundled Bootswatch themes
+# Bundled themes
 
-This folder builds the themes that ship in `WebSpark.Bootswatch`. The output is committed, so a normal .NET build does not need Node.js.
+This folder builds the themes that ship in `WebSpark.Bootswatch` and `WebSpark.TailwindThemes`. The output is committed, so a normal .NET build does not need Node.js.
 
 ```powershell
 npm ci --prefix eng/themes
@@ -8,9 +8,9 @@ npm run build --prefix eng/themes   # rebuild the themes and their catalog
 npm run check --prefix eng/themes   # fail if the committed files are out of date
 ```
 
-`eng/verify.ps1` runs the check. Do not edit `src/WebSpark.Bootswatch/wwwroot/themes` or `Themes/catalog.json` by hand.
+`eng/verify.ps1` runs the check. Do not edit `wwwroot/themes` or `Themes/catalog.json` in either package by hand.
 
-## Add a custom theme
+## Add a custom Bootstrap theme
 
 Make a folder in `custom/`. Its name becomes the URL, so use lowercase letters, numbers and hyphens. For a Make Bold theme:
 
@@ -48,6 +48,14 @@ Each theme also gets a `spk.min.css`. The files are in `spk/`:
 | `fixes/<slug>.css` | Optional corrections for one theme, such as contrast |
 
 Other repositories style the same classes, so treat a removed or renamed class as a breaking change.
+
+## Add a Tailwind theme
+
+1. Copy a folder in `tailwind/`. Its name becomes the URL. Change `theme.json` and `theme.css`.
+2. Style every class and variable in `spk/contract.json`. The build stops if one is missing or unknown.
+3. Repeat the dark colors in `@media (prefers-color-scheme: dark)`, as the other themes do. A test compares the two.
+4. For Google Fonts, import the Google URL and add the matching `@fontsource` package. The build replaces the import with bundled files.
+5. Build, then update the test, the package README and the release notes. Check contrast in UISampleSpark, in light and dark.
 
 ## Update Bootswatch
 

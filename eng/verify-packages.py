@@ -31,7 +31,7 @@ def verify(directory: Path) -> dict:
     assert brand_icon.startswith(b"\x89PNG\r\n\x1a\n"), "The shared brand icon must be a PNG."
     assert struct.unpack(">II", brand_icon[16:24]) == (128, 128), "Use the approved 128 x 128 brand icon."
     assert len(brand_icon) < 1024 * 1024, "NuGet icons must be smaller than 1 MB."
-    assert len(ids) == len(packages) == 9, "The catalog must contain exactly nine unique package IDs."
+    assert len(ids) == len(packages) == 10, "The catalog must contain exactly ten unique package IDs."
     for name in ["package.json", "package-lock.json"]:
         data = json.loads((ROOT / "ui/ApiTestSpark" / name).read_text())
         assert data["version"] == version, f"{name} is not synchronized with SuiteVersion."
@@ -123,6 +123,15 @@ def verify(directory: Path) -> dict:
                 assert archive.getinfo("lib/net10.0/WebSpark.Bootswatch.dll").file_size < 512 * 1024, "Themes must not be embedded in the assembly."
                 notices = archive.read("NOTICE.txt").decode("utf-8-sig")
                 assert "Mark Hazleton and Make Bold Solutions" in notices and "Thomas Park" in notices and "The Bootstrap Authors" in notices, "Missing original or current attribution."
+            if package["id"] == "WebSpark.TailwindThemes":
+                themes = json.loads((ROOT / "src/WebSpark.TailwindThemes/Themes/catalog.json").read_text(encoding="utf-8"))
+                source = ROOT / "src/WebSpark.TailwindThemes/wwwroot/themes"
+                expected_files = {f"staticwebassets/themes/{path.relative_to(source).as_posix()}": path for path in source.rglob("*") if path.is_file()}
+                assert themes and all(f"staticwebassets/themes/{theme['slug']}/spk.min.css" in expected_files for theme in themes), "A Tailwind theme has no stylesheet."
+                assert {name for name in names if "/themes/" in name} == set(expected_files), "Tailwind theme files are missing, unexpected or packed twice."
+                assert all(archive.read(name) == path.read_bytes() for name, path in expected_files.items()), "Packed Tailwind themes differ from their source."
+                assert expected_files["staticwebassets/themes/spk-contract.json"].read_bytes() == (ROOT / "src/WebSpark.Bootswatch/wwwroot/themes/spk-contract.json").read_bytes(), "The two theme packages must ship the same contract."
+                assert "Tailwind Labs" in archive.read("NOTICE.txt").decode("utf-8-sig"), "Missing Tailwind CSS attribution."
             if package["id"] == "WebSpark.HttpClientUtility":
                 assert "documentation/ErrorHandlingStrategy.md" in names, f"HTTP documentation path is incorrect: {[name for name in names if name.endswith('.md')]}"
                 assert BRAND_CREDIT in license_text(archive.read("documentation/ErrorHandlingStrategy.md")), "Packed HTTP documentation must carry author credits."

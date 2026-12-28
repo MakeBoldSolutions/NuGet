@@ -1,0 +1,15 @@
+WebSpark.TailwindThemes
+Maintained by Mark Hazleton and Make Bold Solutions.
+Copyright © 2026 Mark Hazleton and Make Bold Solutions
+
+The stylesheets include software and fonts developed by others:
+
+1. Tailwind CSS - Licensed under MIT
+   Website: https://tailwindcss.com/
+   Copyright (c) Tailwind Labs, Inc.
+
+2. Fonts used by Make Bold Cards
+   SIL Open Font License 1.1: Be Vietnam Pro and Inter Tight
+   Font files are from Fontsource (https://fontsource.org/). Each font folder contains its license.
+
+License texts are in staticwebassets/themes.

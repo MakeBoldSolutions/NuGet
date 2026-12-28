@@ -1,7 +1,7 @@
 {
   "name": "webspark-bootswatch-themes",
   "private": true,
-  "description": "Builds the themes bundled in the WebSpark.Bootswatch package.",
+  "description": "Builds the themes bundled in WebSpark.Bootswatch and WebSpark.TailwindThemes.",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
@@ -22,10 +22,12 @@
     "@fontsource/roboto": "6.0.1",
     "@fontsource/source-sans-pro": "6.0.2",
     "@fontsource/ubuntu": "6.0.0",
+    "@tailwindcss/cli": "4.3.5",
     "bootstrap": "5.3.8",
     "bootswatch": "5.3.8",
     "postcss": "8.5.35",
     "postcss-selector-parser": "7.2.1",
-    "sass": "1.109.0"
+    "sass": "1.109.0",
+    "tailwindcss": "4.3.5"
   }
 }
