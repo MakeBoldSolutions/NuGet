@@ -1,6 +1,6 @@
 # Make Bold Solutions NuGet Packages Constitution
 
-Nine NuGet packages, maintained and released together.
+Ten NuGet packages, maintained and released together.
 
 ## Core Principles
 
@@ -41,4 +41,4 @@ Nine NuGet packages, maintained and released together.
 - Reviews check changes against these principles.
 - The repository owner approves amendments. Record the new version and date below.
 
-**Version**: 0.1.0 (draft, drawn from this repository's documentation) | **Ratified**: pending owner approval | **Last Amended**: 2026-12-16
+**Version**: 0.1.1 (draft, drawn from this repository's documentation) | **Ratified**: pending owner approval | **Last Amended**: 2026-12-28
