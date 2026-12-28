@@ -5,6 +5,7 @@
 - In `WebSpark.Bootswatch`, the `spk-` stylesheets now follow the visitor's system setting when a page does not set `data-bs-theme`. Dark mode no longer needs JavaScript.
 - **Check your pages:** if you link an `spk-` stylesheet and do not set `data-bs-theme`, visitors whose system is dark now see dark colors. To keep light colors, set `data-bs-theme="light"` on `<html>`.
 - The `spk-` stylesheets no longer animate anything for visitors who ask for reduced motion. Previously some themes, such as Brite, still animated buttons.
+- In the `spk-` stylesheets, long names without spaces now wrap instead of making the page too wide, and `<code>` uses the text color, because Bootstrap's pink was hard to read in some themes.
 - Bootstrap stylesheets and APIs are unchanged. The other eight packages have no code changes.
 
 ## 5.4.0 — Make Bold theme and framework-neutral class names

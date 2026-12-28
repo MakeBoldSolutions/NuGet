@@ -54,5 +54,11 @@
 .spk-theme-picker .spk-label { margin: 0; }
 /* The repeated pseudo-class outranks Bootstrap's own rules, which remove the outline. */
 :is(a, button, input, select, textarea):focus-visible:focus-visible:focus-visible { outline: 3px solid var(--spk-color-focus); outline-offset: 2px; }
+/* Long names without spaces wrap instead of widening the page. Tables scroll, so they keep whole words. */
+.spk-title, .spk-lead, .spk-toolbar, .spk-stat, .spk-alert, .spk-list > li, .spk-dialog { overflow-wrap: anywhere; }
+.spk-badge { max-width: 100%; white-space: normal; }
+.spk-shell :is(h2, h3, p) { overflow-wrap: anywhere; }
+/* Bootstrap's pink does not have enough contrast on every theme. */
+code { color: inherit; }
 /* Some themes set their own transitions after Bootstrap has turned them off. */
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; } }
