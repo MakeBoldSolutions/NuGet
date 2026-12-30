@@ -37,19 +37,14 @@ public static class ServiceCollectionExtensions
         services.Configure(configure);
         services.AddSingleton<IValidateOptions<TaskListProcessorOptions>, TaskListProcessorOptions>();
 
-        // Register core services
-        services.TryAddSingleton<ITaskProcessor, TaskProcessor>();
-        services.TryAddSingleton<ITaskBatchProcessor, TaskBatchProcessor>();
-        services.TryAddSingleton<ITaskStreamProcessor, TaskStreamProcessor>();
-        services.TryAddSingleton<ITaskTelemetryProvider, TaskTelemetryProvider>();
+        AddProcessors(services, null, provider => provider.GetRequiredService<IOptions<TaskListProcessorOptions>>().Value);
 
         // Register the enhanced processor for backward compatibility
-        services.TryAddSingleton<TaskListProcessorEnhanced>(provider =>
-        {
-            var options = provider.GetService<IOptions<TaskListProcessorOptions>>()?.Value;
-            var logger = provider.GetService<ILogger<TaskListProcessorEnhanced>>();
-            return new TaskListProcessorEnhanced("DI-Processor", logger, options);
-        });
+        services.TryAddSingleton(provider => new TaskListProcessorEnhanced(
+            "DI-Processor",
+            provider.GetService<ILogger<TaskListProcessorEnhanced>>(),
+            provider.GetRequiredService<IOptions<TaskListProcessorOptions>>().Value,
+            provider.GetRequiredService<SharedProcessorState>()));
 
         return new TaskProcessorBuilder(services);
     }
@@ -69,36 +64,23 @@ public static class ServiceCollectionExtensions
         // Configure named options
         services.Configure(name, configure);
 
-        // Register named services
-        services.TryAddSingleton<ITaskProcessor>(provider =>
-        {
-            var options = provider.GetService<IOptionsMonitor<TaskListProcessorOptions>>()?.Get(name);
-            var logger = provider.GetService<ILogger<TaskProcessor>>();
-            return new TaskProcessor(name, logger, options);
-        });
-
-        services.TryAddSingleton<ITaskBatchProcessor>(provider =>
-        {
-            var options = provider.GetService<IOptionsMonitor<TaskListProcessorOptions>>()?.Get(name);
-            var logger = provider.GetService<ILogger<TaskBatchProcessor>>();
-            return new TaskBatchProcessor(name, logger, options);
-        });
-
-        services.TryAddSingleton<ITaskStreamProcessor>(provider =>
-        {
-            var options = provider.GetService<IOptionsMonitor<TaskListProcessorOptions>>()?.Get(name);
-            var logger = provider.GetService<ILogger<TaskStreamProcessor>>();
-            return new TaskStreamProcessor(name, logger, options);
-        });
-
-        services.TryAddSingleton<ITaskTelemetryProvider>(provider =>
-        {
-            var options = provider.GetService<IOptionsMonitor<TaskListProcessorOptions>>()?.Get(name);
-            var logger = provider.GetService<ILogger<TaskTelemetryProvider>>();
-            return new TaskTelemetryProvider(name, logger, options);
-        });
+        AddProcessors(services, name, provider => provider.GetRequiredService<IOptionsMonitor<TaskListProcessorOptions>>().Get(name));
 
         return new TaskProcessorBuilder(services);
+    }
+
+    // The constructors have optional parameters, so the container would leave out the options without an error.
+    private static void AddProcessors(IServiceCollection services, string? name, Func<IServiceProvider, TaskListProcessorOptions> getOptions)
+    {
+        services.TryAddSingleton(provider => new SharedProcessorState(getOptions(provider)));
+        services.TryAddSingleton<ITaskProcessor>(provider => new TaskProcessor(
+            name, provider.GetService<ILogger<TaskProcessor>>(), getOptions(provider), provider.GetRequiredService<SharedProcessorState>()));
+        services.TryAddSingleton<ITaskBatchProcessor>(provider => new TaskBatchProcessor(
+            name, provider.GetService<ILogger<TaskBatchProcessor>>(), getOptions(provider), provider.GetRequiredService<SharedProcessorState>()));
+        services.TryAddSingleton<ITaskStreamProcessor>(provider => new TaskStreamProcessor(
+            name, provider.GetService<ILogger<TaskStreamProcessor>>(), getOptions(provider), provider.GetRequiredService<SharedProcessorState>()));
+        services.TryAddSingleton<ITaskTelemetryProvider>(provider => new TaskTelemetryProvider(
+            name, provider.GetService<ILogger<TaskTelemetryProvider>>(), getOptions(provider), provider.GetRequiredService<SharedProcessorState>()));
     }
 }
 

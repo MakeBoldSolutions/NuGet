@@ -9,10 +9,10 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Retry decorator for ITaskProcessor that adds retry logic around task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithRetryPolicy() on the builder or set the processor options.")]
 public class RetryTaskProcessorDecorator : ITaskProcessor
 {
     private readonly ITaskProcessor _inner;
-    // TODO: Add retry policy dependency
 
     public RetryTaskProcessorDecorator(ITaskProcessor inner)
     {
@@ -32,7 +32,6 @@ public class RetryTaskProcessorDecorator : ITaskProcessor
         Task<T> task,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Implement retry logic
         return await _inner.ExecuteTaskAsync(taskName, task, cancellationToken);
     }
 
@@ -41,7 +40,6 @@ public class RetryTaskProcessorDecorator : ITaskProcessor
         Func<CancellationToken, Task<T>> taskFactory,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Implement retry logic
         return await _inner.ExecuteTaskAsync(taskName, taskFactory, cancellationToken);
     }
 }

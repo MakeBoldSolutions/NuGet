@@ -26,11 +26,16 @@ public class TaskTelemetryProvider : ITaskTelemetryProvider, IDisposable
     /// <param name="logger">Optional logger for structured logging.</param>
     /// <param name="options">Configuration options.</param>
     public TaskTelemetryProvider(string? name = null, ILogger? logger = null, TaskListProcessorOptions? options = null)
+        : this(name, logger, options, shared: null)
+    {
+    }
+
+    internal TaskTelemetryProvider(string? name, ILogger? logger, TaskListProcessorOptions? options, SharedProcessorState? shared)
     {
         Name = name ?? "TaskTelemetryProvider";
         _logger = logger;
         _options = options ?? new TaskListProcessorOptions();
-        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options);
+        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, shared);
     }
 
     /// <summary>

@@ -9,10 +9,10 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Circuit breaker decorator for ITaskProcessor that adds circuit breaker pattern around task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithCircuitBreaker() on the builder or set the processor options.")]
 public class CircuitBreakerTaskProcessorDecorator : ITaskProcessor
 {
     private readonly ITaskProcessor _inner;
-    // TODO: Add circuit breaker dependency
 
     public CircuitBreakerTaskProcessorDecorator(ITaskProcessor inner)
     {
@@ -32,9 +32,7 @@ public class CircuitBreakerTaskProcessorDecorator : ITaskProcessor
         Task<T> task,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Check circuit breaker state before execution
         var result = await _inner.ExecuteTaskAsync(taskName, task, cancellationToken);
-        // TODO: Record success/failure with circuit breaker
         return result;
     }
 
@@ -43,9 +41,7 @@ public class CircuitBreakerTaskProcessorDecorator : ITaskProcessor
         Func<CancellationToken, Task<T>> taskFactory,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Check circuit breaker state before execution
         var result = await _inner.ExecuteTaskAsync(taskName, taskFactory, cancellationToken);
-        // TODO: Record success/failure with circuit breaker
         return result;
     }
 }

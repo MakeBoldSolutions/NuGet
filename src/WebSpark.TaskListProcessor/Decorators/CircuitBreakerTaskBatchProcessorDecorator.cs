@@ -10,6 +10,7 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Circuit breaker decorator for ITaskBatchProcessor that adds circuit breaker pattern around batch task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithCircuitBreaker() on the builder or set the processor options.")]
 public class CircuitBreakerTaskBatchProcessorDecorator : ITaskBatchProcessor
 {
     private readonly ITaskBatchProcessor _inner;
@@ -33,7 +34,6 @@ public class CircuitBreakerTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Apply circuit breaker pattern to batch execution
         await _inner.ProcessTasksAsync(taskFactories, progress, cancellationToken);
     }
 
@@ -42,7 +42,6 @@ public class CircuitBreakerTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Apply circuit breaker pattern to batch execution
         await _inner.ProcessTaskDefinitionsAsync(taskDefinitions, progress, cancellationToken);
     }
 }

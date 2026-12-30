@@ -14,11 +14,11 @@ Inspect each recorded result's `IsSuccessful` state. `ContinueOnTaskFailure` con
 
 Task-level retry policies repeat a factory. HTTP retries repeat a network operation. When both layers retry, their attempts can multiply. Choose one owner for retries when an operation has side effects and make repeating the factory safe.
 
-Task definitions can override retry and timeout settings for individual work items.
+Task definitions can override retry and timeout settings for individual work items. The timeout applies to each attempt. Pass a factory to `ExecuteTaskAsync`, not a running task: a task that has already started cannot be repeated.
 
 ## Circuit breakers
 
-Configure circuit-breaker options when repeated failures should stop admitting more work temporarily. A breaker limits additional attempts; it cannot undo work already performed.
+Configure circuit-breaker options when repeated failures should stop admitting more work temporarily. A breaker limits additional attempts; it cannot undo work already performed. Rejected tasks are in the results as failed, but not in the telemetry.
 
 ## Telemetry
 

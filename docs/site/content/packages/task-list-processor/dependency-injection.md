@@ -18,16 +18,30 @@ The registration adds the processor, batch/streaming interfaces, telemetry provi
 |---|---|
 | MaxConcurrentTasks | Bounds the number of admitted concurrent tasks |
 | DefaultTaskTimeout | Default time limit for one task |
-| ContinueOnTaskFailure | Allows other work to continue after a task fails |
+| ContinueOnTaskFailure | When false, a failure stops the tasks of the batch that have not started yet; they are recorded as failed |
 | EnableProgressReporting | Enables progress-oriented processing features |
 | EnableDetailedTelemetry | Retains detailed task measurements |
-| EnableTaskStreaming | Enables streaming-oriented processing features |
 | SchedulingStrategy | Selects the task ordering strategy |
 | DependencyResolver | Supplies dependency ordering and validation |
-| RetryPolicy | Configures task-level retry behavior |
-| CircuitBreakerOptions | Configures fault isolation |
+| RetryPolicy | Repeats the factory of a failed task; `TaskDefinition.RetryPolicy` overrides it |
+| CircuitBreakerOptions | Rejects tasks for a while after repeated failures |
+| EnableMetrics | Measures every task with the `WebSpark.TaskListProcessor` meter |
 
 Use [the API reference](/api/task-list-processor/) for defaults and the complete options surface.
+
+## Turn features on with the builder
+
+```csharp
+services.AddTaskListProcessor(options => options.MaxConcurrentTasks = 4)
+    .WithLogging()
+    .WithRetryPolicy()
+    .WithCircuitBreaker()
+    .WithMetrics();
+```
+
+Each feature uses the settings in the options, or its defaults when there are none. `WithTelemetryExport()` sends telemetry after each batch to a registered `ITelemetryExporter`, or to the console. All processors of a registration share one circuit breaker, and `ITaskTelemetryProvider` reports on all of them.
+
+Retries repeat the task, so only turn them on for work that is safe to repeat. To count tasks with OpenTelemetry, call `AddMeter(TaskListProcessorMetrics.MeterName)`.
 
 ## Lifetimes
 

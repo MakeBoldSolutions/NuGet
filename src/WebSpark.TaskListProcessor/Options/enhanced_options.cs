@@ -22,7 +22,7 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
     public int MaxConcurrentTasks { get; set; } = Environment.ProcessorCount * 2;
 
     /// <summary>
-    /// Gets or sets whether to continue processing when a task fails.
+    /// Gets or sets whether to continue processing when a task fails. When false, tasks of the batch that have not started yet are recorded as failed and never run.
     /// </summary>
     public bool ContinueOnTaskFailure { get; set; } = true;
 
@@ -37,12 +37,17 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
     public bool EnableProgressReporting { get; set; } = false;
 
     /// <summary>
+    /// Gets or sets whether to measure every task with the meter named <see cref="Core.TaskListProcessorMetrics.MeterName"/>.
+    /// </summary>
+    public bool EnableMetrics { get; set; }
+
+    /// <summary>
     /// Gets or sets whether to enable memory pooling for better performance.
     /// </summary>
     public bool EnableMemoryPooling { get; set; } = false;
 
     /// <summary>
-    /// Gets or sets whether to enable async enumerable task streaming.
+    /// Has no effect: streaming is always available. It remains so that existing code still compiles.
     /// </summary>
     public bool EnableTaskStreaming { get; set; } = false;
 
@@ -67,7 +72,7 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
     public HealthCheckOptions? HealthCheckOptions { get; set; }
 
     /// <summary>
-    /// Gets or sets the task dependency resolver.
+    /// Gets or sets the task dependency resolver. With one, a task starts after its dependencies have finished, whether or not they succeeded.
     /// </summary>
     public ITaskDependencyResolver? DependencyResolver { get; set; }
 
@@ -87,12 +92,12 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
     public TaskSchedulingStrategy SchedulingStrategy { get; set; } = TaskSchedulingStrategy.FirstInFirstOut;
 
     /// <summary>
-    /// Gets or sets the maximum queue size for pending tasks.
+    /// Has no effect. It remains so that existing code still compiles.
     /// </summary>
     public int MaxQueueSize { get; set; } = 1000;
 
     /// <summary>
-    /// Gets or sets the task execution context options.
+    /// Has no effect. It remains so that existing code still compiles.
     /// </summary>
     public TaskExecutionContextOptions? ExecutionContextOptions { get; set; }
 

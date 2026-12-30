@@ -25,11 +25,16 @@ public class TaskProcessor : ITaskProcessor, IDisposable
     /// <param name="logger">Optional logger for structured logging.</param>
     /// <param name="options">Configuration options.</param>
     public TaskProcessor(string? name = null, ILogger? logger = null, TaskListProcessorOptions? options = null)
+        : this(name, logger, options, shared: null)
+    {
+    }
+
+    internal TaskProcessor(string? name, ILogger? logger, TaskListProcessorOptions? options, SharedProcessorState? shared)
     {
         Name = name ?? "TaskProcessor";
         _logger = logger;
         _options = options ?? new TaskListProcessorOptions();
-        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options);
+        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, shared);
     }
 
     /// <summary>
@@ -97,8 +102,9 @@ public class TaskProcessor : ITaskProcessor, IDisposable
 
         try
         {
-            var task = taskFactory(cancellationToken);
-            return await ExecuteTaskAsync(taskName, task, cancellationToken);
+            var result = await _enhancedProcessor.ExecuteTaskAsync(taskName, taskFactory, cancellationToken);
+            TaskCompleted?.Invoke(this, result);
+            return result;
         }
         catch (Exception ex)
         {

@@ -31,7 +31,7 @@ public class TaskListProcessorBuilder
     /// </summary>
     /// <param name="logger">The logger to use.</param>
     /// <returns>The builder instance for method chaining.</returns>
-    public TaskListProcessorBuilder WithLogger(ILogger logger)
+    public TaskListProcessorBuilder WithLogger(ILogger? logger)
     {
         _logger = logger;
         return this;

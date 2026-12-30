@@ -10,6 +10,7 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Retry decorator for ITaskBatchProcessor that adds retry logic around batch task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithRetryPolicy() on the builder or set the processor options.")]
 public class RetryTaskBatchProcessorDecorator : ITaskBatchProcessor
 {
     private readonly ITaskBatchProcessor _inner;
@@ -33,7 +34,6 @@ public class RetryTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Implement retry logic for batch processing
         await _inner.ProcessTasksAsync(taskFactories, progress, cancellationToken);
     }
 
@@ -42,7 +42,6 @@ public class RetryTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Implement retry logic for batch processing
         await _inner.ProcessTaskDefinitionsAsync(taskDefinitions, progress, cancellationToken);
     }
 }
