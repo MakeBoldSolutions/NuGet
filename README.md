@@ -20,7 +20,7 @@ The **5.0.1 branding update** gives every package the same Make Bold Solutions i
 | WebSpark.Slurper | .NET 10, .NET 11 | [Guide](https://nuget.makeboldspark.com/packages/slurper/) | [Demo](https://demo.makeboldspark.com/slurper/) |
 | WebSpark.PrismSpark | .NET 10, .NET 11 | [Guide](https://nuget.makeboldspark.com/packages/prismspark/) | [Demo](https://demo.makeboldspark.com/prism/) |
 | WebSpark.TailwindThemes | .NET 10 | [Guide](https://nuget.makeboldspark.com/packages/tailwind-themes/) | [Sample app](https://github.com/MakeBoldSolutions/UISampleSpark) |
-| WebSpark.DataSpark | .NET 10, .NET 11 | [Guide](https://nuget.makeboldspark.com/packages/dataspark/) | Not yet available |
+| WebSpark.DataSpark | .NET 10, .NET 11 | [Guide](https://nuget.makeboldspark.com/packages/dataspark/) | [Demo](https://demo.makeboldspark.com/data/) |
 
 Package IDs, namespaces and existing signing identities are preserved. The GitHub repository is public under MakeBoldSolutions; company metadata uses the display name Make Bold Solutions. NuGet.org package ownership and the publishing account remain **markhazleton**, as selected by the owner. Follow the [publishing handoff](docs/PUBLISHING.md) for the new repository's trusted-publishing policy.
 
