@@ -92,6 +92,17 @@ public static class ServiceCollectionExtensions
             provider.GetRequiredService<ILogger<SiteCrawler>>()));
         services.AddTransient<SimpleSiteCrawler>();
 
+        // The link checker follows redirects itself, so it can report them
+        services.AddHttpClient(SiteLinkChecker.HttpClientName)
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseCookies = true,
+                UseDefaultCredentials = false,
+                AutomaticDecompression = System.Net.DecompressionMethods.All
+            });
+        services.TryAddTransient<ISiteLinkChecker, SiteLinkChecker>();
+
         // Return the IServiceCollection so that additional calls can be chained
         return services;
     }

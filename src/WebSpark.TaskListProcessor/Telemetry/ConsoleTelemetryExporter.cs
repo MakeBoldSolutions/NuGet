@@ -363,17 +363,25 @@ public class HttpTelemetryExporter : ITelemetryExporter, IDisposable
         };
 
         var json = JsonSerializer.Serialize(exportData, _jsonOptions);
-        var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+        using var request = new HttpRequestMessage(HttpMethod.Post, _endpoint)
+        {
+            Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+        };
 
         // Add custom headers
         foreach (var header in _headers)
         {
-            content.Headers.Add(header.Key, header.Value);
+            // Headers such as Authorization belong to the request, others to its content
+            if (!request.Headers.TryAddWithoutValidation(header.Key, header.Value))
+            {
+                request.Content.Headers.Remove(header.Key);
+                request.Content.Headers.TryAddWithoutValidation(header.Key, header.Value);
+            }
         }
 
         try
         {
-            var response = await _httpClient.PostAsync(_endpoint, content, cancellationToken);
+            using var response = await _httpClient.SendAsync(request, cancellationToken);
             response.EnsureSuccessStatusCode();
 
             _logger?.LogInformation("Exported {RecordCount} telemetry records to HTTP endpoint '{Endpoint}'",

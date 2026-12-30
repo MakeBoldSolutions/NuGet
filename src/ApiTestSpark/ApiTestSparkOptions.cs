@@ -140,7 +140,7 @@ public class ApiTestSparkOptions
     /// same-origin. A listed origin can make remote calls that use server-held credentials.
     /// Default: empty (same-origin only).
     /// Use for local development when the SPA dev server and .NET API run on different ports,
-    /// e.g. new[] { "http://localhost:5151" }.
+    /// e.g. <c>["http://localhost:5151"]</c>.
     /// </summary>
     public string[] CorsOrigins { get; set; } = [];
 

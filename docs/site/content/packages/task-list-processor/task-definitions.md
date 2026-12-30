@@ -14,7 +14,7 @@ Import `WebSpark.TaskListProcessor.Core` and `WebSpark.TaskListProcessor.Models`
 
 ## Dependencies
 
-Set `TaskDefinition.Dependencies` to task names and configure an `ITaskDependencyResolver` through the processor options. The resolver validates dependency relationships before ordering the work. Listing dependency names without configuring a resolver does not itself supply a dependency strategy.
+Set `TaskDefinition.Dependencies` to task names and configure an `ITaskDependencyResolver` through the processor options. The resolver validates dependency relationships before ordering the work. A task starts after its dependencies have finished, whether or not they succeeded. Streaming ignores dependencies. Listing dependency names without configuring a resolver does not itself supply a dependency strategy.
 
 ## Scheduling
 

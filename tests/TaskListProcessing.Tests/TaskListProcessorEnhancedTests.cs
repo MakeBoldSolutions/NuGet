@@ -359,7 +359,7 @@ public class TaskListProcessorEnhancedTests
         await processor.InitializeAsync();
 
         // Act & Assert
-        await Assert.ThrowsAsync<ArgumentNullException>(async () => await processor.ExecuteTaskAsync<string>("test", null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(async () => await processor.ExecuteTaskAsync<string>("test", (Task<string>)null!));
     }
 
     [TestMethod]

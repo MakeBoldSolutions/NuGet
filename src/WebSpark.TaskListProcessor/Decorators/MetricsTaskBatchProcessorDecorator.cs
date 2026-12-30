@@ -10,6 +10,7 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Metrics decorator for ITaskBatchProcessor that adds metrics collection around batch task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithMetrics() on the builder or set the processor options.")]
 public class MetricsTaskBatchProcessorDecorator : ITaskBatchProcessor
 {
     private readonly ITaskBatchProcessor _inner;
@@ -33,9 +34,7 @@ public class MetricsTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Start batch metrics collection
         await _inner.ProcessTasksAsync(taskFactories, progress, cancellationToken);
-        // TODO: Record batch metrics
     }
 
     public async Task ProcessTaskDefinitionsAsync(
@@ -43,8 +42,6 @@ public class MetricsTaskBatchProcessorDecorator : ITaskBatchProcessor
         IProgress<TaskProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Start batch metrics collection
         await _inner.ProcessTaskDefinitionsAsync(taskDefinitions, progress, cancellationToken);
-        // TODO: Record batch metrics
     }
 }

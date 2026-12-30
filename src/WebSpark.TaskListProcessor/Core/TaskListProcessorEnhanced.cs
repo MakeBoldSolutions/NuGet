@@ -21,8 +21,10 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 {
     private readonly ILogger? _logger;
     private readonly TaskListProcessorOptions _options;
-    private readonly ConcurrentResultCollection<ITaskResult> _taskResults = new();
-    private readonly ConcurrentResultCollection<TaskTelemetry> _telemetry = new();
+    private readonly ConcurrentResultCollection<ITaskResult> _taskResults;
+    private readonly SharedProcessorState _shared;
+    private readonly bool _ownsShared;
+    private readonly ConcurrentResultCollection<TaskTelemetry> _telemetry;
     private readonly ConcurrentQueue<TaskDefinition> _taskQueue = new();
     private readonly SemaphoreSlim _concurrencyLimiter;
     private readonly CircuitBreaker? _circuitBreaker;
@@ -43,6 +45,12 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
     /// <param name="logger">Optional logger for structured logging.</param>
     /// <param name="options">Configuration options.</param>
     public TaskListProcessorEnhanced(string? taskListName = null, ILogger? logger = null, TaskListProcessorOptions? options = null)
+        : this(taskListName, logger, options, shared: null)
+    {
+    }
+
+    /// <summary>Creates a processor that shares its telemetry and circuit breaker with the other processors of one registration.</summary>
+    internal TaskListProcessorEnhanced(string? taskListName, ILogger? logger, TaskListProcessorOptions? options, SharedProcessorState? shared)
     {
         TaskListName = taskListName ?? "TaskProcessor";
         _logger = logger;
@@ -50,10 +58,11 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         _concurrencyLimiter = new SemaphoreSlim(_options.MaxConcurrentTasks, _options.MaxConcurrentTasks);
 
-        if (_options.CircuitBreakerOptions != null)
-        {
-            _circuitBreaker = new CircuitBreaker(_options.CircuitBreakerOptions);
-        }
+        _taskResults = new ConcurrentResultCollection<ITaskResult>(_options.MaxRetainedResults);
+        _ownsShared = shared is null;
+        _shared = shared ?? new SharedProcessorState(_options);
+        _telemetry = _shared.Telemetry;
+        _circuitBreaker = _shared.CircuitBreaker;
 
         if (_options.RetryPolicy != null)
         {
@@ -162,18 +171,8 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             Factory = kvp.Value
         }).ToList();
 
-        try
-        {
-            // Use SafeAwait for internal operations
-            await ProcessTaskDefinitionsAsync(taskDefinitions, progress, combinedCts.Token).SafeAwait();
-        }
-        finally
-        {
-            if (_options.TelemetryExporter != null && _options.EnableDetailedTelemetry)
-            {
-                await ExportTelemetryAsync(CancellationToken.None).SafeAwait();
-            }
-        }
+        // This also exports the telemetry.
+        await ProcessTaskDefinitionsAsync(taskDefinitions, progress, combinedCts.Token).SafeAwait();
     }
 
     /// <summary>
@@ -223,6 +222,8 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         var processingTasks = new List<Task>();
         var completedTasks = 0;
+        var started = new Dictionary<string, Task>();
+        string? failedTask = null;
 
         try
         {
@@ -231,8 +232,19 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
                 // Check for cancellation before starting each task
                 effectiveToken.ThrowIfCancellationRequested();
 
+                // The resolver puts dependencies first, so they have started. Waiting for them makes sure they have also finished.
+                Task[] dependencies = _options.DependencyResolver is null
+                    ? []
+                    : [.. taskDef.Dependencies.Where(started.ContainsKey).Select(name => started[name])];
+
                 var processingTask = ProcessSingleTaskWithManagementAsync(
                     taskDef,
+                    dependencies,
+                    () => _options.ContinueOnTaskFailure ? null : Volatile.Read(ref failedTask),
+                    result =>
+                    {
+                        if (!result.IsSuccessful) Interlocked.CompareExchange(ref failedTask, result.Name, null);
+                    },
                     () =>
                     {
                         var completed = Interlocked.Increment(ref completedTasks);
@@ -245,6 +257,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
                     effectiveToken);
 
                 processingTasks.Add(processingTask);
+                started[taskDef.Name] = processingTask;
 
                 // Respect max concurrency
                 if (processingTasks.Count >= _options.MaxConcurrentTasks)
@@ -302,16 +315,41 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
         ArgumentException.ThrowIfNullOrWhiteSpace(taskName);
         ArgumentNullException.ThrowIfNull(task);
 
-        var taskDef = new TaskDefinition
+        // The task has already started, so running it again is not possible.
+        return await ExecuteDefinitionAsync<T>(new TaskDefinition
         {
             Name = taskName,
-            Factory = async ct =>
-            {
-                var result = await task.WaitAsync(ct).SafeAwait();
-                return (object?)result;
-            }
-        };
+            Factory = async ct => await task.WaitAsync(ct).SafeAwait(),
+            RetryPolicy = new RetryPolicy { MaxRetryAttempts = 0 }
+        }, cancellationToken).SafeAwait();
+    }
 
+    /// <summary>
+    /// Executes a single task using a factory function, which runs again for every retry.
+    /// </summary>
+    /// <typeparam name="T">The type of the task's result.</typeparam>
+    /// <param name="taskName">The name of the task.</param>
+    /// <param name="taskFactory">Creates the task. Its token is cancelled when the task takes too long.</param>
+    /// <param name="cancellationToken">Cancellation token for task cancellation.</param>
+    /// <returns>The result, which also describes a failure.</returns>
+    public async Task<EnhancedTaskResult<T>> ExecuteTaskAsync<T>(
+        string taskName,
+        Func<CancellationToken, Task<T>> taskFactory,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(taskName);
+        ArgumentNullException.ThrowIfNull(taskFactory);
+
+        return await ExecuteDefinitionAsync<T>(new TaskDefinition
+        {
+            Name = taskName,
+            Factory = async ct => await taskFactory(ct).SafeAwait()
+        }, cancellationToken).SafeAwait();
+    }
+
+    private async Task<EnhancedTaskResult<T>> ExecuteDefinitionAsync<T>(TaskDefinition taskDef, CancellationToken cancellationToken)
+    {
+        var taskName = taskDef.Name;
         var result = await ProcessSingleTaskAsync(taskDef, cancellationToken).SafeAwait();
 
         // Ensure result is not null
@@ -365,9 +403,24 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
     {
         ArgumentNullException.ThrowIfNull(taskFactories);
 
+        var definitions = taskFactories.Select(pair => new TaskDefinition { Name = pair.Key, Factory = pair.Value }).ToList();
+        await foreach (var result in StreamDefinitionsAsync(definitions, cancellationToken).ConfigureAwait(false))
+        {
+            yield return result;
+        }
+    }
+
+    internal async IAsyncEnumerable<EnhancedTaskResult<object>> StreamDefinitionsAsync(
+        IReadOnlyCollection<TaskDefinition> definitions,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        // Cancelled when the caller stops reading, or the remaining tasks would wait forever for room in the channel.
+        var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var token = stop.Token;
+
         // Use Channel for high-performance producer-consumer pattern
         var channel = Channel.CreateBounded<EnhancedTaskResult<object>>(
-            new BoundedChannelOptions(Math.Min(taskFactories.Count, 100))
+            new BoundedChannelOptions(Math.Clamp(definitions.Count, 1, 100))
             {
                 SingleReader = true,
                 SingleWriter = false,
@@ -382,8 +435,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
         {
             try
             {
-                var tasks = taskFactories.Select(kvp => ProduceResultAsync(
-                    kvp.Key, kvp.Value, writer, cancellationToken));
+                var tasks = definitions.Select(definition => ProduceResultAsync(definition, writer, token));
 
                 await Task.WhenAll(tasks).SafeAwait();
             }
@@ -391,12 +443,24 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             {
                 writer.Complete();
             }
-        }, cancellationToken);
+        }, CancellationToken.None);
 
         // Consume results as they're produced
-        await foreach (var result in reader.ReadAllAsync(cancellationToken))
+        var finished = false;
+        try
         {
-            yield return result;
+            await foreach (var result in reader.ReadAllAsync(cancellationToken).ConfigureAwait(false))
+            {
+                yield return result;
+            }
+
+            finished = true;
+        }
+        finally
+        {
+            if (!finished) stop.Cancel();
+            // Observes the cancellation, and does not make the caller wait for tasks that ignore it.
+            _ = producerTask.ContinueWith(task => { _ = task.Exception; stop.Dispose(); }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
         }
 
         // Ensure producer completed
@@ -407,12 +471,10 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
     /// Produces a single result and writes it to the channel.
     /// </summary>
     private async Task ProduceResultAsync(
-        string taskName,
-        Func<CancellationToken, Task<object?>> factory,
+        TaskDefinition taskDef,
         ChannelWriter<EnhancedTaskResult<object>> writer,
         CancellationToken cancellationToken)
     {
-        var taskDef = new TaskDefinition { Name = taskName, Factory = factory };
         var result = await ProcessSingleTaskAsync(taskDef, cancellationToken).SafeAwait();
 
         await writer.WriteAsync(result, cancellationToken).ConfigureAwait(false);
@@ -422,10 +484,10 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
     /// Gets comprehensive telemetry summary statistics.
     /// </summary>
     /// <returns>Summary of telemetry data.</returns>
-    public TelemetrySummary GetTelemetrySummary()
-    {
-        var telemetryList = _telemetry.GetSnapshot();
+    public TelemetrySummary GetTelemetrySummary() => Summarize(_telemetry.GetSnapshot());
 
+    private static TelemetrySummary Summarize(IReadOnlyCollection<TaskTelemetry> telemetryList)
+    {
         if (!telemetryList.Any())
         {
             return new TelemetrySummary();
@@ -454,11 +516,12 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             return new HealthCheckResult(true, "Health checking disabled");
         }
 
-        var summary = GetTelemetrySummary();
         var healthOptions = _options.HealthCheckOptions;
+        var since = DateTimeOffset.UtcNow - healthOptions.HealthCheckWindow;
+        var summary = Summarize([.. _telemetry.GetSnapshot().Where(record => record.Timestamp >= since)]);
 
-        // Check success rate
-        if (summary.SuccessRate < healthOptions.MinSuccessRate * 100)
+        // Check success rate. Without recent work there is nothing to judge.
+        if (summary.TotalTasks > 0 && summary.SuccessRate < healthOptions.MinSuccessRate * 100)
         {
             return new HealthCheckResult(false, $"Success rate {summary.SuccessRate:F1}% below threshold {healthOptions.MinSuccessRate * 100:F1}%");
         }
@@ -539,23 +602,29 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         try
         {
+            // Cancelled tasks free their slots one by one, so a waiting task can get one before its own wait is cancelled.
+            cancellationToken.ThrowIfCancellationRequested();
+
             // Check circuit breaker
             if (_circuitBreaker?.ShouldReject() == true)
             {
-                using var result = GetPooledResult();
-                result.Name = taskDefinition.Name;
-                result.SetError(new InvalidOperationException("Circuit breaker is open"));
-                return CreateResultCopy(result);
+                return Reject(taskDefinition, "Circuit breaker is open");
             }
 
             EnhancedTaskResult<object> taskResult;
 
-            // Use retry handler if configured
-            if (_retryHandler != null)
+            // A policy on the task itself takes precedence
+            var retryHandler = taskDefinition.RetryPolicy is { } policy ? new RetryHandler(policy) : _retryHandler;
+            if (retryHandler != null)
             {
-                var retryResult = await _retryHandler.ExecuteWithRetryAsync(
+                var retryResult = await retryHandler.ExecuteWithRetryAsync(
                     taskDefinition.Name,
-                    taskDefinition.Factory,
+                    async ct =>
+                    {
+                        // Each attempt has its own time limit
+                        using var attempt = CreateTimeout(taskDefinition, ct);
+                        return await taskDefinition.Factory(attempt.Token).SafeAwait();
+                    },
                     cancellationToken).SafeAwait();
 
                 // Convert the result to the expected type
@@ -594,7 +663,8 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
                 taskResult.ErrorMessage,
                 taskResult.IsSuccessful);
 
-            _telemetry.Add(telemetry);
+            _shared.AddTelemetry(telemetry);
+            if (_options.EnableMetrics) TaskListProcessorMetrics.Record(TaskListName, taskResult);
             _taskResults.Add(taskResult);
 
             return taskResult;
@@ -603,6 +673,22 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
         {
             _concurrencyLimiter.Release();
         }
+    }
+
+    /// <summary>Records a task that was never started, so the results account for every task.</summary>
+    private EnhancedTaskResult<object> Reject(TaskDefinition taskDefinition, string reason)
+    {
+        var result = new EnhancedTaskResult<object>(taskDefinition.Name, null, false);
+        result.SetError(new InvalidOperationException(reason));
+        _taskResults.Add(result);
+        return result;
+    }
+
+    private CancellationTokenSource CreateTimeout(TaskDefinition taskDefinition, CancellationToken cancellationToken)
+    {
+        var source = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        source.CancelAfter(taskDefinition.Timeout ?? _options.DefaultTaskTimeout);
+        return source;
     }
 
     private async Task<EnhancedTaskResult<object>> ExecuteSingleAttemptAsync(
@@ -616,10 +702,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         try
         {
-            // Apply task-specific timeout if configured
-            var taskTimeout = taskDefinition.Timeout ?? _options.DefaultTaskTimeout;
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeoutCts.CancelAfter(taskTimeout);
+            using var timeoutCts = CreateTimeout(taskDefinition, cancellationToken);
 
             result.Data = await taskDefinition.Factory(timeoutCts.Token).SafeAwait();
             result.IsSuccessful = true;
@@ -652,12 +735,19 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
     private async Task ProcessSingleTaskWithManagementAsync(
         TaskDefinition taskDefinition,
+        Task[] dependencies,
+        Func<string?> getFailedTask,
+        Action<EnhancedTaskResult<object>> onResult,
         Action onCompleted,
         CancellationToken cancellationToken)
     {
         try
         {
-            var result = await ProcessSingleTaskAsync(taskDefinition, cancellationToken).SafeAwait();
+            await Task.WhenAll(dependencies).SafeAwait();
+            var result = getFailedTask() is { } failed
+                ? Reject(taskDefinition, $"Not started, because task '{failed}' failed")
+                : await ProcessSingleTaskAsync(taskDefinition, cancellationToken).SafeAwait();
+            onResult(result);
             TaskCompleted?.Invoke(this, result);
         }
         finally
@@ -803,7 +893,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         try
         {
-            await _options.TelemetryExporter.ExportAsync(_telemetry.GetSnapshot(), cancellationToken).SafeAwait();
+            await _shared.ExportAsync(cancellationToken).SafeAwait();
             _logger?.LogDebug("Telemetry exported successfully to '{ExporterName}'", _options.TelemetryExporter.Name);
         }
         catch (Exception ex)
@@ -833,7 +923,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             _concurrencyLimiter?.Dispose();
             _cancellationTokenSource?.Dispose();
             _taskResults?.Dispose();
-            _telemetry?.Dispose();
+            if (_ownsShared) _shared.Dispose();
             _memoryPressureMonitor?.Dispose();
             _disposed = true;
         }
@@ -854,14 +944,11 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             _concurrencyLimiter?.Dispose();
             _cancellationTokenSource?.Dispose();
             _taskResults?.Dispose();
-            _telemetry?.Dispose();
+            if (_ownsShared) _shared.Dispose();
             _memoryPressureMonitor?.Dispose();
             _disposed = true;
         }
     }
 }
 
-/// <summary>
-/// Health check result for the task processor.
-/// </summary>
 // HealthCheckResult is now in TaskListProcessing.Models namespace

@@ -9,10 +9,10 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Metrics decorator for ITaskProcessor that adds metrics collection around task execution.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithMetrics() on the builder or set the processor options.")]
 public class MetricsTaskProcessorDecorator : ITaskProcessor
 {
     private readonly ITaskProcessor _inner;
-    // TODO: Add metrics collector dependency
 
     /// <summary>
     /// Initializes a new instance of the MetricsTaskProcessorDecorator class.
@@ -50,9 +50,7 @@ public class MetricsTaskProcessorDecorator : ITaskProcessor
         Task<T> task,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Start metrics collection
         var result = await _inner.ExecuteTaskAsync(taskName, task, cancellationToken);
-        // TODO: Record metrics (duration, success/failure, etc.)
         return result;
     }
 
@@ -69,9 +67,7 @@ public class MetricsTaskProcessorDecorator : ITaskProcessor
         Func<CancellationToken, Task<T>> taskFactory,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Start metrics collection
         var result = await _inner.ExecuteTaskAsync(taskName, taskFactory, cancellationToken);
-        // TODO: Record metrics (duration, success/failure, etc.)
         return result;
     }
 }

@@ -11,6 +11,7 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Telemetry export decorator for ITaskTelemetryProvider that adds automatic telemetry export capabilities.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithTelemetryExport() on the builder or set the processor options.")]
 public class TelemetryExportDecorator : ITaskTelemetryProvider
 {
     private readonly ITaskTelemetryProvider _inner;
@@ -26,20 +27,17 @@ public class TelemetryExportDecorator : ITaskTelemetryProvider
     public TelemetrySummary GetTelemetrySummary()
     {
         var summary = _inner.GetTelemetrySummary();
-        // TODO: Optionally trigger export based on summary
         return summary;
     }
 
     public HealthCheckResult PerformHealthCheck()
     {
         var result = _inner.PerformHealthCheck();
-        // TODO: Optionally trigger export based on health check result
         return result;
     }
 
     public async Task ExportTelemetryAsync(CancellationToken cancellationToken = default)
     {
-        // TODO: Add additional export capabilities (multiple exporters, batching, etc.)
         await _inner.ExportTelemetryAsync(cancellationToken);
     }
 }

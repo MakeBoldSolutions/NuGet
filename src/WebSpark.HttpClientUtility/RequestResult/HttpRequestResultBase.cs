@@ -82,6 +82,12 @@ public abstract class HttpRequestResultBase : IRequestInfo, IResultInfo, IErrorI
     public string RequestPath { get; set; }
 
     /// <summary>
+    /// Gets or sets the address that answered, after any redirects; null when there was no answer.
+    /// Relative links in the response belong to this address, not to <see cref="RequestPath"/>.
+    /// </summary>
+    public string? FinalUrl { get; set; }
+
+    /// <summary>
     /// Gets the age of the result in hours, minutes, and seconds.
     /// </summary>
     public string ResultAge

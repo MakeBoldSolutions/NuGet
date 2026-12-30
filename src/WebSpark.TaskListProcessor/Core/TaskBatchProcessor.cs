@@ -26,11 +26,16 @@ public class TaskBatchProcessor : ITaskBatchProcessor, IDisposable
     /// <param name="logger">Optional logger for structured logging.</param>
     /// <param name="options">Configuration options.</param>
     public TaskBatchProcessor(string? name = null, ILogger? logger = null, TaskListProcessorOptions? options = null)
+        : this(name, logger, options, shared: null)
+    {
+    }
+
+    internal TaskBatchProcessor(string? name, ILogger? logger, TaskListProcessorOptions? options, SharedProcessorState? shared)
     {
         Name = name ?? "TaskBatchProcessor";
         _logger = logger;
         _options = options ?? new TaskListProcessorOptions();
-        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options);
+        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, shared);
 
         // Forward events
         _enhancedProcessor.TaskCompleted += (sender, result) => TaskCompleted?.Invoke(this, result);

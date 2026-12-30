@@ -31,7 +31,7 @@ public class TaskListProcessorBuilder
     /// </summary>
     /// <param name="logger">The logger to use.</param>
     /// <returns>The builder instance for method chaining.</returns>
-    public TaskListProcessorBuilder WithLogger(ILogger logger)
+    public TaskListProcessorBuilder WithLogger(ILogger? logger)
     {
         _logger = logger;
         return this;
@@ -277,6 +277,9 @@ public class TaskListProcessorBuilder
 
         if (_options.DefaultTaskTimeout <= TimeSpan.Zero)
             validationResults.Add("DefaultTaskTimeout must be positive");
+
+        if (_options.MaxRetainedResults is <= 0)
+            validationResults.Add("MaxRetainedResults must be greater than 0");
 
         if (validationResults.Any())
         {

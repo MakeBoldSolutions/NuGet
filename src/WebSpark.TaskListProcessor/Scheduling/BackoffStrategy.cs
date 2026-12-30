@@ -211,6 +211,10 @@ public class RetryHandler
                 result.ExecutionTime = DateTimeOffset.UtcNow - result.StartTime;
                 return result;
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw; // The caller stopped the work, so it did not fail
+            }
             catch (Exception ex) when (attempt <= _policy.MaxRetryAttempts)
             {
                 lastException = ex;

@@ -106,6 +106,16 @@ public sealed class DatasetColumn
         return order != 0 ? order : string.CompareOrdinal(left, right);
     }
 
+    /// <summary>Orders two rows by the column's type. Blank values come last in both directions.</summary>
+    internal int CompareRows(int left, int right, bool descending)
+    {
+        if (values[left].Length == 0 || values[right].Length == 0) return (values[left].Length == 0).CompareTo(values[right].Length == 0);
+        var order = numbers is not null ? numbers[left].CompareTo(numbers[right])
+            : dates is not null ? dates[left].CompareTo(dates[right])
+            : StringComparer.OrdinalIgnoreCase.Compare(values[left], values[right]);
+        return descending ? -order : order;
+    }
+
     private delegate bool Converter<T>(string value, out T result);
 
     private static bool TryConvert<T>(string[] values, Converter<T> convert, out T[] result)

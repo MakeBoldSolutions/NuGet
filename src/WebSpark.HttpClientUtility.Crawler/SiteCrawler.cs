@@ -103,18 +103,20 @@ public class SiteCrawler : ISiteCrawler
     /// Crawls a single page and returns the result.
     /// </summary>
     /// <param name="url">The URL to crawl</param>
+    /// <param name="foundOn">The page that linked to it</param>
     /// <param name="depth">Current depth in the crawl hierarchy</param>
     /// <param name="userAgent">User agent string to use for the request</param>
     /// <param name="ct">Cancellation token to stop the operation</param>
     /// <returns>A CrawlResult containing information about the crawled page</returns>
     [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Suppressed at IHttpRequestResultService interface boundary")]
     [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Suppressed at IHttpRequestResultService interface boundary")]
-    private async Task<CrawlResult> CrawlPageAsync(string url, int depth, string userAgent, CancellationToken ct = default)
+    private async Task<CrawlResult> CrawlPageAsync(string url, string foundOn, int depth, string userAgent, CancellationToken ct = default)
     {
         var crawlRequest = new CrawlResult
         {
             CacheDurationMinutes = 0,
             RequestPath = url,
+            FoundUrl = foundOn,
             Iteration = depth,
             Depth = depth
         };
@@ -131,7 +133,7 @@ public class SiteCrawler : ISiteCrawler
             crawlRequest = new CrawlResult(response)
             {
                 Depth = depth,
-                FoundUrl = url
+                FoundUrl = foundOn
             };
         }
         catch (HttpRequestException ex)
@@ -162,7 +164,7 @@ public class SiteCrawler : ISiteCrawler
     /// </summary>
     private void EnqueueNewLinks(
         CrawlResult crawlResult,
-        ConcurrentQueue<(string Url, int Depth)> linksToCrawl,
+        ConcurrentQueue<(string Url, int Depth, string FoundOn)> linksToCrawl,
         ConcurrentDictionary<string, CrawlResult> crawlResults,
         CrawlerOptions options)
     {
@@ -175,7 +177,7 @@ public class SiteCrawler : ISiteCrawler
         {
             try
             {
-                var normalizedLink = NormalizeUrl(crawlLink);
+                var normalizedLink = SiteCrawlerHelpers.NormalizeUrl(crawlLink);
 
                 // Skip if already crawled or in queue, or if depth would exceed max
                 if (string.IsNullOrEmpty(normalizedLink) ||
@@ -193,7 +195,7 @@ public class SiteCrawler : ISiteCrawler
                     continue;
                 }
 
-                linksToCrawl.Enqueue((normalizedLink, crawlResult.Depth + 1));
+                linksToCrawl.Enqueue((normalizedLink, crawlResult.Depth + 1, crawlResult.FinalUrl ?? crawlResult.RequestPath));
             }
             catch (Exception ex)
             {
@@ -234,30 +236,6 @@ public class SiteCrawler : ISiteCrawler
             // Log but don't throw
             Console.WriteLine($"Error generating sitemap: {ex.Message}");
             return string.Empty;
-        }
-    }
-
-    /// <summary>
-    /// Normalizes URLs to avoid duplicates caused by case sensitivity or trailing slashes.
-    /// </summary>
-    private static string NormalizeUrl(string url)
-    {
-        if (string.IsNullOrWhiteSpace(url))
-        {
-            return string.Empty;
-        }
-
-        try
-        {
-            if (Uri.TryCreate(url, UriKind.Absolute, out var uri))
-            {
-                return uri.GetLeftPart(UriPartial.Path).TrimEnd('/').ToLowerInvariant() + uri.Query;
-            }
-            return url.Trim().TrimEnd('/').ToLowerInvariant();
-        }
-        catch
-        {
-            return url.Trim().TrimEnd('/').ToLowerInvariant();
         }
     }
 
@@ -311,7 +289,7 @@ public class SiteCrawler : ISiteCrawler
 
         options ??= new CrawlerOptions();
 
-        var linksToCrawl = new ConcurrentQueue<(string Url, int Depth)>();
+        var linksToCrawl = new ConcurrentQueue<(string Url, int Depth, string FoundOn)>();
         var crawlResults = new ConcurrentDictionary<string, CrawlResult>();
         var viewModel = new CrawlDomainViewModel
         {
@@ -335,14 +313,15 @@ public class SiteCrawler : ISiteCrawler
             }
 
             // Add the start URL to the queue
-            linksToCrawl.Enqueue((NormalizeUrl(startUrl), 1));
+            var normalizedStartUrl = SiteCrawlerHelpers.NormalizeUrl(startUrl);
+            linksToCrawl.Enqueue((normalizedStartUrl, 1, normalizedStartUrl));
 
             // Start crawling
             while (linksToCrawl.TryDequeue(out var item) &&
                    crawlResults.Count < options.MaxPages &&
                    !ct.IsCancellationRequested)
             {
-                var (link, depth) = item;
+                var (link, depth, foundOn) = item;
 
                 // Skip if already crawled
                 if (crawlResults.ContainsKey(link))
@@ -360,7 +339,7 @@ public class SiteCrawler : ISiteCrawler
                 await DelayRequestAsync(options.RequestDelayMs, ct).ConfigureAwait(false);
 
                 // Crawl the page
-                var crawlResult = await CrawlPageAsync(link, depth, options.UserAgent, ct).ConfigureAwait(false);
+                var crawlResult = await CrawlPageAsync(link, foundOn, depth, options.UserAgent, ct).ConfigureAwait(false);
                 crawlResults.TryAdd(link, crawlResult);
 
                 // Add new links to the queue
@@ -388,7 +367,7 @@ public class SiteCrawler : ISiteCrawler
 
         viewModel.CrawlResults = crawlResults.Values.ToList();
         viewModel.Sitemap = GenerateSitemapXml(crawlResults.Values
-            .Where(r => r.StatusCode == HttpStatusCode.OK)
+            .Where(r => r.StatusCode == HttpStatusCode.OK && !r.WasRedirected)
             .Select(result => result.RequestPath)
             .Distinct());
 
@@ -400,7 +379,7 @@ public class SiteCrawler : ISiteCrawler
     /// </summary>
     private async Task DiscoverUrlsFromSitemapAndRssAsync(
         string startUrl,
-        ConcurrentQueue<(string Url, int Depth)> linksToCrawl,
+        ConcurrentQueue<(string Url, int Depth, string FoundOn)> linksToCrawl,
         ConcurrentDictionary<string, CrawlResult> crawlResults,
         CancellationToken ct)
     {
@@ -440,7 +419,7 @@ public class SiteCrawler : ISiteCrawler
                     var addedCount = 0;
                     foreach (var url in urls)
                     {
-                        var normalizedUrl = NormalizeUrl(url);
+                        var normalizedUrl = SiteCrawlerHelpers.NormalizeUrl(url);
                         
                         // Only add if not already in queue or crawled, and is same domain
                         if (!string.IsNullOrEmpty(normalizedUrl) &&
@@ -449,7 +428,7 @@ public class SiteCrawler : ISiteCrawler
                             SiteCrawlerHelpers.IsSameDomain(normalizedUrl, startUrl))
                         {
                             // Add with depth 2 (treat as if discovered from homepage)
-                            linksToCrawl.Enqueue((normalizedUrl, 2));
+                            linksToCrawl.Enqueue((normalizedUrl, 2, discoveryUrl));
                             addedCount++;
                         }
                     }

@@ -187,6 +187,18 @@ public static class SiteCrawlerHelpers
     }
 
     /// <summary>
+    /// The address a request for <paramref name="url"/> uses: everything except the part after <c>#</c>
+    /// </summary>
+    internal static string WithoutFragment(Uri url) => url.GetComponents(UriComponents.HttpRequestUrl, UriFormat.UriEscaped);
+
+    /// <summary>
+    /// Normalizes an address for comparison. Only the fragment is removed: servers can treat
+    /// upper and lower case, and a slash at the end, as different pages
+    /// </summary>
+    internal static string NormalizeUrl(string url) =>
+        Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri) ? WithoutFragment(uri) : url?.Trim() ?? string.Empty;
+
+    /// <summary>
     /// Normalizes a link by removing query parameters and on-page links,
     /// and converting relative links to absolute using the request path as base
     /// </summary>
@@ -224,7 +236,7 @@ public static class SiteCrawlerHelpers
                 link = absoluteUri.ToString();
             }
 
-            return link.ToLowerInvariant();
+            return link;
         }
         catch (Exception)
         {

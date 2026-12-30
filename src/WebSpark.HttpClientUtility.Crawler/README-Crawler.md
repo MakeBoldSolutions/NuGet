@@ -16,7 +16,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Release: **5.8.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
-A site crawler for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
+A site crawler and broken-link checker for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility). It honours robots.txt, reads sitemaps and feeds, limits depth and pages, and reports progress over SignalR.
 
 Supports .NET 10 and .NET 11. Use the same version as the base package.
 
@@ -43,31 +43,69 @@ app.Run();
 
 The crawler has its own HTTP client, which follows redirects and keeps cookies. It does not change the `IHttpRequestResultService` your app uses.
 
+## Find broken links
+
+```csharp
+public class LinkReport(ISiteLinkChecker checker)
+{
+    public async Task WriteAsync(string url, CancellationToken ct)
+    {
+        LinkCheckReport report = await checker.CheckAsync(url, new LinkCheckOptions { MaxPages = 200 }, ct);
+
+        foreach (LinkIssue issue in report.Issues)
+        {
+            Console.WriteLine($"{issue.Kind} {issue.StatusCode} {issue.Url}");
+            Console.WriteLine($"  on {string.Join(", ", issue.FoundOn)}");
+        }
+    }
+}
+```
+
+It reads the pages of one site and requests every address they link to once: pages, images, scripts, style sheets and links to other sites. Each issue lists the pages to correct.
+
+| `Kind` | Meaning |
+|---|---|
+| `Broken` | The server answered with an error, such as 404 |
+| `Unreachable` | No answer: unknown server, certificate problem or timeout |
+| `TooManyRedirects` | Usually a circle |
+| `MissingAnchor` | The page exists, but not the part named after `#` |
+| `Invalid` | Not a valid address |
+| `MovedPermanently` | Works. Link to `FinalUrl` instead |
+| `Unverified` | The server refused, for example because it needs a sign-in or blocks automated requests |
+
+`report.HasErrors` ignores the last two. The report converts to JSON as it is.
+
+- Pages that robots.txt disallows are skipped and counted in `SkippedByRobotsTxt`. For your own site you can set `RespectRobotsTxt = false`.
+- `SkippedByLimit` is above zero when `MaxPages` or `MaxLinks` stopped the check early.
+- Pages are read without running scripts, so links and names that a script adds are not seen. A `#name` that only a script uses is reported as missing.
+- A busy server (429 or 503) is asked again after the time it gives, up to a minute.
+
+`LinkCheckOptions` also turns off checks for other sites, files or `#name` links, and takes `ExcludePatterns`.
+
 ## Crawl
 
 ```csharp
-public class SiteChecker(ISiteCrawler crawler)
+public class SiteReader(ISiteCrawler crawler)
 {
-    public async Task<List<string>> FindBrokenPagesAsync(string url, CancellationToken ct)
+    public async Task<List<string>> ListPagesAsync(string url, CancellationToken ct)
     {
         var options = new CrawlerOptions
         {
             MaxDepth = 3,
             MaxPages = 100,
-            UserAgent = "ContosoLinkChecker/1.0 (+https://contoso.com/bot)"
+            UserAgent = "ContosoReader/1.0 (+https://contoso.com/bot)"
         };
 
         CrawlDomainViewModel site = await crawler.CrawlAsync(url, options, ct);
 
         return site.CrawlResults
-            .Where(page => !page.IsSuccessStatusCode)
-            .Select(page => $"{(int)page.StatusCode} {page.RequestPath}")
+            .Select(page => $"{(int)page.StatusCode} {page.RequestPath} (from {page.FoundUrl})")
             .ToList();
     }
 }
 ```
 
-Each `CrawlResult` has the page's `StatusCode`, `Depth`, `FoundUrl` (the page that linked to it), `CrawlLinks`, `Errors` and the parsed `ResponseHtmlDocument`.
+Each `CrawlResult` has the page's `StatusCode`, `FinalUrl` (the address after redirects), `Depth`, `FoundUrl` (the page that linked to it), `CrawlLinks`, `Errors` and the parsed `ResponseHtmlDocument`.
 
 `SimpleSiteCrawler` has the same `CrawlAsync` method without SignalR progress.
 
@@ -105,7 +143,7 @@ SiteCrawlerHelpers.WriteToCsv(site.CrawlResults.Select(page => new { page.Reques
 
 ## If users choose the address
 
-The crawler follows links and redirects from your server, inside your network. If visitors can enter the URL, limit it to public addresses, or it can be pointed at internal services. The check has to happen when the connection opens, because a public page can redirect to a private address. [See how](https://nuget.makeboldspark.com/packages/http-client/examples/crawler-harvested-scenarios/).
+The crawler and the link checker follow links and redirects from your server, inside your network. If visitors can enter the URL, limit it to public addresses, or it can be pointed at internal services. The check has to happen when the connection opens, because a public page can redirect to a private address. [See how](https://nuget.makeboldspark.com/packages/http-client/examples/crawler-harvested-scenarios/).
 
 ## Links
 

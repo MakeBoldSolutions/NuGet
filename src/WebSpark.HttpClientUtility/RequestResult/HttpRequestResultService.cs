@@ -259,6 +259,7 @@ public class HttpRequestResultService(
 
         // The same request object may be sent more than once.
         httpSendResults.FailureKind = HttpFailureKind.None;
+        httpSendResults.FinalUrl = null;
 
         try
         {
@@ -321,6 +322,8 @@ public class HttpRequestResultService(
             using HttpResponseMessage response = await _httpClient
                 .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, budget.Token)
                 .ConfigureAwait(false);
+
+            httpSendResults.FinalUrl = (response.RequestMessage?.RequestUri ?? request.RequestUri)?.AbsoluteUri;
 
             // Step 5: Handle response - HttpClient automatically follows redirects when AllowAutoRedirect=true
             // The final response after following redirects is what we receive here

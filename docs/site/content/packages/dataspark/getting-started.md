@@ -6,7 +6,7 @@ tags: [docs]
 order: 10
 ---
 
-`WebSpark.DataSpark` turns CSV data into column profiles, comparisons, pivot tables and chart data. It targets .NET 10 and .NET 11, and there is nothing to register.
+`WebSpark.DataSpark` turns CSV data into column profiles, comparisons, pivot tables, pages of rows and chart data. It targets .NET 10 and .NET 11, and there is nothing to register.
 
 ## Profile, pivot and chart
 
@@ -36,9 +36,29 @@ The coefficient is null when there are fewer than three points or a column has o
 
 `ToHistogram()` counts numbers in equal ranges. Each range includes its start, and its end belongs to the next range. `ToBoxPlot()` returns the quartiles, whiskers and outliers. Quartiles match `QUARTILE.INC` in Excel. Outliers are more than 1.5 times the middle range outside the quartiles.
 
+## Show one page of rows
+
+`GetPage` filters, searches, sorts and returns one page of a large dataset. `GetDataTablesPage` does the same for the request that [DataTables](https://datatables.net/manual/server-side) sends:
+
+<!-- snippet:dataspark-page -->
+
+In ASP.NET Core, pass `name => request.Query[name]`, or `request.Form` for a POST. Every word of a search must be somewhere in the row. Blank values sort last in both directions. A page has at most 1,000 rows unless you pass a different limit.
+
+An invalid request raises an `ArgumentException`; answer it with status 400. Regular expressions are searched for as plain text.
+
+To show filter choices with counts that follow the other filters, count the filtered data: `data.Filter(others)["Region"].CountValues()`.
+
+## Percentages, order and CSV files
+
+<!-- snippet:dataspark-export -->
+
+`ShareOf` works with `Count` and `Sum`. A share is a fraction, so 0.6 means 60%.
+
+`ToCsv()` works for a dataset and for a pivot table, and `WriteCsvAsync` writes to a `TextWriter`. Text that a spreadsheet could run as a formula gets an apostrophe in front, unless you set `ProtectFormulas = false`.
+
 ## Load a file
 
-`CsvLoader.LoadAsync` reads a stream, so it works with files, uploads and HTTP responses. Text must be UTF-8 unless you set `Encoding`. The loader stops with a `CsvFormatException` instead of dropping or changing data that it cannot read.
+`CsvLoader.LoadAsync` reads a stream, so it works with files, uploads and HTTP responses. Text must be UTF-8 unless you set `Encoding`. Set `DetectDelimiter` when a file can use commas, semicolons, tabs or pipes. The loader stops with a `CsvFormatException` instead of dropping or changing data that it cannot read.
 
 ## Choose rows
 
@@ -46,6 +66,7 @@ The coefficient is null when there are fewer than three points or a column has o
 |---|---|
 | `DataFilter.Include("Region", "North", "South")` | Rows with one of the values |
 | `DataFilter.Exclude("Region", "")` | Rows with any other value; an empty string means blank |
+| `DataFilter.Contains("Product", "tea")` | Rows with the text anywhere in the value, ignoring case |
 | `DataFilter.Range("Sales", 1, null)` | Rows with a number in the range |
 
 Pass filters to `data.Filter(...)`, or set them in `PivotDefinition.Filters`. A row must match all of them.

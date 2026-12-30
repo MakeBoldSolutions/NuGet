@@ -27,11 +27,16 @@ public class TaskStreamProcessor : ITaskStreamProcessor, IDisposable
     /// <param name="logger">Optional logger for structured logging.</param>
     /// <param name="options">Configuration options.</param>
     public TaskStreamProcessor(string? name = null, ILogger? logger = null, TaskListProcessorOptions? options = null)
+        : this(name, logger, options, shared: null)
+    {
+    }
+
+    internal TaskStreamProcessor(string? name, ILogger? logger, TaskListProcessorOptions? options, SharedProcessorState? shared)
     {
         Name = name ?? "TaskStreamProcessor";
         _logger = logger;
         _options = options ?? new TaskListProcessorOptions();
-        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options);
+        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, shared);
     }
 
     /// <summary>
@@ -87,12 +92,8 @@ public class TaskStreamProcessor : ITaskStreamProcessor, IDisposable
 
         try
         {
-            // Convert task definitions to task factories
-            var taskFactories = taskList.ToDictionary(
-                td => td.Name,
-                td => td.Factory);
-
-            await foreach (var result in ProcessTasksStreamAsync(taskFactories, cancellationToken))
+            // The definitions keep their own timeouts and retry policies
+            await foreach (var result in _enhancedProcessor.StreamDefinitionsAsync(taskList, cancellationToken))
             {
                 yield return result;
             }

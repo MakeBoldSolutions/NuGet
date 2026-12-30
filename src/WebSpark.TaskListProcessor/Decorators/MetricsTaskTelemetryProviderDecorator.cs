@@ -11,6 +11,7 @@ namespace WebSpark.TaskListProcessor.Decorators;
 /// <summary>
 /// Metrics decorator for ITaskTelemetryProvider that adds metrics collection around telemetry operations.
 /// </summary>
+[Obsolete("This class only passes calls on. Use WithMetrics() on the builder or set the processor options.")]
 public class MetricsTaskTelemetryProviderDecorator : ITaskTelemetryProvider
 {
     private readonly ITaskTelemetryProvider _inner;
@@ -25,19 +26,16 @@ public class MetricsTaskTelemetryProviderDecorator : ITaskTelemetryProvider
 
     public TelemetrySummary GetTelemetrySummary()
     {
-        // TODO: Record metrics about telemetry summary generation
         return _inner.GetTelemetrySummary();
     }
 
     public HealthCheckResult PerformHealthCheck()
     {
-        // TODO: Record metrics about health check execution
         return _inner.PerformHealthCheck();
     }
 
     public async Task ExportTelemetryAsync(CancellationToken cancellationToken = default)
     {
-        // TODO: Record metrics about telemetry export
         await _inner.ExportTelemetryAsync(cancellationToken);
     }
 }

@@ -16,7 +16,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 Release: **5.8.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
-Load CSV data, summarize and compare its columns, build pivot tables, and get data that is ready for a chart. The package has no user interface and does not need a web framework or a database.
+Load CSV data, summarize and compare its columns, build pivot tables, show large tables one page at a time, and get data that is ready for a chart or a CSV file. The package has no user interface and does not need a web framework or a database.
 
 ## Install
 
@@ -80,9 +80,49 @@ double? cell = table[0, 0];
 double? average = table.GrandTotal;
 ```
 
-Choose `Count`, `CountDistinct`, `Sum`, `Average`, `Minimum` or `Maximum`. Totals are calculated from the source rows, so the total of an average is a true average.
+Choose `Count`, `CountDistinct`, `Sum`, `Average`, `Minimum`, `Maximum`, `Median` or `StandardDeviation`. Totals are calculated from the source rows, so the total of an average is a true average.
+
+- **Percentages:** set `ShareOf` to `Total`, `Row` or `Column`. A share is a fraction, so 0.25 means 25%. It works with `Count` and `Sum`, whose parts add up to the total.
+- **Order:** set `RowSort` or `ColumnSort` to `HighestTotal` or `LowestTotal`. The default is by key.
 
 A `PivotDefinition` holds no data. Save it with `System.Text.Json` to keep a view and use it again.
+
+## Show one page of rows
+
+`GetPage` filters, searches, sorts and returns one page, so a large file does not have to load in the browser:
+
+```csharp
+var page = data.GetPage(new DataPageRequest
+{
+    Search = "miss",
+    Sort = [new DataSort("Age", Descending: true)],
+    Skip = 0,
+    Take = 25
+});
+
+Console.WriteLine($"{page.MatchCount} of {page.TotalCount} rows match");
+```
+
+[DataTables](https://datatables.net/manual/server-side) needs one line in ASP.NET Core, with `serverSide: true` in the browser:
+
+```csharp
+app.MapGet("/passengers", (HttpRequest request) => data.GetDataTablesPage(name => request.Query[name]));
+```
+
+- A page has at most 1,000 rows unless you pass a different limit. This also applies when DataTables asks for all rows.
+- An invalid request raises an `ArgumentException`. Answer it with status 400.
+- Many columns make a long address. Use a POST and `request.Form` then.
+
+## Save as CSV
+
+```csharp
+string rows = data.Filter(DataFilter.Include("Sex", "female")).ToCsv();
+string totals = table.ToCsv();
+```
+
+`WriteCsvAsync` writes to a `TextWriter` instead, for large files and web responses.
+
+Text that a spreadsheet could run as a formula, such as `=1+1`, gets an apostrophe in front. Numbers such as `-5` do not change. Set `ProtectFormulas = false` when a program reads the file and needs the exact values.
 
 ## Draw a chart
 
@@ -106,6 +146,7 @@ A number column gives chart data without a pivot table:
 ## How data is read
 
 - **No silent data loss.** Rows of the wrong length, misplaced quotes and the wrong text encoding raise a `CsvFormatException`, with the line number when it is known. Set `AllowShortRows` to accept rows with missing values.
+- **The delimiter is a comma** unless you set `Delimiter`. With `DetectDelimiter`, the loader chooses a comma, semicolon, tab or pipe, and raises a `CsvFormatException` when the choice is not clear.
 - **A column is a number or date column only when every value fits.** One stray value makes it text. `NumericCount` shows how many values are numbers, and `MissingValues` treats text such as "NA" as blank.
 - **Codes stay text.** Values with leading zeros, such as `00501`, and whole numbers with more than 15 digits are not read as numbers.
 - **Dates must start with the year** unless you set `DateFormats`, because `03/04/2025` means different days in different countries.
