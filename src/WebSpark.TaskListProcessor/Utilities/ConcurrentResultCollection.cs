@@ -35,9 +35,19 @@ public class ConcurrentResultCollection<T> : IDisposable
     {
         if (_disposed) throw new ObjectDisposedException(nameof(ConcurrentResultCollection<T>));
 
-        _items.Enqueue(item);
-        while (_items.Count > _capacity && _items.TryDequeue(out _)) { }
-        Interlocked.Exchange(ref _snapshotInvalid, 1);
+        // Writers may add together, but a snapshot must not reset the invalidation flag
+        // between enqueueing an item and marking that item as a change.
+        _snapshotLock.EnterReadLock();
+        try
+        {
+            _items.Enqueue(item);
+            while (_items.Count > _capacity && _items.TryDequeue(out _)) { }
+            Interlocked.Exchange(ref _snapshotInvalid, 1);
+        }
+        finally
+        {
+            _snapshotLock.ExitReadLock();
+        }
     }
 
     /// <summary>

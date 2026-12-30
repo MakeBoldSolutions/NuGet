@@ -32,6 +32,7 @@
 - Health checks use `HealthCheckWindow`, and are healthy when no task has run.
 - When you stop reading a stream, its remaining tasks are cancelled.
 - `MaxRetainedResults` limits the memory of a processor that runs for a long time.
+- Concurrent telemetry additions cannot lose the cached snapshot's invalidation. Progress reporting and load-balancer utilization include every completed task.
 - The metrics, retry, circuit breaker and telemetry export decorator classes are obsolete, because the processor has these features itself.
 
 Other packages:
