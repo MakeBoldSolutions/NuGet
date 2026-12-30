@@ -188,12 +188,13 @@ public class SimpleSiteCrawler : ISiteCrawler
     /// Crawls a single page and returns the result.
     /// </summary>
     /// <param name="url">The URL to crawl.</param>
+    /// <param name="foundOn">The page that linked to it.</param>
     /// <param name="depth">Current depth in the crawl hierarchy.</param>
     /// <param name="userAgent">User agent string to use for the request.</param>
     /// <param name="ct">Cancellation token to stop the operation.</param>
     /// <returns>A CrawlResult containing information about the crawled page, or null if the URL is invalid.</returns>
     /// <exception cref="CrawlException">Thrown when a critical error occurs during page crawling.</exception>
-    private async Task<CrawlResult?> CrawlPageAsync(string url, int depth, string userAgent, CancellationToken ct = default)
+    private async Task<CrawlResult?> CrawlPageAsync(string url, string foundOn, int depth, string userAgent, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(url))
         {
@@ -205,7 +206,7 @@ public class SimpleSiteCrawler : ISiteCrawler
         {
             RequestPath = url,
             Depth = depth,
-            FoundUrl = url,
+            FoundUrl = foundOn,
             Id = Guid.NewGuid().GetHashCode()
         };
 
@@ -228,6 +229,7 @@ public class SimpleSiteCrawler : ISiteCrawler
 
             var response = await httpClient.GetAsync(url, ct).ConfigureAwait(false);
             crawlResult.StatusCode = response.StatusCode;
+            crawlResult.FinalUrl = response.RequestMessage?.RequestUri?.AbsoluteUri;
 
             if (response.IsSuccessStatusCode)
             {
@@ -280,33 +282,6 @@ public class SimpleSiteCrawler : ISiteCrawler
     }
 
     /// <summary>
-    /// Normalizes URLs to avoid duplicates caused by case sensitivity or trailing slashes.
-    /// </summary>
-    /// <param name="url">The URL to normalize.</param>
-    /// <returns>The normalized URL.</returns>
-    private static string NormalizeUrl(string url)
-    {
-        if (string.IsNullOrWhiteSpace(url))
-        {
-            return string.Empty;
-        }
-
-        try
-        {
-            if (Uri.TryCreate(url, UriKind.Absolute, out var uri))
-            {
-                return uri.GetLeftPart(UriPartial.Path).TrimEnd('/').ToLowerInvariant() + uri.Query;
-            }
-
-            return url.Trim().TrimEnd('/').ToLowerInvariant();
-        }
-        catch
-        {
-            return url.Trim().TrimEnd('/').ToLowerInvariant();
-        }
-    }
-
-    /// <summary>
     /// Saves HTML content to disk.
     /// </summary>
     /// <param name="result">The crawl result containing the HTML content to save.</param>
@@ -338,7 +313,7 @@ public class SimpleSiteCrawler : ISiteCrawler
             string safeFileName = GetSafeFileName(result.RequestPath, directoryPath);
             string filePath = Path.Combine(directoryPath, safeFileName);
 
-            string updatedHtmlContent = ResolveRelativeLinks(result.ResponseResults, result.RequestPath);
+            string updatedHtmlContent = ResolveRelativeLinks(result.ResponseResults, result.FinalUrl ?? result.RequestPath);
 
             // Validate HTML if required
             var validationMessages = ValidateHtml(updatedHtmlContent);
@@ -531,9 +506,9 @@ public class SimpleSiteCrawler : ISiteCrawler
                 LoggingUtility.SanitizeUrl(startUrl), estimatedMemoryMb);
         }
 
-        var crawledURLs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var linksToCrawl = new ConcurrentQueue<(string Url, int Depth, int Priority)>();
-        var crawlResults = new ConcurrentDictionary<string, CrawlResult>(StringComparer.OrdinalIgnoreCase);
+        var crawledURLs = new HashSet<string>(StringComparer.Ordinal);
+        var linksToCrawl = new ConcurrentQueue<(string Url, int Depth, int Priority, string FoundOn)>();
+        var crawlResults = new ConcurrentDictionary<string, CrawlResult>(StringComparer.Ordinal);
 
         var viewModel = new CrawlDomainViewModel
         {
@@ -548,8 +523,8 @@ public class SimpleSiteCrawler : ISiteCrawler
             await InitializeDomainAsync(startUrl, options, ct).ConfigureAwait(false);
 
             // Add start URL to queue
-            string normalizedStartUrl = NormalizeUrl(startUrl);
-            linksToCrawl.Enqueue((normalizedStartUrl, 1, 1)); // Priority 1 (highest) for start URL
+            string normalizedStartUrl = SiteCrawlerHelpers.NormalizeUrl(startUrl);
+            linksToCrawl.Enqueue((normalizedStartUrl, 1, 1, normalizedStartUrl)); // Priority 1 (highest) for start URL
 
             // Track number of URLs processed at each depth level for logging
             var depthStats = new ConcurrentDictionary<int, int>();
@@ -565,7 +540,7 @@ public class SimpleSiteCrawler : ISiteCrawler
             {
                 if (linksToCrawl.TryDequeue(out var item))
                 {
-                    var (url, depth, _) = item;
+                    var (url, depth, _, foundOn) = item;
 
                     // Skip if already crawled
                     if (crawledURLs.Contains(url))
@@ -595,7 +570,7 @@ public class SimpleSiteCrawler : ISiteCrawler
                     await DelayRequestAsync(currentDelay, ct).ConfigureAwait(false);
 
                     // Crawl the page
-                    var result = await CrawlPageAsync(url, depth, options.UserAgent, ct).ConfigureAwait(false);
+                    var result = await CrawlPageAsync(url, foundOn, depth, options.UserAgent, ct).ConfigureAwait(false);
                     if (result != null)
                     {
                         // Update timeout tracking
@@ -681,7 +656,7 @@ public class SimpleSiteCrawler : ISiteCrawler
         if (crawlResults.Any())
         {
             viewModel.Sitemap = GenerateSitemapXml(crawlResults.Values
-                .Where(r => r.StatusCode == HttpStatusCode.OK)
+                .Where(r => r.StatusCode == HttpStatusCode.OK && !r.WasRedirected)
                 .Select(r => r.RequestPath));
         }
 
@@ -704,7 +679,7 @@ public class SimpleSiteCrawler : ISiteCrawler
         int depth,
         HashSet<string> crawledURLs,
         ConcurrentDictionary<string, CrawlResult> crawlResults,
-        ConcurrentQueue<(string Url, int Depth, int Priority)> linksToCrawl,
+        ConcurrentQueue<(string Url, int Depth, int Priority, string FoundOn)> linksToCrawl,
         CrawlerOptions options,
         CancellationToken ct)
     {
@@ -718,7 +693,7 @@ public class SimpleSiteCrawler : ISiteCrawler
 
             if (batch.Count >= batchSize)
             {
-                await ProcessLinkBatch(batch, depth, crawledURLs, crawlResults, linksToCrawl, options, ct).ConfigureAwait(false);
+                await ProcessLinkBatch(batch, result.FinalUrl ?? result.RequestPath, depth, crawledURLs, crawlResults, linksToCrawl, options, ct).ConfigureAwait(false);
                 batch.Clear();
             }
         }
@@ -726,7 +701,7 @@ public class SimpleSiteCrawler : ISiteCrawler
         // Process any remaining links
         if (batch.Count > 0)
         {
-            await ProcessLinkBatch(batch, depth, crawledURLs, crawlResults, linksToCrawl, options, ct).ConfigureAwait(false);
+            await ProcessLinkBatch(batch, result.FinalUrl ?? result.RequestPath, depth, crawledURLs, crawlResults, linksToCrawl, options, ct).ConfigureAwait(false);
         }
     }
 
@@ -734,6 +709,7 @@ public class SimpleSiteCrawler : ISiteCrawler
     /// Process a batch of links found on a crawled page.
     /// </summary>
     /// <param name="batch">Batch of URLs to process.</param>
+    /// <param name="foundOn">The page that contains the links.</param>
     /// <param name="depth">The current depth in the crawl hierarchy.</param>
     /// <param name="crawledURLs">Set of URLs that have already been crawled.</param>
     /// <param name="crawlResults">Dictionary of crawl results.</param>
@@ -743,10 +719,11 @@ public class SimpleSiteCrawler : ISiteCrawler
     /// <returns>A task representing the asynchronous operation.</returns>
     private async Task ProcessLinkBatch(
         List<string> batch,
+        string foundOn,
         int depth,
         HashSet<string> crawledURLs,
         ConcurrentDictionary<string, CrawlResult> crawlResults,
-        ConcurrentQueue<(string Url, int Depth, int Priority)> linksToCrawl,
+        ConcurrentQueue<(string Url, int Depth, int Priority, string FoundOn)> linksToCrawl,
         CrawlerOptions options,
         CancellationToken ct)
     {
@@ -761,7 +738,7 @@ public class SimpleSiteCrawler : ISiteCrawler
                         break;
                     }
 
-                    var normalizedUrl = NormalizeUrl(foundUrl);
+                    var normalizedUrl = SiteCrawlerHelpers.NormalizeUrl(foundUrl);
 
                     // Skip if empty or already processed
                     if (string.IsNullOrEmpty(normalizedUrl) ||
@@ -782,7 +759,7 @@ public class SimpleSiteCrawler : ISiteCrawler
                     int priority = CalculateUrlPriority(normalizedUrl, depth);
 
                     // Add to queue with priority
-                    linksToCrawl.Enqueue((normalizedUrl, depth + 1, priority));
+                    linksToCrawl.Enqueue((normalizedUrl, depth + 1, priority, foundOn));
                 }
                 catch (Exception ex)
                 {

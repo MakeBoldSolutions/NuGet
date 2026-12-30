@@ -1,5 +1,14 @@
 # Make Bold Solutions package releases
 
+## Next release — Broken links
+
+- `WebSpark.HttpClientUtility.Crawler` can check a site for broken links with `ISiteLinkChecker`. It covers pages, files, links to other sites, redirects and `#name` links, and lists the pages that contain each broken link.
+- Both crawlers now read a redirected page's links from the address it moved to. Before, they looked for them on the original site and reported pages that never existed.
+- Both crawlers keep links as written: upper and lower case, the part after `?`, a slash at the end, and characters such as `'`. **Check your limits:** addresses that differ only in these now count as separate pages, so a crawl can reach `MaxPages` sooner.
+- `CrawlResult.FoundUrl` is now the page that linked to the result, as documented. It was the result's own address.
+- `HttpRequestResult` has `FinalUrl`, the address after redirects.
+- Generated sitemaps leave out addresses that redirect.
+
 ## 5.7.0 — Compare columns
 
 - `WebSpark.DataSpark` can compare two columns with `data.Compare("Age", "Fare")`. Two number columns give a correlation and trend line, a number and a category give statistics for each group, and two categories give a table of counts. Rows with a blank in either column are left out and counted.

@@ -16,7 +16,7 @@ public class CrawlResult : HttpRequestResult<string>
     public List<string> Errors { get; } = [];
 
     /// <summary>
-    /// The URL that was found during crawling
+    /// The page that linked to this one. For the start page, its own address
     /// </summary>
     public string FoundUrl { get; set; } = string.Empty;
 
@@ -24,6 +24,13 @@ public class CrawlResult : HttpRequestResult<string>
     /// The depth of this crawl result in the crawl tree (1 = initial page)
     /// </summary>
     public int Depth { get; set; }
+
+    /// <summary>
+    /// True when the page answered from another address than the one requested
+    /// </summary>
+    internal bool WasRedirected =>
+        FinalUrl is not null && FinalUrl != RequestPath &&
+        Uri.TryCreate(RequestPath, UriKind.Absolute, out var requested) && requested.AbsoluteUri != FinalUrl;
 
     /// <summary>
     /// Initializes a new instance of the CrawlResult class
@@ -49,6 +56,7 @@ public class CrawlResult : HttpRequestResult<string>
         RequestBody = crawlResponse.RequestBody;
         RequestHeaders = crawlResponse.RequestHeaders;
         RequestPath = crawlResponse.RequestPath;
+        FinalUrl = crawlResponse.FinalUrl;
         RequestMethod = crawlResponse.RequestMethod;
         Iteration = crawlResponse.Iteration;
         CacheDurationMinutes = crawlResponse.CacheDurationMinutes;
@@ -83,25 +91,18 @@ public class CrawlResult : HttpRequestResult<string>
             try
             {
                 _responseLinks.Clear();
-                if (ResponseHtmlDocument != null)
+                if (ResponseHtmlDocument is { } document && Uri.TryCreate(FinalUrl ?? RequestPath, UriKind.Absolute, out var pageUrl))
                 {
-                    foreach (var link in ResponseHtmlDocument.DocumentNode
-                        .Descendants("a")
-                        .Select(a => SiteCrawlerHelpers.RemoveQueryAndOnPageLinks(
-                            a.GetAttributeValue("href", string.Empty), RequestPath))
-                        .Where(link => !string.IsNullOrWhiteSpace(link)))
+                    foreach (var target in HtmlLinkReader.ReadLinks(document, pageUrl)
+                        .Where(link => link.IsPage && link.Target is not null)
+                        .Select(link => link.Target!))
                     {
-                        if (_responseLinks.Contains(link))
+                        var link = SiteCrawlerHelpers.WithoutFragment(target);
+                        if (!_responseLinks.Contains(link) &&
+                            SiteCrawlerHelpers.IsValidLink(target.GetLeftPart(UriPartial.Path)) &&
+                            SiteCrawlerHelpers.IsSameDomain(link, RequestPath))
                         {
-                            continue;
-                        }
-
-                        if (SiteCrawlerHelpers.IsValidLink(link))
-                        {
-                            if (SiteCrawlerHelpers.IsSameDomain(link, RequestPath))
-                            {
-                                _responseLinks.Add(link);
-                            }
+                            _responseLinks.Add(link);
                         }
                     }
                 }
