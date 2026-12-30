@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using WebSpark.Bootswatch;
 using WebSpark.Bootswatch.Provider;
 using WebSpark.Bootswatch.Services;
+using WebSpark.DataSpark;
 using WebSpark.HttpClientUtility;
 using WebSpark.HttpClientUtility.Crawler;
 using WebSpark.HttpClientUtility.OpenTelemetry;
@@ -32,13 +33,14 @@ static class DocumentationExamples
         await ThemesAsync();
         BundledThemes();
         TailwindThemes();
+        DataSpark();
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
         Slurper();
         var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("var answer = 42;", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
         if (!highlighted.Contains("token")) throw new InvalidOperationException("PrismSpark highlighting failed.");
-        Console.WriteLine("Documentation examples passed for all ten packages without external network calls.");
+        Console.WriteLine("Documentation examples passed for all eleven packages without external network calls.");
     }
 
     static void Slurper()
@@ -140,6 +142,32 @@ static class DocumentationExamples
         var chosen = TailwindThemeCatalog.Find(savedChoice) ?? TailwindThemeCatalog.All[0];
         #endregion
         Require(chosen.Name == "Gazette", "Tailwind theme choice");
+    }
+
+    static void DataSpark()
+    {
+        #region dataspark
+        var data = CsvLoader.Parse("""
+            Region,Product,Sales
+            North,Tea,120
+            North,Coffee,80
+            South,Tea,0
+            South,Coffee,200
+            """, new CsvLoadOptions { Name = "sales" });
+
+        foreach (var column in data.Profile().Columns)
+            Console.WriteLine($"{column.Name}: {column.Kind}, {column.DistinctCount} different values");
+
+        var table = data.Pivot(new PivotDefinition
+        {
+            Rows = ["Region"],
+            Columns = ["Product"],
+            Value = "Sales",
+            Aggregate = Aggregate.Sum
+        });
+        var chart = table.ToChartData();
+        #endregion
+        Require(table.GrandTotal == 400 && chart.Labels.Count == 2 && chart.Series[1].Name == "Tea" && chart.Series[1].Values[1] == 0, "DataSpark pivot");
     }
 
     static async Task TasksAsync()

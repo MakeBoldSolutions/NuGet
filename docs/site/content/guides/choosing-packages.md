@@ -17,6 +17,7 @@ Each package is published separately. Shared release numbers describe the tested
 | Task scheduling, concurrency and progress | WebSpark.TaskListProcessor | [Task processing](/packages/task-list-processor/) |
 
 | XML, JSON, CSV and structured HTML extraction | WebSpark.Slurper | [Slurper](/packages/slurper/) |
+| CSV profiling, pivot tables and chart data | WebSpark.DataSpark | [DataSpark](/packages/dataspark/) |
 
 ## Companion dependencies
 

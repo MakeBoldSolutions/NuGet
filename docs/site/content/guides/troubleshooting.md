@@ -6,7 +6,7 @@ tags: [docs]
 
 ## Package restore or framework mismatch
 
-Use the same suite version for selected packages. The version documented here is **{{ site.version }}**. Six libraries target .NET 10 and .NET 11; Bootswatch uses a compatible .NET 10 assembly.
+Use the same suite version for selected packages. The version documented here is **{{ site.version }}**. Nine libraries target .NET 10 and .NET 11; Bootswatch uses a compatible .NET 10 assembly.
 
 If NuGet reports a downgrade involving Microsoft.Extensions packages, inspect direct package references in your application. A direct older version can override the dependency group selected for your target framework.
 
