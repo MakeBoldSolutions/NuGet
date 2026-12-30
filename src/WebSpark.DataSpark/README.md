@@ -9,7 +9,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.DataSpark/LICENSE.txt)
 [![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
 
-[Documentation](https://nuget.makeboldspark.com/packages/dataspark/) | [API reference](https://nuget.makeboldspark.com/api/dataspark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/Home/Packages)
+[Documentation](https://nuget.makeboldspark.com/packages/dataspark/) | [API reference](https://nuget.makeboldspark.com/api/dataspark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/data)
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 

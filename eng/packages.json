@@ -118,7 +118,7 @@
       ],
       "docsSlug": "dataspark",
       "description": "CSV loading, column profiles, filters, pivot tables and chart-ready data.",
-      "demoPath": "/Home/Packages"
+      "demoPath": "/data"
     }
   ]
 }

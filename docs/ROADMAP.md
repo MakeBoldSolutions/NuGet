@@ -31,7 +31,6 @@ The older Data Analysis Demo drew chart images on the server with Microsoft Char
 
 ### Demonstration
 
-DemoSite owns the demonstration, in a `/data` area.
+DemoSite owns the [demonstration](https://demo.makeboldspark.com/data).
 
 - Before using PivotTable.js there, check that it and jQuery UI work with the site's jQuery 4.
-- When the demonstration is live, change `demoPath` in `eng/packages.json` and the demo link in the root README.
