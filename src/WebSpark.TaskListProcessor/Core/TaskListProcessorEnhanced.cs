@@ -602,6 +602,9 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         try
         {
+            // Cancelled tasks free their slots one by one, so a waiting task can get one before its own wait is cancelled.
+            cancellationToken.ThrowIfCancellationRequested();
+
             // Check circuit breaker
             if (_circuitBreaker?.ShouldReject() == true)
             {

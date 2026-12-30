@@ -114,7 +114,7 @@ public sealed class SchedulingAndExportTests
         await foreach (var _ in processor.ProcessTasksStreamAsync(tasks)) break;
         await WaitAsync(() => cancelled == started - 1);
         await Task.Delay(100);
-        Assert.IsTrue(started < 20, $"{started} tasks started.");
+        Assert.IsTrue(started <= 6, $"{started} tasks started, but only four can run at once.");
     }
 
     private static List<TaskDefinition> Definitions(int count) =>
