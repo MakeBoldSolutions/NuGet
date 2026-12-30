@@ -21,7 +21,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 {
     private readonly ILogger? _logger;
     private readonly TaskListProcessorOptions _options;
-    private readonly ConcurrentResultCollection<ITaskResult> _taskResults = new();
+    private readonly ConcurrentResultCollection<ITaskResult> _taskResults;
     private readonly SharedProcessorState _shared;
     private readonly bool _ownsShared;
     private readonly ConcurrentResultCollection<TaskTelemetry> _telemetry;
@@ -58,6 +58,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         _concurrencyLimiter = new SemaphoreSlim(_options.MaxConcurrentTasks, _options.MaxConcurrentTasks);
 
+        _taskResults = new ConcurrentResultCollection<ITaskResult>(_options.MaxRetainedResults);
         _ownsShared = shared is null;
         _shared = shared ?? new SharedProcessorState(_options);
         _telemetry = _shared.Telemetry;
@@ -413,6 +414,10 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
         IReadOnlyCollection<TaskDefinition> definitions,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
+        // Cancelled when the caller stops reading, or the remaining tasks would wait forever for room in the channel.
+        var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var token = stop.Token;
+
         // Use Channel for high-performance producer-consumer pattern
         var channel = Channel.CreateBounded<EnhancedTaskResult<object>>(
             new BoundedChannelOptions(Math.Clamp(definitions.Count, 1, 100))
@@ -430,7 +435,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
         {
             try
             {
-                var tasks = definitions.Select(definition => ProduceResultAsync(definition, writer, cancellationToken));
+                var tasks = definitions.Select(definition => ProduceResultAsync(definition, writer, token));
 
                 await Task.WhenAll(tasks).SafeAwait();
             }
@@ -438,12 +443,24 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             {
                 writer.Complete();
             }
-        }, cancellationToken);
+        }, CancellationToken.None);
 
         // Consume results as they're produced
-        await foreach (var result in reader.ReadAllAsync(cancellationToken))
+        var finished = false;
+        try
         {
-            yield return result;
+            await foreach (var result in reader.ReadAllAsync(cancellationToken).ConfigureAwait(false))
+            {
+                yield return result;
+            }
+
+            finished = true;
+        }
+        finally
+        {
+            if (!finished) stop.Cancel();
+            // Observes the cancellation, and does not make the caller wait for tasks that ignore it.
+            _ = producerTask.ContinueWith(task => { _ = task.Exception; stop.Dispose(); }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
         }
 
         // Ensure producer completed
@@ -467,10 +484,10 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
     /// Gets comprehensive telemetry summary statistics.
     /// </summary>
     /// <returns>Summary of telemetry data.</returns>
-    public TelemetrySummary GetTelemetrySummary()
-    {
-        var telemetryList = _telemetry.GetSnapshot();
+    public TelemetrySummary GetTelemetrySummary() => Summarize(_telemetry.GetSnapshot());
 
+    private static TelemetrySummary Summarize(IReadOnlyCollection<TaskTelemetry> telemetryList)
+    {
         if (!telemetryList.Any())
         {
             return new TelemetrySummary();
@@ -499,11 +516,12 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
             return new HealthCheckResult(true, "Health checking disabled");
         }
 
-        var summary = GetTelemetrySummary();
         var healthOptions = _options.HealthCheckOptions;
+        var since = DateTimeOffset.UtcNow - healthOptions.HealthCheckWindow;
+        var summary = Summarize([.. _telemetry.GetSnapshot().Where(record => record.Timestamp >= since)]);
 
-        // Check success rate
-        if (summary.SuccessRate < healthOptions.MinSuccessRate * 100)
+        // Check success rate. Without recent work there is nothing to judge.
+        if (summary.TotalTasks > 0 && summary.SuccessRate < healthOptions.MinSuccessRate * 100)
         {
             return new HealthCheckResult(false, $"Success rate {summary.SuccessRate:F1}% below threshold {healthOptions.MinSuccessRate * 100:F1}%");
         }
@@ -642,7 +660,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
                 taskResult.ErrorMessage,
                 taskResult.IsSuccessful);
 
-            _telemetry.Add(telemetry);
+            _shared.AddTelemetry(telemetry);
             if (_options.EnableMetrics) TaskListProcessorMetrics.Record(TaskListName, taskResult);
             _taskResults.Add(taskResult);
 
@@ -872,7 +890,7 @@ public class TaskListProcessorEnhanced : IDisposable, IAsyncDisposable
 
         try
         {
-            await _options.TelemetryExporter.ExportAsync(_telemetry.GetSnapshot(), cancellationToken).SafeAwait();
+            await _shared.ExportAsync(cancellationToken).SafeAwait();
             _logger?.LogDebug("Telemetry exported successfully to '{ExporterName}'", _options.TelemetryExporter.Name);
         }
         catch (Exception ex)

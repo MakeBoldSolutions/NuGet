@@ -20,6 +20,12 @@
 - `TaskDefinition.RetryPolicy` and `ContinueOnTaskFailure = false` work.
 - With a dependency resolver, a task waits for its dependencies to finish. Before, it only started after them.
 - Tasks that an open circuit rejects are in the results, as failed tasks.
+- `AdvancedTaskScheduler` runs every task. It lost tasks when more were waiting than could run at once.
+- The `LeastLoaded` strategy spreads a batch. It gave the whole batch to one processor before.
+- Exporters receive each telemetry record once, not the full history after every batch. `HttpTelemetryExporter` accepts an `Authorization` header.
+- Health checks use `HealthCheckWindow`, and are healthy when no task has run.
+- When you stop reading a stream, its remaining tasks are cancelled.
+- `MaxRetainedResults` limits the memory of a processor that runs for a long time.
 - The metrics, retry, circuit breaker and telemetry export decorator classes are obsolete, because the processor has these features itself.
 
 Other packages:

@@ -278,6 +278,9 @@ public class TaskListProcessorBuilder
         if (_options.DefaultTaskTimeout <= TimeSpan.Zero)
             validationResults.Add("DefaultTaskTimeout must be positive");
 
+        if (_options.MaxRetainedResults is <= 0)
+            validationResults.Add("MaxRetainedResults must be greater than 0");
+
         if (validationResults.Any())
         {
             throw new InvalidOperationException($"Invalid configuration: {string.Join(", ", validationResults)}");

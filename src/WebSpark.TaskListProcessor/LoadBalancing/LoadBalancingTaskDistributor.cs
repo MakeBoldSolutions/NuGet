@@ -12,7 +12,6 @@ namespace WebSpark.TaskListProcessor.LoadBalancing
     {
         private readonly List<TaskListProcessorEnhanced> _processors;
         private readonly LoadBalancingStrategy _strategy;
-        private readonly object _lock = new();
         private bool _disposed;
 
         /// <summary>
@@ -125,9 +124,12 @@ namespace WebSpark.TaskListProcessor.LoadBalancing
                     break;
 
                 case LoadBalancingStrategy.LeastLoaded:
+                    // Count what this call hands out too, or one processor would get everything.
+                    var loads = _processors.Select(processor => processor.Telemetry.Count).ToArray();
                     foreach (var task in tasks)
                     {
-                        var leastLoadedIndex = GetLeastLoadedProcessorIndex();
+                        var leastLoadedIndex = Array.IndexOf(loads, loads.Min());
+                        loads[leastLoadedIndex]++;
                         distribution[leastLoadedIndex].Tasks.Add(task);
                     }
                     break;
@@ -147,18 +149,6 @@ namespace WebSpark.TaskListProcessor.LoadBalancing
             }
 
             return distribution;
-        }
-
-        private int GetLeastLoadedProcessorIndex()
-        {
-            lock (_lock)
-            {
-                var utilizations = GetProcessorUtilization();
-                return utilizations
-                    .Select((util, index) => new { Utilization = util, Index = index })
-                    .OrderBy(x => x.Utilization.TasksProcessed)
-                    .First().Index;
-            }
         }
 
         private void DistributeWeightedRoundRobin(

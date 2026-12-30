@@ -14,10 +14,18 @@ namespace WebSpark.TaskListProcessor.Utilities;
 public class ConcurrentResultCollection<T> : IDisposable
 {
     private readonly ConcurrentQueue<T> _items = new();
+    private readonly int _capacity;
     private readonly ReaderWriterLockSlim _snapshotLock = new(LockRecursionPolicy.NoRecursion);
     private volatile T[]? _cachedSnapshot;
     private volatile int _snapshotInvalid = 1;
     private bool _disposed;
+
+    /// <summary>Creates a collection without a limit.</summary>
+    public ConcurrentResultCollection() : this(null) { }
+
+    /// <summary>Creates a collection that drops its oldest items above a limit.</summary>
+    /// <param name="capacity">The most items to keep, or null for no limit.</param>
+    public ConcurrentResultCollection(int? capacity) => _capacity = capacity ?? int.MaxValue;
 
     /// <summary>
     /// Adds an item to the collection.
@@ -28,6 +36,7 @@ public class ConcurrentResultCollection<T> : IDisposable
         if (_disposed) throw new ObjectDisposedException(nameof(ConcurrentResultCollection<T>));
 
         _items.Enqueue(item);
+        while (_items.Count > _capacity && _items.TryDequeue(out _)) { }
         Interlocked.Exchange(ref _snapshotInvalid, 1);
     }
 

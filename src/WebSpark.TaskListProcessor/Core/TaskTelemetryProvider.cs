@@ -17,6 +17,7 @@ public class TaskTelemetryProvider : ITaskTelemetryProvider, IDisposable
     private readonly ILogger? _logger;
     private readonly TaskListProcessorOptions _options;
     private readonly TaskListProcessorEnhanced _enhancedProcessor;
+    private readonly SharedProcessorState _shared;
     private bool _disposed;
 
     /// <summary>
@@ -35,7 +36,8 @@ public class TaskTelemetryProvider : ITaskTelemetryProvider, IDisposable
         Name = name ?? "TaskTelemetryProvider";
         _logger = logger;
         _options = options ?? new TaskListProcessorOptions();
-        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, shared);
+        _shared = shared ?? new SharedProcessorState(_options);
+        _enhancedProcessor = new TaskListProcessorEnhanced(Name, _logger, _options, _shared);
     }
 
     /// <summary>
@@ -109,7 +111,7 @@ public class TaskTelemetryProvider : ITaskTelemetryProvider, IDisposable
         {
             if (_options.TelemetryExporter != null && _options.EnableDetailedTelemetry)
             {
-                await _options.TelemetryExporter.ExportAsync(Telemetry, cancellationToken);
+                await _shared.ExportAsync(cancellationToken);
                 _logger?.LogInformation("Telemetry export completed successfully");
             }
             else

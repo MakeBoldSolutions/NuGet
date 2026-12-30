@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics.Metrics;
 using WebSpark.TaskListProcessor.Models;
 using WebSpark.TaskListProcessor.Options;
@@ -11,9 +12,38 @@ namespace WebSpark.TaskListProcessor.Core;
 /// </summary>
 internal sealed class SharedProcessorState(TaskListProcessorOptions options) : IDisposable
 {
-    public ConcurrentResultCollection<TaskTelemetry> Telemetry { get; } = new();
+    public ConcurrentResultCollection<TaskTelemetry> Telemetry { get; } = new(options.MaxRetainedResults);
+
+    private readonly ConcurrentQueue<TaskTelemetry> _notExported = new();
 
     public CircuitBreaker? CircuitBreaker { get; } = options.CircuitBreakerOptions is { } breaker ? new(breaker) : null;
+
+    private bool Exports => options.EnableDetailedTelemetry && options.TelemetryExporter is { IsEnabled: true };
+
+    public void AddTelemetry(TaskTelemetry telemetry)
+    {
+        Telemetry.Add(telemetry);
+        if (Exports) _notExported.Enqueue(telemetry);
+    }
+
+    /// <summary>Exports what was not exported before. After an error, the same records are tried again next time.</summary>
+    public async Task ExportAsync(CancellationToken cancellationToken)
+    {
+        if (!Exports) return;
+        var records = new List<TaskTelemetry>();
+        while (_notExported.TryDequeue(out var record)) records.Add(record);
+        if (records.Count == 0) return;
+        try
+        {
+            await options.TelemetryExporter!.ExportAsync(records, cancellationToken).ConfigureAwait(false);
+        }
+        catch
+        {
+            // Keep the newest ones when there is a limit, so a broken exporter cannot fill the memory.
+            foreach (var record in records.TakeLast(options.MaxRetainedResults ?? int.MaxValue)) _notExported.Enqueue(record);
+            throw;
+        }
+    }
 
     public void Dispose() => Telemetry.Dispose();
 }

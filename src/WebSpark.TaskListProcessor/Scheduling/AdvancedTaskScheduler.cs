@@ -8,13 +8,14 @@ namespace WebSpark.TaskListProcessor.Scheduling
     /// <summary>
     /// Advanced task scheduler with priority and load balancing support.
     /// </summary>
-    public class AdvancedTaskScheduler
+    public class AdvancedTaskScheduler : IDisposable
     {
         private readonly TaskSchedulingStrategy _strategy;
         private readonly int _maxConcurrency;
-        private readonly SemaphoreSlim _concurrencyLimiter;
+        private readonly object _lock = new();
         private readonly ConcurrentQueue<ScheduledTask> _taskQueue = new();
-        private readonly ConcurrentDictionary<string, TaskExecutionSlot> _executionSlots = new();
+        private readonly List<ScheduledTask> _waiting = [];
+        private int _runningCount;
         private readonly Timer _schedulerTimer;
         private volatile bool _isRunning;
 
@@ -25,9 +26,9 @@ namespace WebSpark.TaskListProcessor.Scheduling
         /// <param name="maxConcurrency">Maximum concurrent tasks.</param>
         public AdvancedTaskScheduler(TaskSchedulingStrategy strategy, int maxConcurrency)
         {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxConcurrency);
             _strategy = strategy;
             _maxConcurrency = maxConcurrency;
-            _concurrencyLimiter = new SemaphoreSlim(maxConcurrency, maxConcurrency);
             _schedulerTimer = new Timer(ProcessScheduledTasks, null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
         }
 
@@ -73,37 +74,41 @@ namespace WebSpark.TaskListProcessor.Scheduling
         /// <returns>Scheduler statistics.</returns>
         public SchedulerStats GetStats()
         {
-            return new SchedulerStats
+            lock (_lock)
             {
-                QueuedTasks = _taskQueue.Count,
-                RunningTasks = _executionSlots.Count,
-                AvailableSlots = _maxConcurrency - _executionSlots.Count,
-                Strategy = _strategy
-            };
+                return new SchedulerStats
+                {
+                    QueuedTasks = _taskQueue.Count + _waiting.Count,
+                    RunningTasks = _runningCount,
+                    AvailableSlots = _maxConcurrency - _runningCount,
+                    Strategy = _strategy
+                };
+            }
+        }
+
+        /// <summary>Stops starting tasks. Tasks that are already running continue.</summary>
+        public void Dispose()
+        {
+            Stop();
+            _schedulerTimer.Dispose();
+            GC.SuppressFinalize(this);
         }
 
         private void ProcessScheduledTasks(object? state)
         {
             if (!_isRunning) return;
 
-            var availableTasks = new List<ScheduledTask>();
-
-            // Collect available tasks
-            while (_taskQueue.TryDequeue(out var task) && availableTasks.Count < _maxConcurrency)
+            // The strategy orders everything that waits. Tasks without a free slot stay for the next round.
+            List<ScheduledTask> starting;
+            lock (_lock)
             {
-                availableTasks.Add(task);
+                while (_taskQueue.TryDequeue(out var task)) _waiting.Add(task);
+                starting = ApplySchedulingStrategy(_waiting).Take(_maxConcurrency - _runningCount).ToList();
+                foreach (var task in starting) _waiting.Remove(task);
+                _runningCount += starting.Count;
             }
 
-            if (!availableTasks.Any()) return;
-
-            // Apply scheduling strategy
-            var orderedTasks = ApplySchedulingStrategy(availableTasks);
-
-            // Execute tasks based on available slots
-            foreach (var task in orderedTasks.Take(_maxConcurrency - _executionSlots.Count))
-            {
-                _ = ExecuteTaskAsync(task);
-            }
+            foreach (var task in starting) _ = Task.Run(() => ExecuteTaskAsync(task));
         }
 
         private List<ScheduledTask> ApplySchedulingStrategy(List<ScheduledTask> tasks)
@@ -120,38 +125,28 @@ namespace WebSpark.TaskListProcessor.Scheduling
 
         private async Task ExecuteTaskAsync(ScheduledTask scheduledTask)
         {
-            await _concurrencyLimiter.WaitAsync();
-
-            var slot = new TaskExecutionSlot
-            {
-                TaskName = scheduledTask.Definition.Name,
-                StartTime = DateTimeOffset.UtcNow,
-                EstimatedCompletion = DateTimeOffset.UtcNow + scheduledTask.EstimatedDuration
-            };
-
-            _executionSlots.TryAdd(scheduledTask.Definition.Name, slot);
-
             try
             {
                 scheduledTask.StartTime = DateTimeOffset.UtcNow;
                 scheduledTask.Status = TaskStatus.Running;
 
-                var result = await scheduledTask.Definition.Factory(CancellationToken.None);
+                using var timeout = new CancellationTokenSource();
+                if (scheduledTask.Definition.Timeout is { } limit) timeout.CancelAfter(limit);
+                var result = await scheduledTask.Definition.Factory(timeout.Token);
 
+                scheduledTask.Result = result;
                 scheduledTask.CompletionTime = DateTimeOffset.UtcNow;
                 scheduledTask.Status = TaskStatus.RanToCompletion;
-                scheduledTask.Result = result;
             }
             catch (Exception ex)
             {
+                scheduledTask.Exception = ex;
                 scheduledTask.CompletionTime = DateTimeOffset.UtcNow;
                 scheduledTask.Status = TaskStatus.Faulted;
-                scheduledTask.Exception = ex;
             }
             finally
             {
-                _executionSlots.TryRemove(scheduledTask.Definition.Name, out _);
-                _concurrencyLimiter.Release();
+                lock (_lock) _runningCount--;
             }
         }
     }

@@ -37,6 +37,12 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
     public bool EnableProgressReporting { get; set; } = false;
 
     /// <summary>
+    /// Gets or sets how many results and telemetry records to keep, or null to keep all of them. The oldest are dropped first.
+    /// Set it for a processor that runs as long as the application, or its memory use keeps growing.
+    /// </summary>
+    public int? MaxRetainedResults { get; set; }
+
+    /// <summary>
     /// Gets or sets whether to measure every task with the meter named <see cref="Core.TaskListProcessorMetrics.MeterName"/>.
     /// </summary>
     public bool EnableMetrics { get; set; }
@@ -116,6 +122,9 @@ public class TaskListProcessorOptions : IValidateOptions<TaskListProcessorOption
 
         if (options.DefaultTaskTimeout <= TimeSpan.Zero)
             failures.Add("DefaultTaskTimeout must be positive");
+
+        if (options.MaxRetainedResults is <= 0)
+            failures.Add("MaxRetainedResults must be greater than 0");
 
         if (options.MaxQueueSize <= 0)
             failures.Add("MaxQueueSize must be greater than 0");

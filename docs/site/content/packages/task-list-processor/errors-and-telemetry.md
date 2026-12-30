@@ -24,6 +24,8 @@ Configure circuit-breaker options when repeated failures should stop admitting m
 
 `Telemetry` contains task measurements, and `CurrentProgress` exposes operation progress. Detailed telemetry and optional exporters are controlled by the processor options.
 
-Retained per-task data consumes memory. Choose the detail level and result lifetime for your workload, and avoid placing credentials or real sensitive payloads into telemetry metadata.
+An exporter receives each record once. After a failed export, the same records are sent again next time. Health checks judge the work inside `HealthCheckWindow`, and are healthy when there was none.
+
+Retained per-task data consumes memory. Set `MaxRetainedResults` for a processor that runs as long as your application, such as a registered one; the oldest results are dropped first. Choose the detail level and result lifetime for your workload, and avoid placing credentials or real sensitive payloads into telemetry metadata.
 
 Use [the API reference](/api/task-list-processor/) for error models, retry policies, circuit-breaker options and exporters.

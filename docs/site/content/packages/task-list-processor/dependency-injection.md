@@ -25,6 +25,7 @@ The registration adds the processor, batch/streaming interfaces, telemetry provi
 | DependencyResolver | Supplies dependency ordering and validation |
 | RetryPolicy | Repeats the factory of a failed task; `TaskDefinition.RetryPolicy` overrides it |
 | CircuitBreakerOptions | Rejects tasks for a while after repeated failures |
+| MaxRetainedResults | Limits how many results and telemetry records stay in memory; no limit by default |
 | EnableMetrics | Measures every task with the `WebSpark.TaskListProcessor` meter |
 
 Use [the API reference](/api/task-list-processor/) for defaults and the complete options surface.
