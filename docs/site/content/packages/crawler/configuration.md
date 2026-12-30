@@ -24,7 +24,7 @@ LinkCheckReport report = await checker.CheckAsync("https://example.com/", new Li
 
 `Broken`, `Unreachable`, `TooManyRedirects`, `MissingAnchor` and `Invalid` are errors. `MovedPermanently` links work but should be updated. `Unverified` means the server refused to answer an automated request.
 
-Scripts do not run, so a `#name` that only a script uses is reported as missing. The report counts what robots.txt or a limit left out.
+Scripts do not run. A `#name` that a script on the page mentions counts as working, but one that only a separate script file uses is reported as missing. The report counts what robots.txt or a limit left out.
 
 ## Public user-entered addresses
 

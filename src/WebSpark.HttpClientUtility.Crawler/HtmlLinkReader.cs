@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using HtmlAgilityPack;
 
 namespace WebSpark.HttpClientUtility.Crawler;
@@ -6,8 +7,12 @@ namespace WebSpark.HttpClientUtility.Crawler;
 internal sealed record HtmlLink(string Text, Uri? Target, bool IsPage);
 
 /// <summary>Reads the links and anchors of a page the way a browser does.</summary>
-internal static class HtmlLinkReader
+internal static partial class HtmlLinkReader
 {
+    // "#recent" in a script, also as part of a selector such as a[href="#recent"].
+    [GeneratedRegex("""["'`]#([^"'`\s]+)["'`]""")]
+    private static partial Regex ScriptAnchor();
+
     // Relations that name a server or a service, not a file to load.
     private static readonly string[] NotAFile = ["preconnect", "dns-prefetch", "pingback", "edituri", "profile"];
 
@@ -50,7 +55,7 @@ internal static class HtmlLinkReader
         }
     }
 
-    /// <summary>The names that a <c>#name</c> link can point to.</summary>
+    /// <summary>The names that a <c>#name</c> link can point to, including those that a script on the page handles itself, such as tabs and filters.</summary>
     public static HashSet<string> ReadAnchors(HtmlDocument document)
     {
         var anchors = new HashSet<string>(StringComparer.Ordinal);
@@ -60,6 +65,10 @@ internal static class HtmlLinkReader
             if (node.Name == "a")
             {
                 anchors.Add(Value(node, "name"));
+            }
+            else if (node.Name == "script")
+            {
+                anchors.UnionWith(ScriptAnchor().Matches(node.InnerText).Select(match => match.Groups[1].Value));
             }
         }
 

@@ -150,6 +150,20 @@ public class SiteLinkCheckerTests
     }
 
     [TestMethod]
+    public async Task Anchors_ThatAScriptOnThePageHandlesAreNotMissing()
+    {
+        var site = new FakeSite().Page(Home, """
+            <a href='#recent'>x</a><a href='#popular'>x</a><a href='#lost'>x</a>
+            <script>
+              switch (location.hash) { case "#recent": show(); }
+              $('a[href="#popular"]').addClass('active'); // lost
+            </script>
+            """);
+
+        Assert.AreEqual(Home + "#lost", Only(await CheckAsync(site)).Url);
+    }
+
+    [TestMethod]
     public async Task Anchors_AreCheckedAfterARedirect()
     {
         var site = new FakeSite()

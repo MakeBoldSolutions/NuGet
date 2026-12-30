@@ -13,7 +13,10 @@ export default function (config) {
   for (const name of ["favicon.ico", "favicon.svg", "CNAME", ".nojekyll", "robots.txt"]) {
     config.addPassthroughCopy({ [path.join(input, name)]: name });
   }
-  config.setLibrary("md", markdownIt({ html: true, linkify: true, typographer: false }).use(anchor, {
+  config.setLibrary("md", markdownIt({ html: true, linkify: true, typographer: false }).use((md) => {
+    // Names such as NuGet.org are text. Only complete addresses become links.
+    md.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
+  }).use(anchor, {
     slugify: text => text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s+/g, "-")
   }));
   config.addCollection("docs", api => api.getFilteredByTag("docs").sort((a, b) =>

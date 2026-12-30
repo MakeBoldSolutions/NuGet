@@ -39,8 +39,8 @@ public sealed class LinkCheckOptions
     public bool CheckFiles { get; set; } = true;
 
     /// <summary>
-    /// Check that <c>#name</c> links to pages of this site have something to point to. Names that a script adds
-    /// after the page loads are reported as missing. Default true.
+    /// Check that <c>#name</c> links to pages of this site have something to point to. A name in a script on the
+    /// page itself counts, because the script then handles the link. Names in separate script files are reported as missing. Default true.
     /// </summary>
     public bool CheckAnchors { get; set; } = true;
 
