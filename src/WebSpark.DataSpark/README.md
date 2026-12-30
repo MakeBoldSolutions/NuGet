@@ -1,0 +1,95 @@
+# WebSpark.DataSpark
+
+<!-- package-branding:start -->
+[![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
+
+Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+
+[![NuGet](https://img.shields.io/nuget/v/WebSpark.DataSpark.svg)](https://www.nuget.org/packages/WebSpark.DataSpark/)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.DataSpark/LICENSE.txt)
+[![Build](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml/badge.svg)](https://github.com/MakeBoldSolutions/NuGet/actions/workflows/ci.yml)
+
+[Documentation](https://nuget.makeboldspark.com/packages/dataspark/) | [API reference](https://nuget.makeboldspark.com/api/dataspark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/Home/Packages)
+
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+
+Release: **5.6.0**. Install only the packages your application needs.
+<!-- package-branding:end -->
+
+Load CSV data, summarize its columns, build pivot tables, and get data that is ready for a chart. The package has no user interface and does not need a web framework or a database.
+
+## Install
+
+```sh
+dotnet add package WebSpark.DataSpark --version 5.6.0
+```
+
+Targets **.NET 10 and .NET 11**. There is nothing to register.
+
+## Load and summarize
+
+```csharp
+using WebSpark.DataSpark;
+
+await using var file = File.OpenRead("titanic.csv");
+var data = await CsvLoader.LoadAsync(file, new CsvLoadOptions { Name = "Titanic" });
+
+foreach (var column in data.Profile().Columns)
+    Console.WriteLine($"{column.Name}: {column.Kind}, {column.Minimum} to {column.Maximum}, {column.BlankCount} blank");
+```
+
+Each column profile has the type, lowest and highest value, blank and distinct counts, and most and least common value. Number columns also have the sum, mean, median and standard deviation.
+
+## Build a pivot table
+
+```csharp
+var table = data.Pivot(new PivotDefinition
+{
+    Name = "Survival by sex and class",
+    Rows = ["Sex"],
+    Columns = ["Pclass"],
+    Value = "Survived",
+    Aggregate = Aggregate.Average,
+    Filters = [DataFilter.Range("Age", 18, null)]
+});
+
+double? cell = table[0, 0];
+double? average = table.GrandTotal;
+```
+
+Choose `Count`, `CountDistinct`, `Sum`, `Average`, `Minimum` or `Maximum`. Totals are calculated from the source rows, so the total of an average is a true average.
+
+A `PivotDefinition` holds no data. Save it with `System.Text.Json` to keep a view and use it again.
+
+## Draw a chart
+
+`table.ToChartData()` returns labels and series for any chart library. For example, after sending it to the browser as JSON, Chart.js needs one small step:
+
+```js
+new Chart(canvas, {
+  type: "bar",
+  data: {
+    labels: chart.labels,
+    datasets: chart.series.map(s => ({ label: s.name, data: s.values }))
+  }
+});
+```
+
+## How data is read
+
+- **No silent data loss.** Rows of the wrong length, misplaced quotes and the wrong text encoding raise a `CsvFormatException`, with the line number when it is known. Set `AllowShortRows` to accept rows with missing values.
+- **A column is a number or date column only when every value fits.** One stray value makes it text. `NumericCount` shows how many values are numbers, and `MissingValues` treats text such as "NA" as blank.
+- **Codes stay text.** Values with leading zeros, such as `00501`, and whole numbers with more than 15 digits are not read as numbers.
+- **Dates must start with the year** unless you set `DateFormats`, because `03/04/2025` means different days in different countries.
+- **Blank is not zero.** Blank values are left out of every calculation. Zero and negative numbers are included.
+
+## Using it on a website
+
+- The whole dataset is held in memory. Set `MaxRows`, and limit the size of uploads. `IsTruncated` tells you when rows were left out.
+- A pivot table is limited to 100,000 cells unless you pass a different limit.
+- Values are returned exactly as they appear in the file. Encode them when you show them; Razor does this for you.
+- The package never opens files by name. Check any file name that comes from a visitor before you open it.
+
+## License
+
+MIT. CSV parsing uses [CsvHelper](https://joshclose.github.io/CsvHelper/), a separate package under MS-PL or Apache 2.0.

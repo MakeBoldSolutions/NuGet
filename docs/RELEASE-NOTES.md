@@ -1,5 +1,12 @@
 # Make Bold Solutions package releases
 
+## 5.6.0 — CSV analysis
+
+- Add `WebSpark.DataSpark` as the eleventh package. It loads CSV data, profiles columns, filters rows, builds pivot tables and returns chart-ready data. It has no user interface.
+- Pivot definitions and filters convert to JSON, so an application can save views.
+- The loader reports malformed rows and the wrong text encoding instead of dropping or changing data.
+- The other ten packages have no code changes.
+
 ## 5.5.0 — Tailwind CSS themes
 
 - Add `WebSpark.TailwindThemes` as the tenth package. It has three Tailwind CSS themes: Blueprint, Gazette and Make Bold Cards. Your site serves each one as a single stylesheet, with no Node.js build.

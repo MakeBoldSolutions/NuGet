@@ -1,6 +1,6 @@
 # Make Bold Solutions NuGet Packages Constitution
 
-Ten NuGet packages, maintained and released together.
+Eleven NuGet packages, maintained and released together.
 
 ## Core Principles
 

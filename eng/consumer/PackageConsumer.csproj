@@ -14,6 +14,7 @@
     <PackageReference Include="WebSpark.HttpClientUtility.Testing" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.Bootswatch" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.Slurper" Version="[$(SuiteVersion)]" />
+    <PackageReference Include="WebSpark.DataSpark" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.TailwindThemes" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.TaskListProcessor" Version="[$(SuiteVersion)]" />
     <PackageReference Include="WebSpark.PrismSpark" Version="[$(SuiteVersion)]" />

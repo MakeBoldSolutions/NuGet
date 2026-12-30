@@ -9,6 +9,7 @@
     <Project Path="src/WebSpark.HttpClientUtility.OpenTelemetry/WebSpark.HttpClientUtility.OpenTelemetry.csproj" />
     <Project Path="src/WebSpark.HttpClientUtility.Testing/WebSpark.HttpClientUtility.Testing.csproj" />
     <Project Path="src/WebSpark.TailwindThemes/WebSpark.TailwindThemes.csproj" />
+    <Project Path="src/WebSpark.DataSpark/WebSpark.DataSpark.csproj" />
     <Project Path="src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -19,6 +20,7 @@
     <Project Path="tests/WebSpark.HttpClientUtility.Test/WebSpark.HttpClientUtility.Test.csproj" />
     <Project Path="tests/WebSpark.HttpClientUtility.Crawler.Test/WebSpark.HttpClientUtility.Crawler.Test.csproj" />
     <Project Path="tests/WebSpark.TailwindThemes.Tests/WebSpark.TailwindThemes.Tests.csproj" />
+    <Project Path="tests/WebSpark.DataSpark.Tests/WebSpark.DataSpark.Tests.csproj" />
     <Project Path="tests/TaskListProcessing.Tests/TaskListProcessing.Tests.csproj" />
   </Folder>
 </Solution>
