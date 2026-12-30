@@ -283,26 +283,31 @@ public class TaskListProcessorEnhancedErrorTests
         var processor = CreateProcessor();
         await processor.InitializeAsync();
 
+        // The slow task finishes only after the fast one, so running them one at a
+        // time, slow first, would time out. This does not depend on machine speed.
+        var fastFinished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var tasks = new Dictionary<string, Func<CancellationToken, Task<object?>>>
         {
-            ["very_fast"] = ct => Task.FromResult<object?>("immediate"),
-            ["fast"] = async ct => { await Task.Delay(10, ct); return "fast result"; },
-            ["medium"] = async ct => { await Task.Delay(100, ct); return "medium result"; },
-            ["slow"] = async ct => { await Task.Delay(200, ct); return "slow result"; }
+            ["slow"] = async ct =>
+            {
+                await fastFinished.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
+                return "slow result";
+            },
+            ["immediate"] = ct => Task.FromResult<object?>("immediate"),
+            ["fast"] = async ct =>
+            {
+                await Task.Delay(10, ct);
+                fastFinished.SetResult();
+                return "fast result";
+            }
         };
 
         // Act
-        var startTime = DateTime.UtcNow;
         await processor.ProcessTasksAsync(tasks);
-        var endTime = DateTime.UtcNow;
 
         // Assert
-        Assert.AreEqual(4, processor.TaskResults.Count);
+        Assert.AreEqual(3, processor.TaskResults.Count);
         Assert.IsTrue(processor.TaskResults.All(r => r.IsSuccessful));
-
-        // Should complete in reasonable time (not sum of all delays due to concurrency)
-        var elapsedTime = endTime - startTime;
-        Assert.IsTrue(elapsedTime < TimeSpan.FromSeconds(1)); // Should be much faster than 310ms sum
     }
 
     [TestMethod]
