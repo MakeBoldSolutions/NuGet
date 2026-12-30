@@ -22,8 +22,26 @@ using WebSpark.TaskListProcessor.Models;
 
 static class DocumentationExamples
 {
+    private static void Barcode()
+    {
+        #region barcode
+        var generator = new WebSpark.Barcode.BarcodeGenerator();
+        var barcode = generator.Generate("03600029145", new()
+        {
+            Symbology = WebSpark.Barcode.BarcodeSymbology.UpcA,
+            ModuleSize = 3
+        });
+        var svg = barcode.ToSvg("Product barcode");
+        var png = barcode.ToPng();
+        // barcode.Value is "036000291452", including its calculated check digit.
+        #endregion
+        if (barcode.Value != "036000291452" || !svg.Contains("<svg") || png[0] != 137)
+            throw new InvalidOperationException("Barcode documentation example failed.");
+    }
+
     public static async Task VerifyAsync()
     {
+        Barcode();
         foreach (var address in new[] { "127.0.0.1", "10.0.0.1", "169.254.169.254", "::1", "::ffff:127.0.0.1" })
             if (PublicNetworkOnly.IsPublic(IPAddress.Parse(address))) throw new InvalidOperationException("Private sample destination was allowed.");
         foreach (var address in new[] { "8.8.8.8", "2606:4700:4700::1111" })
@@ -41,7 +59,7 @@ static class DocumentationExamples
         Slurper();
         var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("var answer = 42;", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
         if (!highlighted.Contains("token")) throw new InvalidOperationException("PrismSpark highlighting failed.");
-        Console.WriteLine("Documentation examples passed for all eleven packages without external network calls.");
+        Console.WriteLine("Documentation examples passed for all twelve packages without external network calls.");
     }
 
     static void Slurper()

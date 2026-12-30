@@ -1,5 +1,11 @@
 # Make Bold Solutions package releases
 
+## 5.8.0 — Barcode generation (unreleased)
+
+- Add `WebSpark.Barcode` as the twelfth package, targeting .NET 10 and .NET 11. It generates twelve formats as SVG and PNG using ZXing.Net encoding and fully managed rendering.
+- Add strict format validation, retail check-digit calculation, protected quiet zones, integer module sizes, accessible SVG titles and bounded image sizes.
+- Add a DemoSite playground, format gallery and product QR example at `/barcode`. See DemoSite's barcode retirement guide for the hostname cutover; publishing this suite alone does not retire the old host.
+
 ## 5.7.0 — Compare columns
 
 - `WebSpark.DataSpark` can compare two columns with `data.Compare("Age", "Fare")`. Two number columns give a correlation and trend line, a number and a category give statistics for each group, and two categories give a table of counts. Rows with a blank in either column are left out and counted.

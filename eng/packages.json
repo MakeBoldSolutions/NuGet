@@ -119,6 +119,17 @@
       "docsSlug": "dataspark",
       "description": "CSV loading, column profiles, filters, pivot tables and chart-ready data.",
       "demoPath": "/data"
+    },
+    {
+      "id": "WebSpark.Barcode",
+      "project": "src/WebSpark.Barcode/WebSpark.Barcode.csproj",
+      "frameworks": [
+        "net10.0",
+        "net11.0"
+      ],
+      "docsSlug": "barcode",
+      "description": "Cross-platform barcode and QR Code generation with validated inputs, SVG and PNG output.",
+      "demoPath": "/barcode"
     }
   ]
 }

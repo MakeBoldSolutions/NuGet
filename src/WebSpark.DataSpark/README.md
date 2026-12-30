@@ -13,7 +13,7 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.7.0**. Install only the packages your application needs.
+Release: **5.8.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Load CSV data, summarize and compare its columns, build pivot tables, and get data that is ready for a chart. The package has no user interface and does not need a web framework or a database.
@@ -21,7 +21,7 @@ Load CSV data, summarize and compare its columns, build pivot tables, and get da
 ## Install
 
 ```sh
-dotnet add package WebSpark.DataSpark --version 5.7.0
+dotnet add package WebSpark.DataSpark --version 5.8.0
 ```
 
 Targets **.NET 10 and .NET 11**. There is nothing to register.

@@ -18,6 +18,7 @@ Each package is published separately. Shared release numbers describe the tested
 
 | XML, JSON, CSV and structured HTML extraction | WebSpark.Slurper | [Slurper](/packages/slurper/) |
 | CSV profiling, pivot tables and chart data | WebSpark.DataSpark | [DataSpark](/packages/dataspark/) |
+| Barcode and QR Code generation as SVG or PNG | WebSpark.Barcode | [Barcode](/packages/barcode/) |
 
 ## Companion dependencies
 

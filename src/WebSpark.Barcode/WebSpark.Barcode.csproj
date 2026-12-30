@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(SuiteRoot)eng/keys/WebSpark.snk</AssemblyOriginatorKeyFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>true</IsPackable>
+    <PackageId>WebSpark.Barcode</PackageId>
+    <Title>WebSpark.Barcode - Cross-platform Barcodes and QR Codes</Title>
+    <Description>Generate barcodes and QR codes as SVG and PNG with validated inputs, automatic retail check digits and integer module sizing. Fully managed rendering on .NET 10 and .NET 11.</Description>
+    <PackageTags>barcode;qrcode;svg;png;code128;ean;upc;datamatrix;aztec;pdf417</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ZXing.Net" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="NOTICE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/WebSpark.Barcode/WebSpark.Barcode.csproj" />
     <Project Path="src/WebSpark.PrismSpark/WebSpark.PrismSpark.csproj" />
     <Project Path="src/WebSpark.Slurper/WebSpark.Slurper.csproj" />
     <Project Path="src/ApiTestSpark/ApiTestSpark.csproj" />
@@ -13,6 +14,7 @@
     <Project Path="src/WebSpark.TaskListProcessor/WebSpark.TaskListProcessor.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/WebSpark.Barcode.Tests/WebSpark.Barcode.Tests.csproj" />
     <Project Path="tests/WebSpark.PrismSpark.Tests/WebSpark.PrismSpark.Tests.csproj" />
     <Project Path="tests/WebSpark.Slurper.Tests/WebSpark.Slurper.Tests.csproj" />
     <Project Path="tests/ApiTestSpark.Tests/ApiTestSpark.Tests.csproj" />

@@ -25,6 +25,7 @@ var suiteVersion = Assembly.GetExecutingAssembly().GetName().Version;
 using var manifest = JsonDocument.Parse(await File.ReadAllTextAsync(args.Single()));
 var expectedCommit = manifest.RootElement.GetProperty("packages")[0].GetProperty("commit").GetString();
 var assemblies = new[] {
+    typeof(WebSpark.Barcode.BarcodeGenerator).Assembly,
     typeof(ApiTestSparkExtensions).Assembly,
     typeof(HttpRequestResult<>).Assembly,
     typeof(ISiteCrawler).Assembly,
@@ -37,7 +38,7 @@ var assemblies = new[] {
     typeof(WebSpark.TailwindThemes.TailwindThemeCatalog).Assembly,
     typeof(WebSpark.DataSpark.CsvLoader).Assembly
 };
-Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 11, "Eleven separate package assemblies load");
+Check(assemblies.Select(a => a.GetName().Name).Distinct().Count() == 12, "Twelve separate package assemblies load");
 Check(assemblies.All(a => a.GetName().Version == suiteVersion), "All assembly versions match the suite");
 Check(assemblies.All(a => a.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.EndsWith("+" + expectedCommit) == true), "Packed assemblies match the source commit in the release manifest");
 
@@ -85,6 +86,8 @@ Check(result.IsSuccessful, "The packed task processor executes a synthetic task 
 
 var highlighted = new WebSpark.PrismSpark.Highlighting.HtmlHighlighter().Highlight("public class Sample { }", WebSpark.PrismSpark.LanguageGrammars.CSharp, "csharp");
 Check(highlighted.Contains("token") && highlighted.Contains("Sample"), "The packed PrismSpark highlights C# code");
+var barcode = new WebSpark.Barcode.BarcodeGenerator().Generate("03600029145", new() { Symbology = WebSpark.Barcode.BarcodeSymbology.UpcA });
+Check(barcode.Value == "036000291452" && barcode.ToSvg().Contains("<svg") && barcode.ToPng()[0] == 137, "The packed Barcode calculates check digits and renders SVG and PNG without native graphics");
 Console.WriteLine($"Package consumer passed on {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}.");
 
 public sealed record Payload(int Value);

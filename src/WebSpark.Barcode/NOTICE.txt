@@ -1,0 +1,11 @@
+WebSpark.Barcode
+Copyright (c) 2026 Mark Hazleton and Make Bold Solutions. MIT licensed.
+
+The playground and product QR demonstrations were inspired by
+https://github.com/MakeBoldSolutions/barcodelib at commit
+b635139bd62b0744940e4ded667659fe59c61f7d (Brad Barnhill and contributors).
+This is a new API; no BarcodeLib source files are included.
+
+Barcode encoding is provided by the separate ZXing.Net dependency, by Michael
+Jahn and contributors, a port of ZXing by the ZXing authors. ZXing.Net is
+distributed under Apache-2.0: https://github.com/micjahn/ZXing.Net/blob/master/COPYING
