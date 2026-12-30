@@ -21,6 +21,12 @@ public sealed record CsvLoadOptions
     /// <summary>The character between values.</summary>
     public char Delimiter { get; init; } = ',';
 
+    /// <summary>
+    /// Whether to work out the delimiter from the start of the data. It can be a comma, semicolon, tab or pipe, and <see cref="Delimiter"/> is ignored.
+    /// The load stops with a <see cref="CsvFormatException"/> when more than one fits, or none does.
+    /// </summary>
+    public bool DetectDelimiter { get; init; }
+
     /// <summary>Whether the first record holds column names. When false, columns are named "Column 1", "Column 2" and so on.</summary>
     public bool HasHeader { get; init; } = true;
 

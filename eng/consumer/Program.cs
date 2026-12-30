@@ -74,6 +74,7 @@ Check(WebSpark.TailwindThemes.TailwindThemeCatalog.Find("gazette")?.Url.StartsWi
 var pivot = WebSpark.DataSpark.CsvLoader.Parse("Team,Score\nRed,0\nRed,4\nBlue,3").Pivot(new() { Rows = ["Team"], Value = "Score", Aggregate = WebSpark.DataSpark.Aggregate.Average });
 Check(pivot.RowTotals.SequenceEqual([3, 2]), "The packed DataSpark loads CSV data and pivots it");
 var comparison = WebSpark.DataSpark.CsvLoader.Parse("Hours,Score\n1,2\n2,4\n3,6").Compare("Hours", "Score");
+Check(WebSpark.DataSpark.CsvLoader.Parse("Team;Score\nRed;0\nBlue;3", new() { DetectDelimiter = true }).GetPage(new() { Search = "blue" }).MatchCount == 1, "The packed DataSpark detects the delimiter and returns a page");
 Check(comparison.Correlation?.TrendLine?.Slope == 2, "The packed DataSpark compares two columns");
 dynamic extracted = new WebSpark.Slurper.SlurperFactory().CreateJsonExtractor().Extract("{\"name\":\"Slurper\"}").First();
 Check(extracted.name.ToString() == "Slurper", "The packed Slurper extracts dynamic JSON");

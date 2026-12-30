@@ -1,8 +1,35 @@
 # Make Bold Solutions package releases
 
-## Next release — Broken links
+## Next release — Broken links, and pages of data
 
-- `WebSpark.HttpClientUtility.Crawler` can check a site for broken links with `ISiteLinkChecker`. It covers pages, files, links to other sites, redirects and `#name` links, and lists the pages that contain each broken link.
+`WebSpark.DataSpark`:
+
+- Pivot tables add `Median` and `StandardDeviation`, shares of the total, row or column (`ShareOf`), and sorting by total (`RowSort`, `ColumnSort`).
+- `GetPage()` filters, searches, sorts and returns one page of rows. `GetDataTablesPage()` answers DataTables requests with server-side processing on.
+- `ToCsv()` and `WriteCsvAsync()` save a dataset or pivot table as CSV. Text that a spreadsheet could run as a formula is protected by default.
+- `DetectDelimiter` finds out whether a comma, semicolon, tab or pipe separates the values, and stops with an error when that is not clear.
+- `DataFilter.Contains()` keeps rows that contain some text.
+- Existing code and saved views need no changes.
+
+`WebSpark.TaskListProcessor`, **check your settings:** several of them had no effect before and now work.
+
+- `AddTaskListProcessor(options => ...)` applies the options to `ITaskProcessor`, `ITaskBatchProcessor`, `ITaskStreamProcessor` and `ITaskTelemetryProvider`. Only `TaskListProcessorEnhanced` used them before.
+- `WithRetryPolicy()`, `WithCircuitBreaker()`, `WithMetrics()` and `WithTelemetryExport()` turn those features on. They did nothing before. Retries repeat a task, so make sure your tasks are safe to repeat.
+- `ITaskTelemetryProvider` reports the work of all processors in the registration. It was always empty before.
+- Retries run the factory again, also through `ITaskProcessor`, keep to the timeout on each attempt, and stop when you cancel.
+- `TaskDefinition.RetryPolicy` and `ContinueOnTaskFailure = false` work.
+- With a dependency resolver, a task waits for its dependencies to finish. Before, it only started after them.
+- Tasks that an open circuit rejects are in the results, as failed tasks.
+- The metrics, retry, circuit breaker and telemetry export decorator classes are obsolete, because the processor has these features itself.
+
+Other packages:
+
+- `WebSpark.Slurper` no longer depends on the `System.Text.Json` package, which is part of .NET.
+- `ApiTestSpark` has updated browser libraries.
+
+`WebSpark.HttpClientUtility.Crawler`:
+
+- `ISiteLinkChecker` checks a site for broken links. It covers pages, files, links to other sites, redirects and `#name` links, and lists the pages that contain each broken link.
 - Both crawlers now read a redirected page's links from the address it moved to. Before, they looked for them on the original site and reported pages that never existed.
 - Both crawlers keep links as written: upper and lower case, the part after `?`, a slash at the end, and characters such as `'`. **Check your limits:** addresses that differ only in these now count as separate pages, so a crawl can reach `MaxPages` sooner.
 - `CrawlResult.FoundUrl` is now the page that linked to the result, as documented. It was the result's own address.

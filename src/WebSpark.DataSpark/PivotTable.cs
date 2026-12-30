@@ -1,8 +1,12 @@
+using System.Globalization;
+
 namespace WebSpark.DataSpark;
 
 /// <summary>The values that identify one row or column of a <see cref="PivotTable"/>.</summary>
 public sealed class PivotKey : IEquatable<PivotKey>
 {
+    internal const string Blank = "(blank)";
+
     private readonly string[] values;
 
     internal PivotKey(string[] values)
@@ -15,7 +19,7 @@ public sealed class PivotKey : IEquatable<PivotKey>
     public IReadOnlyList<string> Values { get; }
 
     /// <summary>The values as one line of text, with blank values shown as "(blank)".</summary>
-    public string Label => string.Join(" / ", values.Select(value => value.Length == 0 ? "(blank)" : value));
+    public string Label => string.Join(" / ", values.Select(value => value.Length == 0 ? Blank : value));
 
     /// <inheritdoc />
     public bool Equals(PivotKey? other) => other is not null && values.AsSpan().SequenceEqual(other.values);
@@ -58,10 +62,10 @@ public sealed class PivotTable
     /// <summary>The definition that produced this table.</summary>
     public PivotDefinition Definition { get; }
 
-    /// <summary>The row keys, in order. Numbers and dates sort by value, and blank values come last.</summary>
+    /// <summary>The row keys, in the order set by <see cref="PivotDefinition.RowSort"/>.</summary>
     public IReadOnlyList<PivotKey> Rows { get; }
 
-    /// <summary>The column keys, in the same kind of order.</summary>
+    /// <summary>The column keys, in the order set by <see cref="PivotDefinition.ColumnSort"/>.</summary>
     public IReadOnlyList<PivotKey> Columns { get; }
 
     /// <summary>The value of each row across all columns.</summary>
@@ -86,12 +90,54 @@ public sealed class PivotTable
     /// <returns>The chart data.</returns>
     public ChartData ToChartData()
     {
-        var label = Definition.Value is null ? Definition.Aggregate.ToString() : $"{Definition.Aggregate} of {Definition.Value}";
+        var label = ValueLabel;
         var series = Columns.Select((key, column) => new ChartSeries(
             Definition.Columns.Count == 0 ? label : key.Label,
             [.. Enumerable.Range(0, Rows.Count).Select(row => cells[row, column])]));
         return new(Definition.Name ?? label, label, [.. Rows.Select(key => Definition.Rows.Count == 0 ? "All" : key.Label)], [.. series]);
     }
+
+    /// <summary>Writes the table as CSV text, with a header and with totals.</summary>
+    /// <param name="options">Export options, or null for the defaults.</param>
+    /// <returns>The CSV text.</returns>
+    public string ToCsv(CsvExportOptions? options = null) => CsvExport.ToText(CreateRecords(options), options);
+
+    /// <summary>Writes the table as CSV, with a header and with totals. The writer stays open.</summary>
+    /// <param name="writer">Where to write the CSV text.</param>
+    /// <param name="options">Export options, or null for the defaults.</param>
+    /// <param name="cancellationToken">Stops the export.</param>
+    /// <returns>A task that ends when everything is written.</returns>
+    public Task WriteCsvAsync(TextWriter writer, CsvExportOptions? options = null, CancellationToken cancellationToken = default) =>
+        CsvExport.WriteAsync(writer, CreateRecords(options), options, cancellationToken);
+
+    private string ValueLabel
+    {
+        get
+        {
+            var label = string.IsNullOrEmpty(Definition.Value) ? Definition.Aggregate.ToString() : $"{Definition.Aggregate} of {Definition.Value}";
+            return Definition.ShareOf == PivotShare.None ? label : $"{label}, share of {Definition.ShareOf.ToString().ToLowerInvariant()}";
+        }
+    }
+
+    private IEnumerable<IReadOnlyList<string>> CreateRecords(CsvExportOptions? options)
+    {
+        // Without grouping columns there is one value column, and a total would only repeat it. The same goes for rows.
+        var totals = options?.IncludeTotals ?? true;
+        var totalColumn = totals && Definition.Columns.Count > 0;
+        IEnumerable<string> names = Definition.Columns.Count > 0 ? Columns.Select(key => key.Label) : [ValueLabel];
+        yield return [.. Definition.Rows, .. names, .. totalColumn ? ["Total"] : Array.Empty<string>()];
+        for (var row = 0; row < Rows.Count; row++)
+        {
+            var current = row;
+            yield return CreateRecord(Rows[row].Values.Select(value => value.Length == 0 ? PivotKey.Blank : value),
+                Enumerable.Range(0, Columns.Count).Select(column => cells[current, column]), RowTotals[row], totalColumn);
+        }
+        if (totals && Definition.Rows.Count > 0 && Rows.Count > 0)
+            yield return CreateRecord(Definition.Rows.Select((_, index) => index == 0 ? "Total" : string.Empty), ColumnTotals, GrandTotal, totalColumn);
+    }
+
+    private static string[] CreateRecord(IEnumerable<string> keys, IEnumerable<double?> values, double? total, bool totalColumn) =>
+        [.. keys, .. (totalColumn ? values.Append(total) : values).Select(value => value?.ToString(CultureInfo.InvariantCulture) ?? string.Empty)];
 
     internal static PivotTable Create(Dataset source, PivotDefinition definition, int maxCells)
     {
@@ -122,20 +168,36 @@ public sealed class PivotTable
             columnTotals[column].Add(value, index);
             grandTotal.Add(value, index);
         }
-        var rowOrder = rows.Sort();
-        var columnOrder = columns.Sort();
+        var rowValues = rowTotals.ConvertAll(total => total.Result);
+        var columnValues = columnTotals.ConvertAll(total => total.Result);
+        var total = grandTotal.Result;
+        var rowOrder = rows.Sort(definition.RowSort, rowValues);
+        var columnOrder = columns.Sort(definition.ColumnSort, columnValues);
         var cells = new double?[rowOrder.Length, columnOrder.Length];
         for (var row = 0; row < rowOrder.Length; row++)
             for (var column = 0; column < columnOrder.Length; column++)
-                cells[row, column] = groups.TryGetValue((rowOrder[row], columnOrder[column]), out var group) ? group.Result : null;
+                if (groups.TryGetValue((rowOrder[row], columnOrder[column]), out var group))
+                    cells[row, column] = Share(group.Result, definition.ShareOf switch
+                    {
+                        PivotShare.Row => rowValues[rowOrder[row]],
+                        PivotShare.Column => columnValues[columnOrder[column]],
+                        _ => total
+                    });
         return new(definition, rows.Keys(rowOrder), columns.Keys(columnOrder), cells,
-            Array.ConvertAll(rowOrder, row => rowTotals[row].Result), Array.ConvertAll(columnOrder, column => columnTotals[column].Result),
-            grandTotal.Result, data.RowCount);
+            Array.ConvertAll(rowOrder, row => Share(rowValues[row], definition.ShareOf == PivotShare.Row ? rowValues[row] : total)),
+            Array.ConvertAll(columnOrder, column => Share(columnValues[column], definition.ShareOf == PivotShare.Column ? columnValues[column] : total)),
+            Share(total, total), data.RowCount);
+
+        double? Share(double? part, double? whole) => definition.ShareOf == PivotShare.None ? part : whole is null or 0 ? null : part / whole;
     }
 
     private static DatasetColumn? CheckValueColumn(Dataset data, PivotDefinition definition)
     {
         if (!Enum.IsDefined(definition.Aggregate)) throw new ArgumentException("The pivot definition has an unknown aggregate.");
+        if (!Enum.IsDefined(definition.ShareOf)) throw new ArgumentException("The pivot definition has an unknown share.");
+        if (!Enum.IsDefined(definition.RowSort) || !Enum.IsDefined(definition.ColumnSort)) throw new ArgumentException("The pivot definition has an unknown sort order.");
+        if (definition.ShareOf != PivotShare.None && definition.Aggregate is not (Aggregate.Count or Aggregate.Sum))
+            throw new ArgumentException($"A share needs Count or Sum. The parts of {definition.Aggregate} do not add up to its total.");
         if (string.IsNullOrEmpty(definition.Value))
             return definition.Aggregate == Aggregate.Count ? null : throw new ArgumentException($"{definition.Aggregate} needs a value column.");
         var column = data[definition.Value];
@@ -160,7 +222,7 @@ public sealed class PivotTable
             return positions[key] = keys.Count - 1;
         }
 
-        public int[] Sort()
+        public int[] Sort(PivotSort sort, List<double?> totals)
         {
             var order = Enumerable.Range(0, keys.Count).ToArray();
             Array.Sort(order, (left, right) =>
@@ -172,7 +234,13 @@ public sealed class PivotTable
                 }
                 return 0;
             });
-            return order;
+            // These sorts are stable, so equal totals stay in key order.
+            return sort switch
+            {
+                PivotSort.HighestTotal => [.. order.OrderBy(position => totals[position] is null).ThenByDescending(position => totals[position])],
+                PivotSort.LowestTotal => [.. order.OrderBy(position => totals[position] is null).ThenBy(position => totals[position])],
+                _ => order
+            };
         }
 
         public PivotKey[] Keys(int[] order) => Array.ConvertAll(order, position => keys[position]);
@@ -181,6 +249,7 @@ public sealed class PivotTable
     private sealed class Accumulator(Aggregate aggregate)
     {
         private readonly HashSet<string>? distinct = aggregate == Aggregate.CountDistinct ? new(StringComparer.Ordinal) : null;
+        private readonly List<double>? numbers = aggregate is Aggregate.Median or Aggregate.StandardDeviation ? [] : null;
         private int count;
         private double sum;
         private double minimum = double.PositiveInfinity;
@@ -194,8 +263,13 @@ public sealed class PivotTable
             Aggregate.Sum => sum,
             Aggregate.Average => sum / count,
             Aggregate.Minimum => minimum,
-            _ => maximum
+            Aggregate.Maximum => maximum,
+            Aggregate.Median => Summary.Median,
+            _ => Summary.StandardDeviation
         };
+
+        // The same calculation as a column profile, so both always agree.
+        private NumberSummary Summary => NumberSummary.FromSorted([.. numbers!.Order()]);
 
         public void Add(DatasetColumn? column, int row)
         {
@@ -204,6 +278,7 @@ public sealed class PivotTable
             distinct?.Add(column!.Values[row]);
             if (column?.GetNumber(row) is not { } number) return;
             sum += number;
+            numbers?.Add(number);
             minimum = Math.Min(minimum, number);
             maximum = Math.Max(maximum, number);
         }

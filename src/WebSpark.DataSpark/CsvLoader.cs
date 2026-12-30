@@ -30,7 +30,22 @@ public static class CsvLoader
     public static Dataset Load(TextReader reader, CsvLoadOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(reader);
-        var builder = new DatasetBuilder(options ?? new CsvLoadOptions());
+        options ??= new CsvLoadOptions();
+        if (options.DetectDelimiter)
+        {
+            var buffer = new char[DelimiterDetector.SampleLength];
+            int length;
+            try
+            {
+                length = reader.ReadBlock(buffer, 0, buffer.Length);
+            }
+            catch (DecoderFallbackException exception)
+            {
+                throw NotUtf8(exception);
+            }
+            (reader, options) = Detect(reader, options, buffer.AsMemory(0, length));
+        }
+        var builder = new DatasetBuilder(options);
         using var parser = CreateParser(reader, builder.Options);
         try
         {
@@ -66,7 +81,22 @@ public static class CsvLoader
     {
         ArgumentNullException.ThrowIfNull(reader);
         cancellationToken.ThrowIfCancellationRequested();
-        var builder = new DatasetBuilder(options ?? new CsvLoadOptions());
+        options ??= new CsvLoadOptions();
+        if (options.DetectDelimiter)
+        {
+            var buffer = new char[DelimiterDetector.SampleLength];
+            int length;
+            try
+            {
+                length = await reader.ReadBlockAsync(buffer.AsMemory(), cancellationToken).ConfigureAwait(false);
+            }
+            catch (DecoderFallbackException exception)
+            {
+                throw NotUtf8(exception);
+            }
+            (reader, options) = Detect(reader, options, buffer.AsMemory(0, length));
+        }
+        var builder = new DatasetBuilder(options);
         using var parser = CreateParser(reader, builder.Options);
         try
         {
@@ -91,8 +121,16 @@ public static class CsvLoader
     {
         BadDataException => new CsvFormatException(
             $"Line {parser.RawRow} has a misplaced quote. Quote the whole value and double any quotes inside it.", parser.RawRow, exception),
-        DecoderFallbackException => new CsvFormatException(
-            "The data is not valid UTF-8. Set CsvLoadOptions.Encoding to the encoding it was saved in.", innerException: exception),
+        DecoderFallbackException => NotUtf8(exception),
         _ => null
     };
+
+    private static CsvFormatException NotUtf8(Exception exception) =>
+        new("The data is not valid UTF-8. Set CsvLoadOptions.Encoding to the encoding it was saved in.", innerException: exception);
+
+    private static (TextReader Reader, CsvLoadOptions Options) Detect(TextReader reader, CsvLoadOptions options, ReadOnlyMemory<char> sample)
+    {
+        var isComplete = sample.Length < DelimiterDetector.SampleLength;
+        return (new ReplayReader(sample, reader), options with { Delimiter = DelimiterDetector.Detect(sample.Span, isComplete) });
+    }
 }

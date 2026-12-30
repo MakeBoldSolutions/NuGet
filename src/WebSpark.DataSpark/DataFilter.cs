@@ -11,7 +11,9 @@ public enum DataFilterKind
     /// <summary>Drops rows whose value is in <see cref="DataFilter.Values"/>.</summary>
     Exclude,
     /// <summary>Keeps rows whose number is from <see cref="DataFilter.Minimum"/> to <see cref="DataFilter.Maximum"/>.</summary>
-    Range
+    Range,
+    /// <summary>Keeps rows whose value contains any of the text in <see cref="DataFilter.Values"/>, ignoring case.</summary>
+    Contains
 }
 
 /// <summary>Chooses rows by the value in one column. Filters can be saved as JSON.</summary>
@@ -23,7 +25,7 @@ public sealed record DataFilter
     /// <summary>How to choose rows.</summary>
     public DataFilterKind Kind { get; init; }
 
-    /// <summary>The exact values to include or exclude. Use an empty string for blank values.</summary>
+    /// <summary>The exact values to include or exclude, or the text to look for. Use an empty string to include or exclude blank values.</summary>
     public IReadOnlyList<string> Values { get; init; } = [];
 
     /// <summary>The lowest number to keep, or null for no lower limit.</summary>
@@ -54,6 +56,13 @@ public sealed record DataFilter
     public static DataFilter Range(string column, double? minimum, double? maximum) =>
         new() { Column = column, Kind = DataFilterKind.Range, Minimum = minimum, Maximum = maximum };
 
+    /// <summary>Keeps rows whose value contains any of these pieces of text, ignoring case.</summary>
+    /// <param name="column">The column to test.</param>
+    /// <param name="text">The text to look for.</param>
+    /// <returns>The filter.</returns>
+    public static DataFilter Contains(string column, params IEnumerable<string> text) =>
+        new() { Column = column, Kind = DataFilterKind.Contains, Values = [.. text] };
+
     internal Func<int, bool> CreateTest(Dataset dataset)
     {
         var column = dataset[Column];
@@ -62,6 +71,12 @@ public sealed record DataFilter
             if (Minimum is null && Maximum is null) throw new ArgumentException($"The range filter on '{Column}' needs a minimum or a maximum.");
             if (column.Kind is not (DataKind.Number or DataKind.Empty)) throw new ArgumentException($"The range filter needs a number column, but '{Column}' is {column.Kind}.");
             return row => column.GetNumber(row) is { } number && !(number < Minimum) && !(number > Maximum);
+        }
+        if (Kind == DataFilterKind.Contains)
+        {
+            string[] text = [.. Values ?? []];
+            if (text.Length == 0 || Array.Exists(text, string.IsNullOrEmpty)) throw new ArgumentException($"The contains filter on '{Column}' needs text to look for.");
+            return row => Array.Exists(text, part => column.Values[row].Contains(part, StringComparison.OrdinalIgnoreCase));
         }
         if (Kind is not (DataFilterKind.Include or DataFilterKind.Exclude)) throw new ArgumentException($"The filter on '{Column}' has an unknown kind.");
         var values = new HashSet<string>(Values ?? [], StringComparer.Ordinal);

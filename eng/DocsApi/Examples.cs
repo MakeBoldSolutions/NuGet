@@ -35,6 +35,7 @@ static class DocumentationExamples
         TailwindThemes();
         DataSpark();
         DataSparkCompare();
+        DataSparkPage();
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
@@ -143,6 +144,41 @@ static class DocumentationExamples
         var chosen = TailwindThemeCatalog.Find(savedChoice) ?? TailwindThemeCatalog.All[0];
         #endregion
         Require(chosen.Name == "Gazette", "Tailwind theme choice");
+    }
+
+    static void DataSparkPage()
+    {
+        #region dataspark-page
+        var data = CsvLoader.Parse(
+            "Region;Product;Sales\nNorth;Tea;120\nNorth;Coffee;80\nSouth;Tea;300",
+            new CsvLoadOptions { DetectDelimiter = true });
+
+        var page = data.GetPage(new DataPageRequest
+        {
+            Search = "tea",
+            Sort = [new DataSort("Sales", Descending: true)],
+            Take = 10
+        });
+
+        // In a web application: app.MapGet("/rows", (HttpRequest request) => ...)
+        var query = new Dictionary<string, string?> { ["draw"] = "1", ["start"] = "0", ["length"] = "10" };
+        DataTablesPage answer = data.GetDataTablesPage(name => query.GetValueOrDefault(name));
+        #endregion
+        Require(page is { MatchCount: 2, TotalCount: 3 } && page.Rows[0][2] == "300", "DataSpark page");
+        Require(answer is { Draw: 1, RecordsTotal: 3 } && answer.Data.Count == 3, "DataSpark DataTables page");
+
+        #region dataspark-export
+        var shares = data.Pivot(new PivotDefinition
+        {
+            Rows = ["Region"],
+            Value = "Sales",
+            Aggregate = Aggregate.Sum,
+            ShareOf = PivotShare.Total,
+            RowSort = PivotSort.HighestTotal
+        });
+        string csv = shares.ToCsv();
+        #endregion
+        Require(csv == "Region,\"Sum of Sales, share of total\"\r\nSouth,0.6\r\nNorth,0.4\r\nTotal,1\r\n", "DataSpark export");
     }
 
     static void DataSpark()
