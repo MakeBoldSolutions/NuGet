@@ -1,5 +1,13 @@
 # Make Bold Solutions package releases
 
+## 5.7.0 — Compare columns
+
+- `WebSpark.DataSpark` can compare two columns with `data.Compare("Age", "Fare")`. Two number columns give a correlation and trend line, a number and a category give statistics for each group, and two categories give a table of counts. Rows with a blank in either column are left out and counted.
+- Column profiles add the lower and upper quartile, the number of outliers, and the ten most common values. `CountValues()` on a column gives the full list.
+- Number columns give chart data directly: `ToHistogram()` returns ranges that start and end at round numbers, and `ToBoxPlot()` returns the box, whiskers and outliers.
+- Existing code needs no changes. A `ColumnProfile` now holds a list, so two profiles with the same values are no longer equal with `==`.
+- The other ten packages have no code changes.
+
 ## 5.6.0 — CSV analysis
 
 - Add `WebSpark.DataSpark` as the eleventh package. It loads CSV data, profiles columns, filters rows, builds pivot tables and returns chart-ready data. It has no user interface.

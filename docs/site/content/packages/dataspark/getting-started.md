@@ -6,7 +6,7 @@ tags: [docs]
 order: 10
 ---
 
-`WebSpark.DataSpark` turns CSV data into column profiles, pivot tables and chart data. It targets .NET 10 and .NET 11, and there is nothing to register.
+`WebSpark.DataSpark` turns CSV data into column profiles, comparisons, pivot tables and chart data. It targets .NET 10 and .NET 11, and there is nothing to register.
 
 ## Profile, pivot and chart
 
@@ -15,6 +15,26 @@ This compiled example goes from CSV text to chart data:
 <!-- snippet:dataspark -->
 
 Each pivot row becomes a chart label, and each pivot column becomes a series. A null value means there is no data, which is different from zero.
+
+## Compare two columns
+
+`Compare` chooses the method from the column types:
+
+<!-- snippet:dataspark-compare -->
+
+| Columns | Result |
+|---|---|
+| Two number columns | `Correlation`: the coefficient, a trend line and the points |
+| A number and another column | `Groups`: statistics and a box plot for each group |
+| Two other columns | `Counts`: a pivot table of row counts |
+
+Only rows with a value in both columns count, and `ExcludedRowCount` shows how many were left out. Pass `ComparisonKind.Groups` when a number is really a category, such as a priority from 1 to 4.
+
+The coefficient is null when there are fewer than three points or a column has only one value. A strong correlation does not show that one column causes the other.
+
+## Chart one column
+
+`ToHistogram()` counts numbers in equal ranges. Each range includes its start, and its end belongs to the next range. `ToBoxPlot()` returns the quartiles, whiskers and outliers. Quartiles match `QUARTILE.INC` in Excel. Outliers are more than 1.5 times the middle range outside the quartiles.
 
 ## Load a file
 

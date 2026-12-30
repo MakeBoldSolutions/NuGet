@@ -9,8 +9,8 @@
   <PropertyGroup>
     <PackageId>WebSpark.DataSpark</PackageId>
     <Title>WebSpark.DataSpark - CSV Profiling, Pivots and Chart Data</Title>
-    <Description>Load CSV data, profile its columns, filter and pivot it, and get chart-ready results on .NET 10 and .NET 11. No user interface, web framework or database required.</Description>
-    <PackageTags>csv;data-analysis;profiling;statistics;pivot;aggregation;charts;dataset</PackageTags>
+    <Description>Load CSV data, profile and compare its columns, filter and pivot it, and get chart-ready results on .NET 10 and .NET 11. No user interface, web framework or database required.</Description>
+    <PackageTags>csv;data-analysis;profiling;statistics;correlation;histogram;pivot;aggregation;charts;dataset</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

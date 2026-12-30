@@ -26,7 +26,7 @@ Package IDs, namespaces and existing signing identities are preserved. The GitHu
 
 All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
 
-**Suite 5.6.0** adds DataSpark as the eleventh package, with CSV loading, column profiles, pivot tables and chart-ready data.
+**Suite 5.7.0** adds column comparison, fuller column profiles, histograms and box plots to DataSpark.
 
 **Suite 5.5.0** adds TailwindThemes as the tenth package, with Tailwind CSS themes for the same class names as Bootswatch.
 

@@ -25,17 +25,33 @@ public sealed record ValueCount(string Value, int Count);
 /// <param name="StandardDeviation">The sample standard deviation, or null when there are fewer than two numbers.</param>
 public sealed record NumberSummary(double Minimum, double Maximum, double Sum, double Mean, double Median, double? StandardDeviation)
 {
-    internal static NumberSummary? Create(DatasetColumn column)
+    /// <summary>A quarter of the numbers are at or below this one. It can fall between two numbers, like QUARTILE.INC in Excel.</summary>
+    public double LowerQuartile { get; init; }
+
+    /// <summary>Three quarters of the numbers are at or below this one.</summary>
+    public double UpperQuartile { get; init; }
+
+    /// <summary>
+    /// The number of values more than 1.5 times the middle range (upper minus lower quartile) below the lower quartile or above the upper one.
+    /// They are unusual, not always wrong. When at least half of the numbers are the same, this can count every other number.
+    /// </summary>
+    public int OutlierCount { get; init; }
+
+    internal static NumberSummary? Create(DatasetColumn column) =>
+        column.Kind == DataKind.Number && column.SortNumbers() is { Length: > 0 } numbers ? FromSorted(numbers) : null;
+
+    internal static NumberSummary FromSorted(double[] numbers)
     {
-        if (column.Kind != DataKind.Number) return null;
-        var numbers = Enumerable.Range(0, column.Values.Count).Select(column.GetNumber).OfType<double>().Order().ToArray();
-        if (numbers.Length == 0) return null;
         var sum = numbers.Sum();
         var mean = sum / numbers.Length;
-        var middle = numbers.Length / 2;
-        var median = numbers.Length % 2 == 1 ? numbers[middle] : (numbers[middle - 1] + numbers[middle]) / 2;
         double? deviation = numbers.Length < 2 ? null : Math.Sqrt(numbers.Sum(number => (number - mean) * (number - mean)) / (numbers.Length - 1));
-        return new(numbers[0], numbers[^1], sum, mean, median, deviation);
+        var box = BoxPlot.FromSorted(numbers);
+        return new(numbers[0], numbers[^1], sum, mean, box.Median, deviation)
+        {
+            LowerQuartile = box.LowerQuartile,
+            UpperQuartile = box.UpperQuartile,
+            OutlierCount = box.Outliers.Count
+        };
     }
 }
 
@@ -54,13 +70,22 @@ public sealed record ColumnProfile(
     string Name, DataKind Kind, int BlankCount, int NumericCount, int DistinctCount,
     string? Minimum, string? Maximum, ValueCount? MostCommon, ValueCount? LeastCommon, NumberSummary? Numbers)
 {
+    /// <summary>The number of values in <see cref="TopValues"/>, unless there are fewer.</summary>
+    public const int TopValueCount = 10;
+
+    /// <summary>The values in the most rows, with the most common one first. <see cref="DatasetColumn.CountValues"/> gives a longer list.</summary>
+    public IReadOnlyList<ValueCount> TopValues { get; init; } = [];
+
     internal static ColumnProfile Create(DatasetColumn column)
     {
-        var counts = column.Values.Where(value => value.Length > 0).CountBy(value => value).Select(pair => new ValueCount(pair.Key, pair.Value)).ToArray();
+        var counts = column.CountInOrder();
         var order = Comparer<string>.Create(column.Compare);
         return new(
             column.Name, column.Kind, column.Values.Count(value => value.Length == 0), column.CountNumbers(), counts.Length,
             counts.Select(count => count.Value).Min(order), counts.Select(count => count.Value).Max(order),
-            counts.MaxBy(count => count.Count), counts.MinBy(count => count.Count), NumberSummary.Create(column));
+            counts.MaxBy(count => count.Count), counts.MinBy(count => count.Count), NumberSummary.Create(column))
+        {
+            TopValues = Array.AsReadOnly(counts.OrderByDescending(count => count.Count).Take(TopValueCount).ToArray())
+        };
     }
 }

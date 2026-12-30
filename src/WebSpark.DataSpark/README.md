@@ -13,15 +13,15 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.6.0**. Install only the packages your application needs.
+Release: **5.7.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
-Load CSV data, summarize its columns, build pivot tables, and get data that is ready for a chart. The package has no user interface and does not need a web framework or a database.
+Load CSV data, summarize and compare its columns, build pivot tables, and get data that is ready for a chart. The package has no user interface and does not need a web framework or a database.
 
 ## Install
 
 ```sh
-dotnet add package WebSpark.DataSpark --version 5.6.0
+dotnet add package WebSpark.DataSpark --version 5.7.0
 ```
 
 Targets **.NET 10 and .NET 11**. There is nothing to register.
@@ -38,7 +38,30 @@ foreach (var column in data.Profile().Columns)
     Console.WriteLine($"{column.Name}: {column.Kind}, {column.Minimum} to {column.Maximum}, {column.BlankCount} blank");
 ```
 
-Each column profile has the type, lowest and highest value, blank and distinct counts, and most and least common value. Number columns also have the sum, mean, median and standard deviation.
+Each column profile has the type, lowest and highest value, blank and distinct counts, and most and least common value. Number columns also have the sum, mean, median, quartiles, standard deviation and number of outliers. `TopValues` lists the ten most common values, and `data["Sex"].CountValues()` lists them all.
+
+## Compare two columns
+
+```csharp
+var ages = data.Compare("Age", "Fare");
+Console.WriteLine($"{ages.Correlation?.Coefficient:0.00} from {ages.UsedRowCount} rows");
+
+foreach (var group in data.Compare("Sex", "Fare").Groups!)
+    Console.WriteLine($"{group.Value}: {group.Numbers.Mean:0.00} on average");
+```
+
+The column types decide the kind of comparison:
+
+| Columns | Result |
+|---|---|
+| Two number columns | `Correlation`: the coefficient, a trend line and the points |
+| A number and another column | `Groups`: statistics and a box plot for each group |
+| Two other columns | `Counts`: a pivot table of row counts |
+
+- When a number is really a category, such as a class from 1 to 3, pass `ComparisonKind.Groups`.
+- Only rows with a value in both columns count. `ExcludedRowCount` shows how many were left out.
+- The coefficient is null when there are fewer than three points or a column has only one value.
+- A strong correlation does not show that one column causes the other.
 
 ## Build a pivot table
 
@@ -74,6 +97,11 @@ new Chart(canvas, {
   }
 });
 ```
+
+A number column gives chart data without a pivot table:
+
+- `data["Fare"].ToHistogram()` counts the values in equal ranges that start and end at round numbers. Its `ToChartData()` works with the code above.
+- `data["Fare"].ToBoxPlot()` returns the quartiles, whiskers and outliers.
 
 ## How data is read
 

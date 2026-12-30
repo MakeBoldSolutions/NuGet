@@ -11,7 +11,7 @@ The core package stays free of user interface code. Browser libraries belong in 
 [DataTables](https://datatables.net/) shows, sorts and searches tables in the browser.
 
 - **Server-side paging, sorting and searching.** Read the [request DataTables sends](https://datatables.net/manual/server-side) and return one page of rows with the total and filtered counts, so large files do not have to load in the browser. Sort by column type, as pivot keys already do. Limit the page size.
-- **Filter choices.** Return the values of a column with their row counts, for filter lists such as the SearchPanes extension.
+- **Filter choices.** `CountValues()` returns the values of a column with their row counts. Still open: counts that follow the other active filters, as the SearchPanes extension shows them.
 
 ### From PivotTable.js
 

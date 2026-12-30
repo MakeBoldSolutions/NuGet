@@ -80,4 +80,20 @@ public sealed class Dataset
     /// <exception cref="ArgumentException">The definition is incomplete or does not suit the data.</exception>
     /// <exception cref="InvalidOperationException">The result would have more than <paramref name="maxCells"/> cells.</exception>
     public PivotTable Pivot(PivotDefinition definition, int maxCells = PivotTable.DefaultMaxCells) => PivotTable.Create(this, definition, maxCells);
+
+    /// <summary>
+    /// Shows how two columns relate. Two number columns give a correlation and trend line, a number column and another column give statistics for each group,
+    /// and two other columns give a table of counts. Rows with a blank in either column are left out and counted.
+    /// </summary>
+    /// <param name="x">The first column.</param>
+    /// <param name="y">The second column.</param>
+    /// <param name="kind">
+    /// The kind of comparison, or null to choose by column type. Use <see cref="ComparisonKind.Groups"/> when a number is really a category, such as a priority from 1 to 4.
+    /// </param>
+    /// <param name="maxCells">The most groups or cells the result may have. This protects a website from columns with many different values.</param>
+    /// <returns>The comparison.</returns>
+    /// <exception cref="ArgumentException">A column does not exist or does not suit the comparison, or both are the same.</exception>
+    /// <exception cref="InvalidOperationException">The result would have more than <paramref name="maxCells"/> groups or cells.</exception>
+    public ColumnComparison Compare(string x, string y, ComparisonKind? kind = null, int maxCells = PivotTable.DefaultMaxCells) =>
+        ColumnComparison.Create(this, x, y, kind, maxCells);
 }

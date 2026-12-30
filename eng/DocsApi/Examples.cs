@@ -34,6 +34,7 @@ static class DocumentationExamples
         BundledThemes();
         TailwindThemes();
         DataSpark();
+        DataSparkCompare();
         await TasksAsync();
         await TaskDefinitionsAsync();
         TaskServices();
@@ -168,6 +169,29 @@ static class DocumentationExamples
         var chart = table.ToChartData();
         #endregion
         Require(table.GrandTotal == 400 && chart.Labels.Count == 2 && chart.Series[1].Name == "Tea" && chart.Series[1].Values[1] == 0, "DataSpark pivot");
+    }
+
+    static void DataSparkCompare()
+    {
+        #region dataspark-compare
+        var data = CsvLoader.Parse("""
+            Team,Agents,Hours
+            North,1,9
+            North,2,7
+            South,3,4
+            South,4,
+            South,5,2
+            """);
+
+        var trend = data.Compare("Agents", "Hours");
+        Console.WriteLine($"Correlation {trend.Correlation?.Coefficient:0.00} from {trend.UsedRowCount} rows");
+
+        foreach (var group in data.Compare("Team", "Hours").Groups!)
+            Console.WriteLine($"{group.Value}: {group.Numbers.Mean} hours on average");
+
+        var chart = data["Hours"].ToHistogram().ToChartData();
+        #endregion
+        Require(trend.Correlation?.Coefficient < -0.9 && trend.ExcludedRowCount == 1 && chart.Series[0].Values.Sum() == 4, "DataSpark comparison");
     }
 
     static async Task TasksAsync()

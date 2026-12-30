@@ -42,6 +42,36 @@ public sealed class DatasetColumn
     /// <returns>The date, or null when the value is blank or this is not a date column.</returns>
     public DateTime? GetDate(int row) => values[row].Length > 0 && dates is not null ? dates[row] : null;
 
+    /// <summary>Counts the rows for each different value. Blank values are left out.</summary>
+    /// <param name="limit">The most values to return, or null for all of them.</param>
+    /// <returns>The values with the most rows first. The earliest one wins a tie.</returns>
+    public IReadOnlyList<ValueCount> CountValues(int? limit = null)
+    {
+        if (limit is { } most) ArgumentOutOfRangeException.ThrowIfNegativeOrZero(most, nameof(limit));
+        return Array.AsReadOnly(CountInOrder().OrderByDescending(count => count.Count).Take(limit ?? int.MaxValue).ToArray());
+    }
+
+    /// <summary>Counts how many numbers fall in each of a series of equal ranges.</summary>
+    /// <param name="maxRanges">The most ranges to use, from 2 to <see cref="Histogram.MaximumRanges"/>, or null to choose by the number of values. There can be fewer, because ranges start and end at round numbers.</param>
+    /// <returns>The histogram. It has no ranges when every value is blank.</returns>
+    /// <exception cref="InvalidOperationException">This is not a number column.</exception>
+    public Histogram ToHistogram(int? maxRanges = null) => Histogram.Create(this, maxRanges);
+
+    /// <summary>Calculates the numbers needed to draw a box plot.</summary>
+    /// <returns>The box plot, or null when every value is blank.</returns>
+    /// <exception cref="InvalidOperationException">This is not a number column.</exception>
+    public BoxPlot? ToBoxPlot() => SortNumbers() is { Length: > 0 } numbers ? BoxPlot.FromSorted(numbers) : null;
+
+    internal double[] SortNumbers()
+    {
+        if (Kind is not (DataKind.Number or DataKind.Empty)) throw new InvalidOperationException($"This needs a number column, but '{Name}' is {Kind}.");
+        return [.. Enumerable.Range(0, values.Length).Select(GetNumber).OfType<double>().Order()];
+    }
+
+    /// <summary>Counts the rows for each different value, in the order the values first appear.</summary>
+    internal ValueCount[] CountInOrder() =>
+        [.. values.Where(value => value.Length > 0).CountBy(value => value).Select(pair => new ValueCount(pair.Key, pair.Value))];
+
     internal static DatasetColumn Infer(string name, int index, string[] values, ValueParser parser)
     {
         if (values.All(value => value.Length == 0)) return new(name, index, DataKind.Empty, values, null, null, parser);
