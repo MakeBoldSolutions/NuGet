@@ -40,6 +40,10 @@ The API is redesigned around immutable options and results. Replace mutable `Bar
 
 This release replaces the useful generation workflows from [MakeBoldSolutions/barcodelib](https://github.com/MakeBoldSolutions/barcodelib); it does not preserve every legacy symbology, JSON/XML save file, label, rotation or native image format. Consumers of the old BarcodeLib NuGet package must migrate explicitly. Existing BarcodeLib releases remain separate from this package.
 
-The new [playground](https://demo.makeboldspark.com/barcode), [format gallery](https://demo.makeboldspark.com/barcode/samples) and [product QR example](https://demo.makeboldspark.com/barcode/product) live in DemoSite. The old barcode hostname can be redirected after these routes are deployed and verified.
+The new [playground](https://demo.makeboldspark.com/barcode), [format gallery](https://demo.makeboldspark.com/barcode/samples) and [product QR example](https://demo.makeboldspark.com/barcode/product) live in DemoSite. The old barcode address redirects there.
+
+## Read more
+
+[From Lines to Links](https://demo.makeboldspark.com/barcode/history) tells the history of the barcode, from the first UPC scan to QR codes and GS1 Digital Link. It also explains what changed when this package replaced BarcodeLib.
 
 [Complete API reference](/api/barcode/) · [Package overview](/packages/barcode/)
