@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TailwindThemes) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Tailwind CSS themes for ASP.NET Core, ready to link. You write HTML with a small set of `spk-` class names, and each theme styles it in its own way. Your project needs no Node.js, no Tailwind build and no CDN.
@@ -23,7 +23,7 @@ Tailwind CSS themes for ASP.NET Core, ready to link. You write HTML with a small
 ## Install
 
 ```bash
-dotnet add package WebSpark.TailwindThemes --version 5.8.1
+dotnet add package WebSpark.TailwindThemes --version 5.9.0
 ```
 
 ## Link a theme

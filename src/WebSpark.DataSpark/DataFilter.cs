@@ -13,7 +13,9 @@ public enum DataFilterKind
     /// <summary>Keeps rows whose number is from <see cref="DataFilter.Minimum"/> to <see cref="DataFilter.Maximum"/>.</summary>
     Range,
     /// <summary>Keeps rows whose value contains any of the text in <see cref="DataFilter.Values"/>, ignoring case.</summary>
-    Contains
+    Contains,
+    /// <summary>Keeps rows whose date is from <see cref="DataFilter.From"/> to <see cref="DataFilter.To"/>, including both days.</summary>
+    DateRange
 }
 
 /// <summary>Chooses rows by the value in one column. Filters can be saved as JSON.</summary>
@@ -33,6 +35,12 @@ public sealed record DataFilter
 
     /// <summary>The highest number to keep, or null for no upper limit.</summary>
     public double? Maximum { get; init; }
+
+    /// <summary>The first day to keep, or null for no first day.</summary>
+    public DateOnly? From { get; init; }
+
+    /// <summary>The last day to keep, or null for no last day. All times on this day are kept.</summary>
+    public DateOnly? To { get; init; }
 
     /// <summary>Keeps rows that have one of these values.</summary>
     /// <param name="column">The column to test.</param>
@@ -63,6 +71,14 @@ public sealed record DataFilter
     public static DataFilter Contains(string column, params IEnumerable<string> text) =>
         new() { Column = column, Kind = DataFilterKind.Contains, Values = [.. text] };
 
+    /// <summary>Keeps rows with a date in a range, including all of the first and the last day. Blank values are dropped.</summary>
+    /// <param name="column">The date column to test.</param>
+    /// <param name="from">The first day to keep, or null for no first day.</param>
+    /// <param name="to">The last day to keep, or null for no last day.</param>
+    /// <returns>The filter.</returns>
+    public static DataFilter DateRange(string column, DateOnly? from, DateOnly? to) =>
+        new() { Column = column, Kind = DataFilterKind.DateRange, From = from, To = to };
+
     internal Func<int, bool> CreateTest(Dataset dataset)
     {
         var column = dataset[Column];
@@ -71,6 +87,12 @@ public sealed record DataFilter
             if (Minimum is null && Maximum is null) throw new ArgumentException($"The range filter on '{Column}' needs a minimum or a maximum.");
             if (column.Kind is not (DataKind.Number or DataKind.Empty)) throw new ArgumentException($"The range filter needs a number column, but '{Column}' is {column.Kind}.");
             return row => column.GetNumber(row) is { } number && !(number < Minimum) && !(number > Maximum);
+        }
+        if (Kind == DataFilterKind.DateRange)
+        {
+            if (From is null && To is null) throw new ArgumentException($"The date range filter on '{Column}' needs a first or a last day.");
+            if (column.Kind is not (DataKind.Date or DataKind.Empty)) throw new ArgumentException($"The date range filter needs a date column, but '{Column}' is {column.Kind}.");
+            return row => column.GetDate(row) is { } date && !(DateOnly.FromDateTime(date) < From) && !(DateOnly.FromDateTime(date) > To);
         }
         if (Kind == DataFilterKind.Contains)
         {

@@ -144,12 +144,13 @@ public sealed class PivotTable
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxCells);
         // JSON can set any of these lists to null.
-        definition = definition with { Rows = [.. definition.Rows ?? []], Columns = [.. definition.Columns ?? []], Filters = [.. definition.Filters ?? []] };
+        definition = definition with { Rows = [.. definition.Rows ?? []], Columns = [.. definition.Columns ?? []], Groupings = [.. definition.Groupings ?? []], Filters = [.. definition.Filters ?? []] };
         var value = CheckValueColumn(source, definition);
+        var groupings = PrepareGroupings(source, definition);
         var data = source.Filter(definition.Filters);
         value = value is null ? null : data[value.Name];
-        var rows = new Axis(data, definition.Rows);
-        var columns = new Axis(data, definition.Columns);
+        var rows = new Axis([.. definition.Rows.Select(FindKeyColumn)]);
+        var columns = new Axis([.. definition.Columns.Select(FindKeyColumn)]);
         var groups = new Dictionary<(int Row, int Column), Accumulator>();
         var rowTotals = new List<Accumulator>();
         var columnTotals = new List<Accumulator>();
@@ -188,7 +189,24 @@ public sealed class PivotTable
             Array.ConvertAll(columnOrder, column => Share(columnValues[column], definition.ShareOf == PivotShare.Column ? columnValues[column] : total)),
             Share(total, total), data.RowCount);
 
+        PivotKeyColumn FindKeyColumn(string name) => groupings.TryGetValue(name, out var grouping)
+            ? grouping.Prepare(data[grouping.Column])
+            : PivotKeyColumn.Create(data[name]);
+
         double? Share(double? part, double? whole) => definition.ShareOf == PivotShare.None ? part : whole is null or 0 ? null : part / whole;
+    }
+
+    private static Dictionary<string, (string Column, Func<DatasetColumn, PivotKeyColumn> Prepare)> PrepareGroupings(Dataset source, PivotDefinition definition)
+    {
+        var groupings = new Dictionary<string, (string, Func<DatasetColumn, PivotKeyColumn>)>(StringComparer.OrdinalIgnoreCase);
+        foreach (var grouping in definition.Groupings)
+        {
+            if (!groupings.TryAdd(grouping.KeyName, (grouping.Column, grouping.Prepare(source))))
+                throw new ArgumentException($"Two groupings have the name '{grouping.KeyName}'. Give each one a different name.");
+            if (!definition.Rows.Concat(definition.Columns).Contains(grouping.KeyName, StringComparer.OrdinalIgnoreCase))
+                throw new ArgumentException($"The grouping '{grouping.KeyName}' is not used. Add its name to the rows or the columns.");
+        }
+        return groupings;
     }
 
     private static DatasetColumn? CheckValueColumn(Dataset data, PivotDefinition definition)
@@ -206,9 +224,8 @@ public sealed class PivotTable
         return column;
     }
 
-    private sealed class Axis(Dataset data, IReadOnlyList<string> names)
+    private sealed class Axis(PivotKeyColumn[] columns)
     {
-        private readonly DatasetColumn[] columns = [.. names.Select(name => data[name])];
         private readonly Dictionary<PivotKey, int> positions = [];
         private readonly List<PivotKey> keys = [];
 
@@ -216,7 +233,7 @@ public sealed class PivotTable
 
         public int Find(int row)
         {
-            var key = new PivotKey(Array.ConvertAll(columns, column => column.Values[row]));
+            var key = new PivotKey(Array.ConvertAll(columns, column => column.GetText(row)));
             if (positions.TryGetValue(key, out var position)) return position;
             keys.Add(key);
             return positions[key] = keys.Count - 1;

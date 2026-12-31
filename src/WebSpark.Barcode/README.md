@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Barcode) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Generate twelve barcode formats as SVG or PNG on Windows, Linux and macOS. Encoding uses ZXing.Net; rendering uses managed .NET code. No System.Drawing, native graphics library, font installation, web framework or network service is required.
@@ -23,7 +23,7 @@ Generate twelve barcode formats as SVG or PNG on Windows, Linux and macOS. Encod
 ## Install
 
 ```sh
-dotnet add package WebSpark.Barcode --version 5.8.1
+dotnet add package WebSpark.Barcode --version 5.9.0
 ```
 
 ## Generate a barcode

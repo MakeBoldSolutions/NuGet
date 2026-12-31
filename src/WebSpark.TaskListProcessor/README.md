@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TaskListProcessor) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Task orchestration for .NET 10 and .NET 11. It provides bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers and scheduling.
@@ -23,7 +23,7 @@ Task orchestration for .NET 10 and .NET 11. It provides bounded concurrency, can
 ## Install
 
 ```powershell
-dotnet add package WebSpark.TaskListProcessor --version 5.8.1
+dotnet add package WebSpark.TaskListProcessor --version 5.9.0
 ```
 
 ## Execute a task

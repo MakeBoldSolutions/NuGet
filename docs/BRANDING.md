@@ -52,4 +52,4 @@ The release workflow runs the public check after packages are indexed and retain
 
 Original source licenses, third-party notices and historical changelogs retain their attribution. This includes Slurper's Jim (Dimitrios) Andrakakis license, Bootswatch's Control Origins notice, Bootstrap/Bootswatch credits and the bundled PrismJS and ZXing.Net provenance. Branding updates do not replace those notices.
 
-NuGet versions are immutable. The initial shared branding shipped in 5.0.1; 5.8.1 centralizes the twelve-package message and adds the public verification gate. See [publication procedures](PUBLISHING.md), [release notes](RELEASE-NOTES.md) and [historical release evidence](../VERIFICATION.md).
+NuGet versions are immutable. The initial shared branding shipped in 5.0.1; 5.9.0 centralizes the twelve-package message and adds the public verification gate. See [publication procedures](PUBLISHING.md), [release notes](RELEASE-NOTES.md) and [historical release evidence](../VERIFICATION.md).

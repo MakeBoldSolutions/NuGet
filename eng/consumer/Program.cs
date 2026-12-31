@@ -74,6 +74,8 @@ Check(bundled.GetRequiredService<StyleCache>().GetStyle("Darkly").cssCdn?.Starts
 Check(WebSpark.TailwindThemes.TailwindThemeCatalog.Find("gazette")?.Url.StartsWith("/_content/WebSpark.TailwindThemes/themes/gazette/") == true, "Tailwind themes resolve to local files");
 var pivot = WebSpark.DataSpark.CsvLoader.Parse("Team,Score\nRed,0\nRed,4\nBlue,3").Pivot(new() { Rows = ["Team"], Value = "Score", Aggregate = WebSpark.DataSpark.Aggregate.Average });
 Check(pivot.RowTotals.SequenceEqual([3, 2]), "The packed DataSpark loads CSV data and pivots it");
+var grouped = WebSpark.DataSpark.CsvLoader.Parse("Day,Score\n2025-01-31,1\n2025-03-01,2\n2025-03-09,4").Pivot(new() { Rows = ["Day"], Groupings = [WebSpark.DataSpark.PivotGrouping.ByDate("Day", WebSpark.DataSpark.DatePart.Month)], Filters = [WebSpark.DataSpark.DataFilter.DateRange("Day", new(2025, 3, 1), null)] });
+Check(grouped.Rows.Count == 1 && grouped.Rows[0].Label == "2025-03" && grouped.GrandTotal == 2, "The packed DataSpark groups and filters dates");
 var comparison = WebSpark.DataSpark.CsvLoader.Parse("Hours,Score\n1,2\n2,4\n3,6").Compare("Hours", "Score");
 Check(WebSpark.DataSpark.CsvLoader.Parse("Team;Score\nRed;0\nBlue;3", new() { DetectDelimiter = true }).GetPage(new() { Search = "blue" }).MatchCount == 1, "The packed DataSpark detects the delimiter and returns a page");
 Check(comparison.Correlation?.TrendLine?.Slope == 2, "The packed DataSpark compares two columns");

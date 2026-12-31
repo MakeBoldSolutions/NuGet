@@ -10,7 +10,6 @@ The core package stays free of user interface code. Browser libraries belong in 
 
 [PivotTable.js](https://pivottable.js.org/examples/) builds pivot tables by drag and drop. It inspired the rows, columns, value and aggregate design of `PivotDefinition`.
 
-- **Derived columns.** Group dates by year or month, and numbers into ranges.
 - **Import saved settings.** Convert `rows`, `cols`, `vals`, `aggregatorName`, `inclusions` and `exclusions` to a `PivotDefinition`. This would also bring over the views saved in the older Data Analysis Demo.
 
 ### Charts

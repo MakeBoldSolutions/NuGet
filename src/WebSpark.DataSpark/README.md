@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Load CSV data, summarize and compare its columns, build pivot tables, show large tables one page at a time, and get data that is ready for a chart or a CSV file. The package has no user interface and does not need a web framework or a database.
@@ -23,7 +23,7 @@ Load CSV data, summarize and compare its columns, build pivot tables, show large
 ## Install
 
 ```sh
-dotnet add package WebSpark.DataSpark --version 5.8.1
+dotnet add package WebSpark.DataSpark --version 5.9.0
 ```
 
 Targets **.NET 10 and .NET 11**. There is nothing to register.
@@ -86,6 +86,39 @@ Choose `Count`, `CountDistinct`, `Sum`, `Average`, `Minimum`, `Maximum`, `Median
 
 - **Percentages:** set `ShareOf` to `Total`, `Row` or `Column`. A share is a fraction, so 0.25 means 25%. It works with `Count` and `Sum`, whose parts add up to the total.
 - **Order:** set `RowSort` or `ColumnSort` to `HighestTotal` or `LowestTotal`. The default is by key.
+
+### Group dates and numbers
+
+Without grouping, every date and every number is a row of its own. `Groupings` puts them in months or ranges:
+
+```csharp
+var ages = data.Pivot(new PivotDefinition
+{
+    Rows = ["Age"],
+    Columns = ["Sex"],
+    Groupings = [PivotGrouping.ByRange("Age", 10)]
+});
+```
+
+| Grouping | Groups |
+|---|---|
+| `PivotGrouping.ByDate("Ordered", DatePart.Month)` | `2025-01`, `2025-02`. Also `Year`, `Quarter` (`2025-Q1`) and `Day` |
+| `PivotGrouping.ByDate("Ordered", DatePart.Weekday)` | `Monday`, `Tuesday`. Also `MonthOfYear` (`January`) |
+| `PivotGrouping.ByRange("Age", 10)` | `0 to 9`, `10 to 19` for whole numbers |
+| `PivotGrouping.ByRange("Price", 0.5)` | `0 to 0.5`, `0.5 to 1`. The end belongs to the next range |
+
+- Groups are in calendar or number order, and blank values keep a group of their own. A group without rows is left out.
+- To use one column twice, such as months down and years across, name each grouping: `PivotGrouping.ByDate("Ordered", DatePart.Year, "Year")`. Then use that name in `Rows` or `Columns`.
+
+### Filter rows
+
+`DataFilter` has `Include`, `Exclude`, `Contains`, `Range` for numbers and `DateRange` for dates. This keeps January to March, including all of March 31:
+
+```csharp
+DataFilter.DateRange("Ordered", new DateOnly(2025, 1, 1), new DateOnly(2025, 3, 31))
+```
+
+### Save a view
 
 A `PivotDefinition` holds no data. Save it with `System.Text.Json` to keep a view and use it again.
 

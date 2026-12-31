@@ -16,6 +16,16 @@ This compiled example goes from CSV text to chart data:
 
 Each pivot row becomes a chart label, and each pivot column becomes a series. A null value means there is no data, which is different from zero.
 
+## Group dates and numbers
+
+A pivot table has one row for each different value. `Groupings` puts dates and numbers in groups first:
+
+<!-- snippet:dataspark-group -->
+
+`DatePart` can be `Year`, `Quarter`, `Month`, `Day`, `MonthOfYear` or `Weekday`. `PivotGrouping.ByRange("Age", 10)` makes number ranges such as `10 to 19`. A range includes its start, and its end belongs to the next range. `ByRange` also accepts a number where a range starts.
+
+A grouping uses the name of its column. Give it another name to use one column twice, as in the example. Groups are in calendar or number order, blank values keep a group of their own, and a group without rows is left out. A month without orders is therefore missing from a chart.
+
 ## Compare two columns
 
 `Compare` chooses the method from the column types:
@@ -68,12 +78,13 @@ To show filter choices with counts that follow the other filters, count the filt
 | `DataFilter.Exclude("Region", "")` | Rows with any other value; an empty string means blank |
 | `DataFilter.Contains("Product", "tea")` | Rows with the text anywhere in the value, ignoring case |
 | `DataFilter.Range("Sales", 1, null)` | Rows with a number in the range |
+| `DataFilter.DateRange("Ordered", from, to)` | Rows with a date from the first to the last day, including all of both days |
 
 Pass filters to `data.Filter(...)`, or set them in `PivotDefinition.Filters`. A row must match all of them.
 
 ## Save a view
 
-`PivotDefinition` converts to and from JSON with `System.Text.Json`. Column names are checked each time it runs, so a view that no longer fits the data gives a clear `ArgumentException`.
+`PivotDefinition` converts to and from JSON with `System.Text.Json`, including its groupings and filters. Views saved with an earlier version still work. Column names are checked each time it runs, so a view that no longer fits the data gives a clear `ArgumentException`.
 
 - [Package overview](/packages/dataspark/)
 - [Complete API reference](/api/dataspark/)

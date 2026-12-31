@@ -56,11 +56,16 @@ public sealed record PivotDefinition
     /// <summary>A name for the saved view.</summary>
     public string? Name { get; init; }
 
-    /// <summary>The columns whose values become rows.</summary>
+    /// <summary>The columns or groupings whose values become rows.</summary>
     public IReadOnlyList<string> Rows { get; init; } = [];
 
-    /// <summary>The columns whose values become columns.</summary>
+    /// <summary>The columns or groupings whose values become columns.</summary>
     public IReadOnlyList<string> Columns { get; init; } = [];
+
+    /// <summary>
+    /// Puts dates or numbers in groups, such as months or ranges. Each one applies where its name is used in <see cref="Rows"/> or <see cref="Columns"/>.
+    /// </summary>
+    public IReadOnlyList<PivotGrouping> Groupings { get; init; } = [];
 
     /// <summary>The column to calculate with. Only <see cref="Aggregate.Count"/> can go without one.</summary>
     public string? Value { get; init; }

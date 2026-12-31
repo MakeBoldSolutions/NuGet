@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 **HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
@@ -25,7 +25,7 @@ Release: **5.8.1**. Install only the packages your application needs.
 ## Install
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility --version 5.8.1
+dotnet add package WebSpark.HttpClientUtility --version 5.9.0
 ```
 
 ## Quick start

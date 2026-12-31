@@ -15,7 +15,7 @@ Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com
 
 [Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.PrismSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.1**. Install only the packages your application needs.
+Release: **5.9.0**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 PrismSpark tokenizes source code and renders syntax-highlighted HTML from .NET. Existing namespaces,
@@ -25,7 +25,7 @@ The coordinated package targets .NET 10 and .NET 11.
 ## Install
 
 ```shell
-dotnet add package WebSpark.PrismSpark --version 5.8.1
+dotnet add package WebSpark.PrismSpark --version 5.9.0
 ```
 
 ## Highlight code

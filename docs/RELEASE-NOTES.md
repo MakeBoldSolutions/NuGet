@@ -1,6 +1,18 @@
 # Make Bold Solutions package releases
 
-## 5.8.1 — Consistent package branding
+## 5.9.0 — Group dates and numbers
+
+`WebSpark.DataSpark`:
+
+- `PivotDefinition.Groupings` puts dates and numbers in groups for pivot tables, and so for the charts and CSV files made from them. `PivotGrouping.ByDate()` groups by year, quarter, month, day, month of the year or weekday. `PivotGrouping.ByRange()` groups numbers in ranges of the same size.
+- One column can be grouped in two ways, such as months down and years across.
+- `DataFilter.DateRange()` keeps the rows from one day to another, including all of both days.
+- Existing code and saved views need no changes.
+
+### Consistent package branding
+
+There is no 5.8.1 on NuGet.org. Its changes are part of this release:
+
 
 - Use one catalog for all twelve package descriptions, summaries and README introductions. Each starts with a short capability statement and uses the same MakeBoldSpark family name and Mark Hazleton / Make Bold Solutions credits.
 - Give every package a title that starts with its package ID, and every README an Install and a License section.

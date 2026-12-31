@@ -53,6 +53,7 @@ static class DocumentationExamples
         TailwindThemes();
         DataSpark();
         DataSparkCompare();
+        DataSparkGroup();
         DataSparkPage();
         await TasksAsync();
         await TaskDefinitionsAsync();
@@ -223,6 +224,36 @@ static class DocumentationExamples
         var chart = table.ToChartData();
         #endregion
         Require(table.GrandTotal == 400 && chart.Labels.Count == 2 && chart.Series[1].Name == "Tea" && chart.Series[1].Values[1] == 0, "DataSpark pivot");
+    }
+
+    static void DataSparkGroup()
+    {
+        #region dataspark-group
+        var data = CsvLoader.Parse("""
+            Ordered,Sales
+            2024-01-15,100
+            2024-02-03,150
+            2025-01-20,130
+            2025-02-11,90
+            2025-02-28,60
+            2025-06-30,75
+            """);
+
+        var table = data.Pivot(new PivotDefinition
+        {
+            Rows = ["Month"],
+            Columns = ["Year"],
+            Groupings =
+            [
+                PivotGrouping.ByDate("Ordered", DatePart.MonthOfYear, "Month"),
+                PivotGrouping.ByDate("Ordered", DatePart.Year, "Year")
+            ],
+            Value = "Sales",
+            Aggregate = Aggregate.Sum,
+            Filters = [DataFilter.DateRange("Ordered", null, new DateOnly(2025, 3, 31))]
+        });
+        #endregion
+        Require(table.ToCsv() == "Month,2024,2025,Total\r\nJanuary,100,130,230\r\nFebruary,150,150,300\r\nTotal,250,280,530\r\n", "DataSpark groups");
     }
 
     static void DataSparkCompare()
