@@ -7,7 +7,7 @@ import json
 import re
 import struct
 import zipfile
-from package_branding import BLOCK, branding_block
+from package_branding import APPROVED_ICON_SHA256, BLOCK, branding_block, metadata_description
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/MakeBoldSolutions/NuGet"
@@ -28,6 +28,7 @@ def verify(directory: Path) -> dict:
     packages = catalog["packages"]
     ids = {package["id"] for package in packages}
     brand_icon = (ROOT / "docs/branding" / BRAND_ICON).read_bytes()
+    assert hashlib.sha256(brand_icon).hexdigest() == APPROVED_ICON_SHA256, "The approved Make Bold Solutions logo changed."
     assert brand_icon.startswith(b"\x89PNG\r\n\x1a\n"), "The shared brand icon must be a PNG."
     assert struct.unpack(">II", brand_icon[16:24]) == (128, 128), "Use the approved 128 x 128 brand icon."
     assert len(brand_icon) < 1024 * 1024, "NuGet icons must be smaller than 1 MB."
@@ -58,7 +59,7 @@ def verify(directory: Path) -> dict:
             assert authors == {"Mark Hazleton", "Make Bold Solutions"}, f"Incorrect author credits in {path.name}."
             assert metadata.findtext("{*}copyright") == BRAND_COPYRIGHT, path.name
             assert metadata.findtext("{*}releaseNotes", "").startswith(f"{version}: Coordinated Make Bold Solutions package suite."), path.name
-            assert metadata.findtext("{*}description", "").endswith("Developed by Mark Hazleton and Make Bold Solutions."), path.name
+            assert metadata.findtext("{*}description") == metadata_description(package), f"Description differs from the shared catalog in {path.name}."
             source_url = f"{REPOSITORY}/tree/main/src/{package['id']}"
             assert metadata.findtext("{*}projectUrl") == source_url, path.name
             assert {"make-bold-solutions", "mark-hazleton"} <= set(metadata.findtext("{*}tags", "").split()), path.name

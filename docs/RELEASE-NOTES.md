@@ -1,5 +1,13 @@
 # Make Bold Solutions package releases
 
+## 5.8.1 — Consistent package branding
+
+- Use one catalog for all twelve package descriptions, summaries and README introductions. Each starts with a short capability statement and uses the same MakeBoldSpark family name and Mark Hazleton / Make Bold Solutions credits.
+- Give every package a title that starts with its package ID, and every README an Install and a License section.
+- Keep the approved Make Bold Solutions logo in every package and README, and pin its SHA-256 in the artifact checks.
+- Verify the public NuGet profile, version pages, search metadata, package icons and rendered README logos before completing a release. Allow metadata and image propagation, and preserve a JSON audit report with the workflow artifacts.
+- Add publishing-guard regression checks for missing logos, fallback icons, stale profile versions, linked credits and inconsistent descriptions.
+
 ## 5.8.0 — Barcode generation
 
 - Add `WebSpark.Barcode` as the twelfth package, targeting .NET 10 and .NET 11. It generates twelve formats as SVG and PNG using ZXing.Net encoding and fully managed rendering.

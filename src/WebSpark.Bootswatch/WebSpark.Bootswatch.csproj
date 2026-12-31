@@ -11,7 +11,6 @@
   <PropertyGroup>
     <PackageId>WebSpark.Bootswatch</PackageId>
     <Title>WebSpark.Bootswatch - Bootstrap Themes for ASP.NET Core</Title>
-    <Description>Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher, light/dark modes and caching. Serve the bundled themes with no external requests, or use the Bootswatch CDN. Targets .NET 10 and supports .NET 11 hosts.</Description>
     <PackageTags>
       bootswatch;bootstrap;bootstrap5;themes;razor;aspnetcore;css;styling;theme-switcher;net10;dark-mode;light-mode</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

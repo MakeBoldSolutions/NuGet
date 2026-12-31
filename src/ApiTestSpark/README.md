@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Explore and test OpenAPI endpoints and remote REST APIs in an embedded ASP.NET Core workbench.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/ApiTestSpark.svg)](https://www.nuget.org/packages/ApiTestSpark/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/ApiTestSpark/LICENSE.txt)
@@ -11,9 +13,9 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/api-test-spark/) | [API reference](https://nuget.makeboldspark.com/api/api-test-spark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/api-test-spark/host-api)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/ApiTestSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 **ApiTestSpark** is an API testing workbench for ASP.NET Core.
@@ -24,7 +26,7 @@ Autodiscovers your OpenAPI v3 endpoints and renders a full-featured interactive 
 ## Install
 
 ```bash
-dotnet add package ApiTestSpark --version 5.8.0
+dotnet add package ApiTestSpark --version 5.8.1
 ```
 
 ## Quickstart

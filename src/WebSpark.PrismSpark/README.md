@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Highlight source code as HTML with language grammars, plugins and themes for .NET applications.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.PrismSpark.svg)](https://www.nuget.org/packages/WebSpark.PrismSpark/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.PrismSpark/LICENSE.txt)
@@ -11,9 +13,9 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/prismspark/) | [API reference](https://nuget.makeboldspark.com/api/prismspark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/prism/)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.PrismSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.PrismSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 PrismSpark tokenizes source code and renders syntax-highlighted HTML from .NET. Existing namespaces,
@@ -23,7 +25,7 @@ The coordinated package targets .NET 10 and .NET 11.
 ## Install
 
 ```shell
-dotnet add package WebSpark.PrismSpark --version 5.8.0
+dotnet add package WebSpark.PrismSpark --version 5.8.1
 ```
 
 ## Highlight code
@@ -62,3 +64,7 @@ Original MIT notices are preserved in `LICENSE.txt` and the repository's `LICENS
 PrismJS's pinned upstream grammar fixtures and notice are retained with the package tests.
 
 Built-in grammar patterns use a five-second match timeout when none is supplied. Explicit caller timeouts are retained. Hosts should also bound input sizes and handle `RegexMatchTimeoutException` for unusually expensive inputs.
+
+## License
+
+Licensed under [MIT](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.PrismSpark/LICENSE.txt). Original copyright notices are retained in the package's `LICENSE.txt`.

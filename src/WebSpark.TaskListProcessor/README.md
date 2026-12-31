@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Run asynchronous work with bounded concurrency, cancellation, progress reporting and telemetry.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.TaskListProcessor.svg)](https://www.nuget.org/packages/WebSpark.TaskListProcessor/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.TaskListProcessor/LICENSE.txt)
@@ -11,15 +13,17 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/task-list-processor/) | [API reference](https://nuget.makeboldspark.com/api/task-list-processor/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/tasks/)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TaskListProcessor) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TaskListProcessor) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Task orchestration for .NET 10 and .NET 11. It provides bounded concurrency, cancellation, progress reporting, telemetry, circuit breakers and scheduling.
 
+## Install
+
 ```powershell
-dotnet add package WebSpark.TaskListProcessor --version 5.8.0
+dotnet add package WebSpark.TaskListProcessor --version 5.8.1
 ```
 
 ## Execute a task

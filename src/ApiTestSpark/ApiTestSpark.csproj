@@ -8,18 +8,6 @@
     <PackageId>ApiTestSpark</PackageId>
     <NeutralLanguage>en-US</NeutralLanguage>
     <Title>ApiTestSpark - API Testing Workbench</Title>
-    <Description>ApiTestSpark is an API testing workbench for ASP.NET Core.
-      Embed its branded React SPA into any .NET 10 or .NET 11 Minimal API project with a single MapApiTestSpark()
-      call. It autodiscovers OpenAPI v3 endpoints and renders an interactive test harness at
-      /api-test-spark/. Features include collapsible accordion endpoint groups, Remote API Explorer
-      for multiple named REST APIs, credential-safe server-side profile proxies, browser-manageable
-      remote profiles, OAuth2 client_credentials/password grant token acquisition (browser-side per
-      Environment, or server-side via RemoteApiProfile.OAuth with the client secret never reaching the
-      browser), full response code documentation with expandable schemas, operationId display,
-      schema constraint and default-value surfacing, markdown rendering of OpenAPI descriptions,
-      sortable response tables, editable object forms, curl command generation, API Doc Builder,
-      draggable debug panel, and Azure Application Insights integration. Zero configuration required —
-      just add MapApiTestSpark().</Description>
     <PackageTags>
       api;test;spark;make-bold;make-bold-spark;make-bold-solutions;openapi;openapi-v3;minimal-api;aspnetcore;dotnet;net10;net11;react;spa;developer-tools;debugging;api-testing;embedded-ui;nuget-middleware;rest-api;http;interactive;developer-experience;local-development;api-documentation;markdown;curl;swagger-ui-alternative</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

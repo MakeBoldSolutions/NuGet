@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Trace HTTP requests with OpenTelemetry and export telemetry to console or OTLP collectors.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.OpenTelemetry.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility.OpenTelemetry/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility.OpenTelemetry/LICENSE.txt)
@@ -11,15 +13,17 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/opentelemetry/) | [API reference](https://nuget.makeboldspark.com/api/opentelemetry/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.OpenTelemetry) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility.OpenTelemetry) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 OpenTelemetry tracing for [WebSpark.HttpClientUtility](https://www.nuget.org/packages/WebSpark.HttpClientUtility/). Before 4.0 these types were part of the base package; the namespace has not changed.
 
+## Install
+
 ```bash
-dotnet add package WebSpark.HttpClientUtility.OpenTelemetry --version 5.8.0
+dotnet add package WebSpark.HttpClientUtility.OpenTelemetry --version 5.8.1
 ```
 
 ```csharp

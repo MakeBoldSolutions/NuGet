@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Send HTTP requests with retries, authentication, response caching and structured results.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.HttpClientUtility.svg)](https://www.nuget.org/packages/WebSpark.HttpClientUtility/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.HttpClientUtility/LICENSE.txt)
@@ -11,20 +13,22 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/http-client/) | [API reference](https://nuget.makeboldspark.com/api/http-client/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/http/)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.HttpClientUtility) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 **HttpClient for .NET 10 and .NET 11 with safe retries, response caching, clear failures and tracing, set up in one line.**
 
 [Documentation](https://nuget.makeboldspark.com/packages/http-client/) · [Live demo](https://demo.makeboldspark.com/http/) · [Upgrade from v3](#upgrade-from-v3) · [Changelog](https://github.com/MakeBoldSolutions/NuGet/blob/main/docs/history/WebSpark.HttpClientUtility-CHANGELOG.md)
 
-## Quick start
+## Install
 
 ```bash
-dotnet add package WebSpark.HttpClientUtility --version 5.8.0
+dotnet add package WebSpark.HttpClientUtility --version 5.8.1
 ```
+
+## Quick start
 
 ```csharp
 using WebSpark.HttpClientUtility;

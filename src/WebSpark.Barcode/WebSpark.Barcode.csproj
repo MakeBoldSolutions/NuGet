@@ -7,7 +7,6 @@
     <IsPackable>true</IsPackable>
     <PackageId>WebSpark.Barcode</PackageId>
     <Title>WebSpark.Barcode - Cross-platform Barcodes and QR Codes</Title>
-    <Description>Generate barcodes and QR codes as SVG and PNG with validated inputs, automatic retail check digits and integer module sizing. Fully managed rendering on .NET 10 and .NET 11.</Description>
     <PackageTags>barcode;qrcode;svg;png;code128;ean;upc;datamatrix;aztec;pdf417</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

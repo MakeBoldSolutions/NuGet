@@ -1,0 +1,51 @@
+<Project>
+  <!-- Generated from eng/packages.json by eng/package_branding.py. -->
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.HttpClientUtility'">
+    <Description>Send HTTP requests with retries, authentication, response caching and structured results. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Send HTTP requests with retries, authentication, response caching and structured results.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.HttpClientUtility.Crawler'">
+    <Description>Crawl websites, discover sitemaps and track progress with the WebSpark HTTP pipeline. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Crawl websites, discover sitemaps and track progress with the WebSpark HTTP pipeline.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.HttpClientUtility.OpenTelemetry'">
+    <Description>Trace HTTP requests with OpenTelemetry and export telemetry to console or OTLP collectors. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Trace HTTP requests with OpenTelemetry and export telemetry to console or OTLP collectors.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.HttpClientUtility.Testing'">
+    <Description>Test the WebSpark HTTP pipeline with fake responses, request checks and any .NET test framework. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Test the WebSpark HTTP pipeline with fake responses, request checks and any .NET test framework.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.Bootswatch'">
+    <Description>Add bundled Bootswatch themes, theme switching and light or dark modes to ASP.NET Core applications. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Add bundled Bootswatch themes, theme switching and light or dark modes to ASP.NET Core applications.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.TaskListProcessor'">
+    <Description>Run asynchronous work with bounded concurrency, cancellation, progress reporting and telemetry. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Run asynchronous work with bounded concurrency, cancellation, progress reporting and telemetry.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'ApiTestSpark'">
+    <Description>Explore and test OpenAPI endpoints and remote REST APIs in an embedded ASP.NET Core workbench. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Explore and test OpenAPI endpoints and remote REST APIs in an embedded ASP.NET Core workbench.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.Slurper'">
+    <Description>Extract and transform XML, JSON, CSV and HTML with a consistent .NET API. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Extract and transform XML, JSON, CSV and HTML with a consistent .NET API.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.PrismSpark'">
+    <Description>Highlight source code as HTML with language grammars, plugins and themes for .NET applications. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Highlight source code as HTML with language grammars, plugins and themes for .NET applications.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.TailwindThemes'">
+    <Description>Apply ready-made Tailwind CSS themes to ASP.NET Core applications using shared class names. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Apply ready-made Tailwind CSS themes to ASP.NET Core applications using shared class names.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.DataSpark'">
+    <Description>Load CSV data, profile and compare columns, and build filtered views, pivot tables and chart data. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Load CSV data, profile and compare columns, and build filtered views, pivot tables and chart data.</Summary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageId)' == 'WebSpark.Barcode'">
+    <Description>Generate barcodes and QR codes as SVG or PNG with input validation, retail check digits and fully managed rendering. Part of MakeBoldSpark. Developed by Mark Hazleton and Make Bold Solutions.</Description>
+    <Summary>Generate barcodes and QR codes as SVG or PNG with input validation, retail check digits and fully managed rendering.</Summary>
+  </PropertyGroup>
+</Project>

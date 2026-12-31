@@ -9,7 +9,7 @@
         "net11.0"
       ],
       "docsSlug": "http-client",
-      "description": "HTTP requests with safe retries, authentication, caching and structured results.",
+      "description": "Send HTTP requests with retries, authentication, response caching and structured results.",
       "demoPath": "/http/"
     },
     {
@@ -20,7 +20,7 @@
         "net11.0"
       ],
       "docsSlug": "crawler",
-      "description": "Website crawling, sitemap discovery and live progress.",
+      "description": "Crawl websites, discover sitemaps and track progress with the WebSpark HTTP pipeline.",
       "demoPath": "/http/Crawler"
     },
     {
@@ -31,7 +31,7 @@
         "net11.0"
       ],
       "docsSlug": "opentelemetry",
-      "description": "HTTP tracing, instrumentation and exporters.",
+      "description": "Trace HTTP requests with OpenTelemetry and export telemetry to console or OTLP collectors.",
       "demoPath": "/http/"
     },
     {
@@ -42,7 +42,7 @@
         "net11.0"
       ],
       "docsSlug": "testing",
-      "description": "Fake network responses and request verification for the real HTTP pipeline.",
+      "description": "Test the WebSpark HTTP pipeline with fake responses, request checks and any .NET test framework.",
       "demoPath": "/Home/Packages#testing-example"
     },
     {
@@ -52,7 +52,7 @@
         "net10.0"
       ],
       "docsSlug": "bootswatch",
-      "description": "Bootswatch theme switching, light/dark modes and cached theme data.",
+      "description": "Add bundled Bootswatch themes, theme switching and light or dark modes to ASP.NET Core applications.",
       "demoPath": "/themes/"
     },
     {
@@ -63,7 +63,7 @@
         "net11.0"
       ],
       "docsSlug": "task-list-processor",
-      "description": "Async orchestration with concurrency, cancellation, progress and telemetry.",
+      "description": "Run asynchronous work with bounded concurrency, cancellation, progress reporting and telemetry.",
       "demoPath": "/tasks/"
     },
     {
@@ -74,7 +74,7 @@
         "net11.0"
       ],
       "docsSlug": "api-test-spark",
-      "description": "Embedded API workbench with OpenAPI discovery and remote API profiles.",
+      "description": "Explore and test OpenAPI endpoints and remote REST APIs in an embedded ASP.NET Core workbench.",
       "demoPath": "/api-test-spark/host-api"
     },
     {
@@ -85,7 +85,7 @@
         "net11.0"
       ],
       "docsSlug": "slurper",
-      "description": "Dynamic XML, JSON, CSV and HTML extraction with serialization and dependency injection.",
+      "description": "Extract and transform XML, JSON, CSV and HTML with a consistent .NET API.",
       "demoPath": "/slurper/"
     },
     {
@@ -96,7 +96,7 @@
         "net11.0"
       ],
       "docsSlug": "prismspark",
-      "description": "Server-side syntax highlighting, language grammars, plugins and themes.",
+      "description": "Highlight source code as HTML with language grammars, plugins and themes for .NET applications.",
       "demoPath": "/prism/"
     },
     {
@@ -106,7 +106,7 @@
         "net10.0"
       ],
       "docsSlug": "tailwind-themes",
-      "description": "Ready-made Tailwind CSS themes for a small, shared set of class names.",
+      "description": "Apply ready-made Tailwind CSS themes to ASP.NET Core applications using shared class names.",
       "demoPath": "/Home/Packages"
     },
     {
@@ -117,7 +117,7 @@
         "net11.0"
       ],
       "docsSlug": "dataspark",
-      "description": "CSV loading, column profiles, filters, pivot tables and chart-ready data.",
+      "description": "Load CSV data, profile and compare columns, and build filtered views, pivot tables and chart data.",
       "demoPath": "/data"
     },
     {
@@ -128,7 +128,7 @@
         "net11.0"
       ],
       "docsSlug": "barcode",
-      "description": "Cross-platform barcode and QR Code generation with validated inputs, SVG and PNG output.",
+      "description": "Generate barcodes and QR codes as SVG or PNG with input validation, retail check digits and fully managed rendering.",
       "demoPath": "/barcode"
     }
   ]

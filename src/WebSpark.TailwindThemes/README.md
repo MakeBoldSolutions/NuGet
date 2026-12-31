@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Apply ready-made Tailwind CSS themes to ASP.NET Core applications using shared class names.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.TailwindThemes.svg)](https://www.nuget.org/packages/WebSpark.TailwindThemes/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.TailwindThemes/LICENSE.txt)
@@ -11,9 +13,9 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/tailwind-themes/) | [API reference](https://nuget.makeboldspark.com/api/tailwind-themes/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/Home/Packages)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TailwindThemes) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.TailwindThemes) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Tailwind CSS themes for ASP.NET Core, ready to link. You write HTML with a small set of `spk-` class names, and each theme styles it in its own way. Your project needs no Node.js, no Tailwind build and no CDN.
@@ -21,7 +23,7 @@ Tailwind CSS themes for ASP.NET Core, ready to link. You write HTML with a small
 ## Install
 
 ```bash
-dotnet add package WebSpark.TailwindThemes --version 5.8.0
+dotnet add package WebSpark.TailwindThemes --version 5.8.1
 ```
 
 ## Link a theme

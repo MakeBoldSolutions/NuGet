@@ -5,7 +5,7 @@
     <AssemblyName>WebSpark.Slurper</AssemblyName>
     <RootNamespace>WebSpark.Slurper</RootNamespace>
     <IsPackable>true</IsPackable>
-    <Description>Dynamic data extraction and transformation for XML, JSON, CSV and HTML on .NET 10 and .NET 11.</Description>
+    <Title>WebSpark.Slurper - XML, JSON, CSV and HTML Extraction</Title>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>xml;json;csv;html;parsing;dynamic;extraction;serialization</PackageTags>
     <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>

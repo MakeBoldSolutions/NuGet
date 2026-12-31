@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Add bundled Bootswatch themes, theme switching and light or dark modes to ASP.NET Core applications.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.Bootswatch.svg)](https://www.nuget.org/packages/WebSpark.Bootswatch/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.Bootswatch/LICENSE.txt)
@@ -11,9 +13,9 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/bootswatch/) | [API reference](https://nuget.makeboldspark.com/api/bootswatch/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/themes/)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.Bootswatch) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Bootswatch themes for ASP.NET Core MVC and Razor Pages, with a theme switcher and light/dark modes. Your site can serve the 27 bundled themes itself, or load them from the Bootswatch CDN.
@@ -25,8 +27,8 @@ The library targets **.NET 10** and can also be used by **.NET 11** hosts. Both 
 ## Install
 
 ```bash
-dotnet add package WebSpark.Bootswatch --version 5.8.0
-dotnet add package WebSpark.HttpClientUtility --version 5.8.0
+dotnet add package WebSpark.Bootswatch --version 5.8.1
+dotnet add package WebSpark.HttpClientUtility --version 5.8.1
 ```
 
 WebSpark.HttpClientUtility is a package dependency. You only need to register it when you load themes from the CDN.

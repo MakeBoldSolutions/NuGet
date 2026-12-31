@@ -9,14 +9,6 @@
     <PackageId>WebSpark.HttpClientUtility</PackageId>
     <Deterministic>true</Deterministic>
     <Title>WebSpark.HttpClientUtility - HttpClient with Safe Retries and Caching</Title>
-    <Summary>HttpClient for .NET 10 and .NET 11 with safe retries, circuit breakers, HybridCache response caching and clear failures, set up in one line.</Summary>
-    <Description>HttpClient for .NET 10 and .NET 11 with safe retries, response caching and clear failures,
-			set up in one line. Retries and circuit breakers run inside HttpClient
-			(Microsoft.Extensions.Http.Resilience), one circuit per host, and writes are not repeated unless
-			you opt in. Responses are cached with HybridCache and kept private to each user. Includes
-			Bearer, Basic and API key authentication, correlation IDs, redacted logging, batch runs, and
-			JsonTypeInfo overloads for trimmed and Native AOT apps. Companion packages add OpenTelemetry
-			tracing, a site crawler and test fakes.</Description>
     <NeutralLanguage>en-US</NeutralLanguage>
     <PackageTags>
 			httpclient;resilience;retry;circuit-breaker;caching;hybridcache;observability;correlation-id;distributed-tracing;structured-logging;httpclientfactory;web-scraping;microservices;api-client;rest-api;bearer-token;authentication;api-key;batch-execution;orchestration;progress-reporting;load-testing;production-ready;dotnet;aspnetcore;net10;net11</PackageTags>

@@ -3,7 +3,9 @@
 <!-- package-branding:start -->
 [![Make Bold Solutions](https://raw.githubusercontent.com/MakeBoldSolutions/NuGet/main/docs/branding/make-bold-solutions.png)](https://makeboldsolutions.com)
 
-Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
+Load CSV data, profile and compare columns, and build filtered views, pivot tables and chart data.
+
+Part of **MakeBoldSpark**. Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions](https://makeboldsolutions.com).
 
 [![NuGet](https://img.shields.io/nuget/v/WebSpark.DataSpark.svg)](https://www.nuget.org/packages/WebSpark.DataSpark/)
 [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/MakeBoldSolutions/NuGet/blob/main/src/WebSpark.DataSpark/LICENSE.txt)
@@ -11,9 +13,9 @@ Developed by [Mark Hazleton](https://markhazleton.com) and [Make Bold Solutions]
 
 [Documentation](https://nuget.makeboldspark.com/packages/dataspark/) | [API reference](https://nuget.makeboldspark.com/api/dataspark/) | [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com/data)
 
-[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [Make Bold Solutions NuGet suite](https://github.com/MakeBoldSolutions/NuGet)
+[Source](https://github.com/MakeBoldSolutions/NuGet/tree/main/src/WebSpark.DataSpark) | [Issues](https://github.com/MakeBoldSolutions/NuGet/issues) | [MakeBoldSpark package suite](https://github.com/MakeBoldSolutions/NuGet)
 
-Release: **5.8.0**. Install only the packages your application needs.
+Release: **5.8.1**. Install only the packages your application needs.
 <!-- package-branding:end -->
 
 Load CSV data, summarize and compare its columns, build pivot tables, show large tables one page at a time, and get data that is ready for a chart or a CSV file. The package has no user interface and does not need a web framework or a database.
@@ -21,7 +23,7 @@ Load CSV data, summarize and compare its columns, build pivot tables, show large
 ## Install
 
 ```sh
-dotnet add package WebSpark.DataSpark --version 5.8.0
+dotnet add package WebSpark.DataSpark --version 5.8.1
 ```
 
 Targets **.NET 10 and .NET 11**. There is nothing to register.

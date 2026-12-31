@@ -27,7 +27,9 @@ Package IDs, namespaces and existing signing identities are preserved. The GitHu
 
 All demonstrations are in [DemoSite by MakeBoldSpark](https://demo.makeboldspark.com). This repository owns package code, the embedded API workbench SPA, package tests, package documentation and releases. It contains no deployed sample website and builds independently of the other workspace repositories.
 
-**Suite 5.8.0 (unreleased)** adds cross-platform barcode and QR Code generation as the twelfth package, with a playground, gallery and product QR example in DemoSite.
+**Suite 5.8.1** gives all twelve packages the same introduction, description style, titles and logo checks.
+
+**Suite 5.8.0** adds cross-platform barcode and QR Code generation as the twelfth package, with a playground, gallery and product QR example in DemoSite.
 
 **Suite 5.7.0** adds column comparison, fuller column profiles, histograms and box plots to DataSpark.
 
