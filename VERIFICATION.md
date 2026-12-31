@@ -1,5 +1,13 @@
 # Package consolidation verification
 
+## Published suite 5.8.0 — Barcode
+
+Published December 30, 2026 (December 31 UTC) by [release run 52871851412](https://github.com/MakeBoldSolutions/NuGet/actions/runs/52871851412). Immutable tag **v5.8.0** identifies **37c4e65b9de0c6b131e1c3fdb93855c3047dd8b4**. The suite now includes twelve packages, with [WebSpark.Barcode 5.8.0](https://www.nuget.org/packages/WebSpark.Barcode/5.8.0) published under **markhazleton** through the existing trusted-publishing policy. All twelve package/symbol pairs and the checksum manifest are attached to the [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.8.0).
+
+Release verification passed **2,219 tests**, with eight skips and no failures, including 31 Barcode tests on each target framework. Frontend vulnerability checks, package metadata/content checks, and isolated artifact consumers passed. All twelve publicly downloaded NuGet.org package payloads match the original workflow artifacts, allowing repository signing. A separate consumer restored every package exclusively from NuGet.org into an empty cache, built with zero warnings or errors, and passed all 18 integration checks on both .NET 10.0.16 and .NET 11.0.1. Barcode check-digit calculation and SVG/PNG rendering passed through the published package. Evidence is retained locally in `artifacts/releases/v5.8.0`, including the immutable artifacts, isolated public package cache and `public-verification.log`.
+
+Publication triggered [documentation refresh 52874813209](https://github.com/MakeBoldSolutions/NuGet/actions/runs/52874813209). Earlier sections retain their historical release evidence.
+
 ## Published suite 5.2.0 — PrismSpark
 
 Published December 13, 2026 by [release run 49161774385](https://github.com/MakeBoldSolutions/NuGet/actions/runs/49161774385), from immutable tag v5.2.0 at **9704be51922a077c78079069b8493f0d6da6c634**. The nine-package catalog adds WebSpark.PrismSpark for .NET 10 and .NET 11. Source hashes, original licenses and 256 PrismJS fixtures at pinned commit 76dde18a575831c91491895193f56081ac08b0c5 are retained.

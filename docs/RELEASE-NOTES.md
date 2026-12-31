@@ -1,6 +1,6 @@
 # Make Bold Solutions package releases
 
-## 5.8.0 — Barcode generation (unreleased)
+## 5.8.0 — Barcode generation
 
 - Add `WebSpark.Barcode` as the twelfth package, targeting .NET 10 and .NET 11. It generates twelve formats as SVG and PNG using ZXing.Net encoding and fully managed rendering.
 - Add strict format validation, retail check-digit calculation, protected quiet zones, integer module sizes, accessible SVG titles and bounded image sizes.

@@ -2,6 +2,14 @@
 
 The public source repository is `https://github.com/MakeBoldSolutions/NuGet`. GitHub organization ownership and NuGet.org package ownership are separate. The owner selected **public GitHub source under MakeBoldSolutions** and **retained NuGet.org ownership/publishing with markhazleton**. No NuGet.org organization transfer is planned for this release.
 
+## Published release: 5.8.0
+
+All twelve package/symbol pairs, including the new [WebSpark.Barcode](https://www.nuget.org/packages/WebSpark.Barcode/5.8.0), were published through the existing **markhazleton** trusted-publishing policy by [release run 52871851412](https://github.com/MakeBoldSolutions/NuGet/actions/runs/52871851412). Immutable tag **v5.8.0** identifies commit **37c4e65b9de0c6b131e1c3fdb93855c3047dd8b4**. The [GitHub release](https://github.com/MakeBoldSolutions/NuGet/releases/tag/v5.8.0) preserves all twenty-four package/symbol files and `release-manifest.json`.
+
+Every publicly downloaded package matches its original workflow artifact, allowing NuGet.org repository signing. A fresh isolated consumer restored all twelve IDs exclusively from NuGet.org, built without warnings or errors, and passed on .NET 10.0.16 and .NET 11.0.1, including Barcode check digits and SVG/PNG rendering. The release verification passed **2,219 tests**, with eight skips and no failures. Local release artifacts and public-consumer evidence are retained under `artifacts/releases/v5.8.0`.
+
+Publishing also triggered [documentation refresh 52874813209](https://github.com/MakeBoldSolutions/NuGet/actions/runs/52874813209). DemoSite deployment and the legacy Barcode hostname redirect are separate from package publication; the owner has deployed DemoSite, and the legacy hostname now redirects to `https://demo.makeboldspark.com/barcode`.
+
 ## Published release: 5.2.0
 
 All nine package/symbol pairs, including the new `WebSpark.PrismSpark` ID, were published by
@@ -44,8 +52,8 @@ Under the NuGet.org account **markhazleton**, create the policy with these exact
 | Repository | `NuGet` |
 | Workflow file | `publish-nuget.yml` — filename only |
 | Environment | Leave empty; the workflow does not use a named environment |
-| Package scope | All nine catalog IDs, including WebSpark.PrismSpark; separate ApiTestSpark and WebSpark scopes if the UI requires one glob per policy |
-| Permissions | New versions for the existing IDs; new packages for the two unpublished IDs |
+| Package scope | All twelve IDs in `eng/packages.json`, including WebSpark.Barcode; separate ApiTestSpark and WebSpark scopes if the UI requires one glob per policy |
+| Permissions | New versions for existing catalog IDs and permission to create new catalog package IDs |
 
 The configured NUGET_USER is the NuGet profile name, not an email address or the GitHub organization. No long-lived NuGet API key is needed. The login step receives a short-lived token only in the publishing job after full verification.
 
@@ -63,4 +71,4 @@ NuGet documents the [policy fields and GitHub setup](https://learn.microsoft.com
 
 NuGet.org versions are immutable, and the service can index packages at different times. Preserve the original release artifacts and manifest. Retry the failed publishing job from the same workflow run so it reuses those verified files; do not rebuild different binaries under an already published version. The publishing script checks the catalog, tag and original manifest before pushing and uses skip-duplicate for packages already uploaded. It compares the contents of any existing version (allowing NuGet's repository signature) and waits up to twenty minutes for all catalog packages to be indexed before creating the GitHub release. `-IndexWaitSeconds` can adjust that wait. This accommodates NuGet's [documented validation/indexing period](https://learn.microsoft.com/en-us/nuget/nuget-org/publish-a-package#package-validation-and-indexing), which usually takes less than fifteen minutes. The original v5.0.0 tag retains its five-minute check; rerun its failed publishing job with the same artifacts after indexing completes.
 
-For a corrected package after an immutable version has been published, update the shared suite version and publish all eleven packages again. Keep the previous owners/policies available until the new route has been verified, then retire old publisher workflows explicitly.
+For a corrected package after an immutable version has been published, update the shared suite version and publish all twelve packages again. Keep the previous owners/policies available until the new route has been verified, then retire old publisher workflows explicitly.
