@@ -81,6 +81,18 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: ./eng/publish.ps1 -Tag $env:GITHUB_REF_NAME
+      - name: Verify public icons, README logos and package descriptions
+        shell: pwsh
+        run: |
+          python -u eng/verify-public-branding.py artifacts/packages --wait-seconds 1200 --output artifacts/public-branding.json
+          if ($LASTEXITCODE -ne 0) { throw 'Public NuGet branding is incomplete; retain the release artifacts and retry this publishing job after propagation.' }
+      - name: Preserve public branding evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-branding
+          path: artifacts/public-branding.json
+          if-no-files-found: warn
       - name: Record the suite release
         env:
           GH_TOKEN: ${{ github.token }}

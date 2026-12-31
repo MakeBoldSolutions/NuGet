@@ -5,6 +5,8 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Push-Location $repoRoot
 try {
+    & python -m unittest discover -s eng/tests
+    if ($LASTEXITCODE -ne 0) { throw 'Publishing guard tests failed.' }
     & python (Join-Path $PSScriptRoot 'package_branding.py') --check
     if ($LASTEXITCODE -ne 0) { throw 'Package README branding differs from the catalog.' }
     & npm ci --prefix eng/themes
